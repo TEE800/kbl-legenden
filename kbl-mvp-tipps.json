@@ -973,21 +973,51 @@
       }
     },
     "liveMvp": {
-      "at": "2026-11-28T13:00:41.291Z",
-      "points": 134,
+      "at": "2026-11-28T19:33:03.295Z",
+      "points": 390,
       "players": [
         {
-          "id": "11010",
-          "name": "Diks",
-          "team": "M'gladbach"
+          "id": "2552",
+          "name": "Bülter",
+          "team": "Köln"
         }
       ],
       "top10": [
+        {
+          "id": "2552",
+          "name": "Bülter",
+          "team": "Köln",
+          "points": 390
+        },
+        {
+          "id": "10024",
+          "name": "Schmied",
+          "team": "Köln",
+          "points": 224
+        },
         {
           "id": "11010",
           "name": "Diks",
           "team": "M'gladbach",
           "points": 134
+        },
+        {
+          "id": "17306",
+          "name": "Imeri",
+          "team": "Union Berlin",
+          "points": 133
+        },
+        {
+          "id": "3279",
+          "name": "Vušković",
+          "team": "Hamburg",
+          "points": 121
+        },
+        {
+          "id": "14300",
+          "name": "Okon-Engstler",
+          "team": "Köln",
+          "points": 118
         },
         {
           "id": "2862",
@@ -996,34 +1026,22 @@
           "points": 77
         },
         {
-          "id": "3129",
-          "name": "Itakura",
-          "team": "M'gladbach",
-          "points": 11
+          "id": "15283",
+          "name": "Adeline",
+          "team": "Hamburg",
+          "points": 75
         },
         {
-          "id": "16564",
-          "name": "Nguefack",
-          "team": "M'gladbach",
-          "points": 8
+          "id": "10120",
+          "name": "Røssing-Lelesiit",
+          "team": "Hamburg",
+          "points": 73
         },
         {
-          "id": "849",
-          "name": "Kleindienst",
-          "team": "M'gladbach",
-          "points": 3
-        },
-        {
-          "id": "4292",
-          "name": "Herold",
-          "team": "M'gladbach",
-          "points": -2
-        },
-        {
-          "id": "12243",
-          "name": "Fleck",
-          "team": "M'gladbach",
-          "points": -4
+          "id": "3453",
+          "name": "Köhn",
+          "team": "Union Berlin",
+          "points": 68
         }
       ],
       "checked": 474,
