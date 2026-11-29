@@ -33,7 +33,7 @@
    "approvedAt": "2026-11-10T13:48:34.015Z"
   }
  },
- "stand": "Spieltagsbericht 10: Entwurf geschrieben, wartet auf Freigabe (claude-sonnet-5-5, 19203 rein, 8468 raus).",
+ "stand": "Spieltagsbericht 10: Entwurf liegt vor und wartet auf Freigabe in der App.",
  "entwuerfe": {
   "7": {
    "vorgaben": 5,
@@ -2096,6 +2096,6 @@
  },
  "schluessel": {
   "ok": true,
-  "geprueft": "2026-11-28"
+  "geprueft": "2026-11-29"
  }
 }
