@@ -113,20 +113,25 @@ try {
   const unfinished = u => { try { const j = JSON.parse(fs.readFileSync(path.join(DATA, key(u)), 'utf8')); return j.ready === false || !!j.pendingCorrections || bumsOffen(j); } catch { return true; } };
   // Offene BumsParade-Aufgaben (Verkauf, Empfaenger aus dem Transfer-Verlauf) bis 3 Std. nach der Verkaufsfrist jedes Mal neu rechnen.
   function bumsOffen(j) { return (j.todos || []).some(t => ['open', 'progress'].includes(t.check?.state)) && Date.now() <= Date.parse(j.saleDeadline) + 3 * 3600 * 1000; }
-  // Bankpunkte aus dem Live-Lauf einmal nach Spieltagsende endgueltig nachladen.
-  const benchLive = u => { try { return JSON.parse(fs.readFileSync(path.join(DATA, key(u)), 'utf8')).status !== 'finished'; } catch { return true; } };
   // Ranking eines Spieltags, das noch waehrend des Spieltags gespeichert wurde (Kickbase: il = true), nach dem Abpfiff neu holen.
   // Sonst bleiben Halbserien-Analyse und Spieltagszusammenfassung bis zum taeglichen Voll-Lauf auf dem Zwischenstand.
   const rankingLive = u => { try { return JSON.parse(fs.readFileSync(path.join(DATA, key(u)), 'utf8')).il === true; } catch { return true; } };
+  // Kickbase hat den Spieltag abgeschlossen (Ranking il false, Abrechnung ohne offene Korrekturen): erst dann stehen die endgueltigen
+  // Spielerpunkte fest. Vorher (nach Spielende, aber vor dem Abschluss) gespeicherte Dateien tragen noch die Punkte direkt nach Abpfiff
+  // (ST 11: Vuskovic 120 statt 121, Schmied 229 statt 224). Darum bekommen solche Dateien kbFinal und werden bis dahin neu geholt.
+  const kbClosed = d => !rankingLive(`/api/ranking/${LEAGUE}?dayNumber=${d}`) && (() => { try { return !JSON.parse(fs.readFileSync(path.join(DATA, key(`/api/rule-accounting/${d}`)), 'utf8')).pendingCorrections; } catch { return false; } })();
+  const notFinal = u => { try { const j = JSON.parse(fs.readFileSync(path.join(DATA, key(u)), 'utf8')); return j.status !== 'finished' || j.kbFinal !== true; } catch { return true; } };
+  const stampFinal = (u, d) => { try { const f = path.join(DATA, key(u)), j = JSON.parse(fs.readFileSync(f, 'utf8')); if (j.status === 'finished' && !j.__status && kbClosed(d)) fs.writeFileSync(f, JSON.stringify({ ...j, kbFinal: true })); } catch {} };
   for (const d of days) {
     let accFresh = false;
     const urls = [`/api/ranking/${LEAGUE}?dayNumber=${d}`, `/api/rule-accounting/${d}`, `/api/points-overview/${d}`, `/api/todo-checks/${d}`,
       `/api/lineup-snapshots/${d}`, `/api/lineup-coverage/${d}`, `/api/npc-jokers/${d}`, `/api/bench-points/${d}`, `/api/lineup-points/${d}`];
     for (const u of urls) {
-      const needed = MODE === 'full' || d === live || !have(u) || u.includes('/todo-checks/') || (u.includes('/rule-accounting/') && unfinished(u)) || ((u.includes('/bench-points/') || u.includes('/lineup-points/')) && benchLive(u)) || (u.includes('/ranking/') && rankingLive(u));
+      const needed = MODE === 'full' || d === live || !have(u) || u.includes('/todo-checks/') || (u.includes('/rule-accounting/') && unfinished(u)) || ((u.includes('/bench-points/') || u.includes('/lineup-points/')) && notFinal(u)) || (u.includes('/ranking/') && rankingLive(u));
       if (needed) await save(u);
       if (needed && u.includes('/rule-accounting/')) accFresh = true;
     }
+    for (const u of [`/api/bench-points/${d}`, `/api/lineup-points/${d}`]) stampFinal(u, d);
     // Dauerregeln (z. B. Fruehverkauf): nutzen die eben berechnete Abrechnung aus dem Speicher des Servers. Nur nachladen,
     // solange nicht fertig (BumsParade abgeschlossen, alle Strafen vorbei), und nur wenn die Abrechnung frisch ist oder im Voll-Lauf.
     const du = `/api/dauerregeln/${d}`;
@@ -185,8 +190,9 @@ try {
   for (const d of (tipps?.days || []).map(x => x.day)) {
     const u = `/api/mvp-tipps/${d}`;
     // Nach Spielende einmal endgueltig nachladen (sonst bleibt der Spieltag bis 6:07 auf dem letzten Live-Stand ohne Auswertung).
-    const tippLive = () => { try { return JSON.parse(fs.readFileSync(path.join(DATA, key(u)), 'utf8')).status !== 'finished'; } catch { return true; } };
-    if (MODE === 'full' || d === live || d === tipps.next || !have(u) || tippLive()) await save(u);
+    // Auch nach Spielende weiter, bis Kickbase den Spieltag abgeschlossen hat (kbFinal), sonst bleiben die Punkte direkt nach Abpfiff stehen.
+    if (MODE === 'full' || d === live || d === tipps.next || !have(u) || notFinal(u)) await save(u);
+    stampFinal(u, d);
   }
   // Transfers je Manager (Reiter "Transfers"): je Manager Verlauf und Kader. Im Live-Lauf hoechstens stuendlich neu.
   const transfersOld = () => { try { return !(Date.now() - Date.parse(JSON.parse(fs.readFileSync(path.join(DATA, key('/api/transfers')), 'utf8')).updatedAt) <= 3600e3); } catch { return true; } };
