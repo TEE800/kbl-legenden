@@ -1327,3 +1327,16 @@ div.mw-who{display:grid;gap:2px;cursor:default}
 .kbl-stand-wait{color:#fbbf24;font-weight:600}
 .kbl-stand-ok::before,.kbl-stand-wait::before{content:" · ";color:var(--muted,#999);font-weight:400}
 @media (max-width:700px){.kbl-stand-ok,.kbl-stand-wait{display:block}.kbl-stand-ok::before,.kbl-stand-wait::before{content:none}}
+/* Regeln von Hand bearbeiten (Kevin 02.12., regeln.js) */
+.rg-tools{margin:4px 0 10px}
+.rg-tbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rg-tools .tiny{margin:6px 0 0}
+.rg-msg{color:var(--ok)}
+.rg-editing{outline:2px dashed var(--gold,#d9b44a);outline-offset:6px;border-radius:6px;caret-color:var(--gold,#d9b44a)}
+.rg-editing .rg-card,.rg-editing summary{cursor:text}
+.rg-editing .rg-card{position:relative;padding-right:30px}
+.rg-ectl{user-select:none}
+.rg-x{position:absolute;top:4px;right:6px;cursor:pointer;color:var(--bad);font-size:14px;line-height:1;padding:4px}
+.rg-editing details>.rg-ectl{display:block;margin:6px 0 0}
+.rg-editing details>.rg-ectl button{font-size:12px;padding:4px 8px}
+.rg-tools.rg-sticky{position:sticky;top:62px;z-index:15;background:var(--surface-1);padding:8px 0;border-bottom:1px solid var(--line)}

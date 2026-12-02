@@ -671,6 +671,29 @@ async function handleReaktion(req, env, cors, parts, body, url) {
   return json({ ok: true, ...(await reaktState(env, day, vid, r)) }, 200, cors);
 }
 
+// Regeln von Hand bearbeiten (Kevin-Wunsch 02.12.): eine Fassung des Regeln-Reiters (HTML, die Seite kürzt sie beim Anzeigen
+// auf erlaubte Tags). KV regeln = {html, at, basis, prev}. GET /regeln öffentlich, POST /regeln mit Admin-Code:
+// action speichern (html) | zurueck (vorherige Fassung) | original (eigene Fassung weg, prev bleibt für zurueck).
+const regelnOut = r => ({ regeln: r?.html ? { html: r.html, at: r.at, basis: r.basis || null, hasPrev: !!r.prev } : (r?.prev ? { html: '', at: r.at, hasPrev: true } : null) });
+async function handleRegeln(req, env, cors, body) {
+  if (req.method === 'GET') return json(regelnOut(await cached('regeln', 30e3, () => env.TIPPS.get('regeln', 'json'))), 200, cors);
+  if (req.method !== 'POST') return json({ error: 'Nicht gefunden.' }, 404, cors);
+  const a = await adminTry(env, body.adminCode); if (!a.ok) return json({ error: a.error }, a.status, cors);
+  const old = (await env.TIPPS.get('regeln', 'json')) || {}, now = new Date().toISOString(), action = String(body.action || '');
+  const cur = old.html ? { html: old.html, at: old.at, basis: old.basis } : null;
+  let neu;
+  if (action === 'speichern') {
+    const html = typeof body.html === 'string' ? body.html.trim() : '';
+    if (!html || html.length > 200000 || /<\s*(script|iframe|object|embed|style)|\son\w+\s*=|javascript:/i.test(html)) return json({ error: 'Ungültiger Regeltext.' }, 400, cors);
+    neu = { html, at: now, basis: String(body.basis || '').slice(0, 20), prev: cur || old.prev || null };
+  } else if (action === 'zurueck') {
+    if (!old.prev) return json({ error: 'Es gibt keine vorherige Fassung.' }, 409, cors);
+    neu = { ...old.prev, at: now, prev: cur };
+  } else if (action === 'original') neu = { html: '', at: now, prev: cur || old.prev || null };
+  else return json({ error: 'Unbekannte Aktion.' }, 400, cors);
+  await env.TIPPS.put('regeln', JSON.stringify(neu)); memo.delete('regeln');
+  return json({ ok: true, ...regelnOut(neu) }, 200, cors);
+}
 async function handle(req, env, cors) {
   const url = new URL(req.url), parts = url.pathname.replace(/^\/+|\/+$/g, '').split('/');
   const body = req.method === 'GET' || req.method === 'DELETE' ? {} : await req.json().catch(() => ({}));
@@ -679,6 +702,7 @@ async function handle(req, env, cors) {
   if (parts[0] === 'nutzung') return handleNutzung(req, env, cors, parts, body);
   if (parts[0] === 'haken') return handleHaken(req, env, cors, parts, body);
   if (parts[0] === 'bericht') return handleBericht(req, env, cors, parts, body);
+  if (parts[0] === 'regeln' && !parts[1]) return handleRegeln(req, env, cors, body);
   if (parts[0] === 'reaktion') return handleReaktion(req, env, cors, parts, body, url);
 
   // Alle Regeln und die aufgedeckten Tipps (nur angepfiffene Spieltage) fuer den GitHub-Export.

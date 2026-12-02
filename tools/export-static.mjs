@@ -88,6 +88,14 @@ try {
       console.log('BumsParade-Haken vom Tippdienst:', n, 'geaendert');
     } catch (e) { failed.push(`Tippdienst /haken (${e.message})`); }
   }
+  // Von Hand bearbeitete Regeln (Tippdienst /regeln) als Ersatz für die Online-Seite und für die PC-App (liest sie von GitHub).
+  if (TIPP_DIENST) {
+    try {
+      const r = await fetch(TIPP_DIENST + '/regeln', { signal: AbortSignal.timeout(30000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      fs.writeFileSync(path.join(DATA, 'regeln.json'), JSON.stringify(await r.json()));
+    } catch (e) { failed.push(`Tippdienst /regeln (${e.message})`); }
+  }
   const status = await save('/api/matchday-status');
   const days = (status?.days || []).filter(d => d.status === 'live' || d.status === 'finished').map(d => d.day);
   const live = (status?.days || []).find(d => d.status === 'live')?.day;
