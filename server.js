@@ -1804,7 +1804,9 @@ async function condTop(list,pool,chk,n){
  }
  return {list:out,unsure};
 }
-const tippKind=rule=>rule?.wertung||(TIPP_RULES.some(r=>r.id===rule?.id)?rule.id:detectWertung(rule?.text));
+// Nennt der Regeltext keine Wertung (ST 12, Kevin 04.12.: nur Bedingungen an die Rückennummer, „MVP“ steht nicht drin),
+// gilt die Wertung aus dem passenden Eintrag der Ausschlussliste (Feld wertung), sonst keine (nie raten).
+const tippKind=(rule,day)=>rule?.wertung||(TIPP_RULES.some(r=>r.id===rule?.id)?rule.id:detectWertung(rule?.text)||listeOf(day,rule?.text)?.wertung||null);
 // Export fuer die Online-Seite: nie den eigenen Tipp des Dienst-Kontos vor dem Anstoss mitschreiben, keine Admin-Knoepfe.
 const TIPP_EXPORT=process.env.KBL_EXPORT==='1';
 function readTipps(){try{return JSON.parse(fs.readFileSync(TIPP_FILE,'utf8'));}catch(e){if(e.code==='ENOENT')return {};throw e;}}
@@ -2057,7 +2059,7 @@ async function rekVerlauf(token,day,tracking,result){
 async function tippResult(token,day,rule,rows){
  if(!rule)return {status:'missing',message:'Das fehlt: Für diesen Spieltag wurde keine Tippregel eingetragen.',rows:[],winners:[]};
  if(!rows.length)return {status:'empty',message:'An diesem Spieltag hat niemand getippt.',rows:[],winners:[]};
- const m=await loadMatchdayMvp(token,day),kind=tippKind(rule),pool=await tippPool(token,rule,day),conds=tippConds(rule,day),chk=condChecker(token,day,conds);
+ const m=await loadMatchdayMvp(token,day),kind=tippKind(rule,day),pool=await tippPool(token,rule,day),conds=tippConds(rule,day),chk=condChecker(token,day,conds);
  const cb=chk?await condTop(m.all,pool,chk,1):null,mvp={...m,players:cb?cb.list:poolMvp(m,pool),reliable:m.reliable&&!cb?.unsure};
  // Ohne eingestellte Wertung: nur den MVP zeigen, Gewinner bestimmt die Liga selbst.
  if(!kind||kind==='keine')return {status:'manual',message:kind?'Den Gewinner bestimmt ihr nach eurer Tippregel selbst.':'Für diese Tippregel ist keine Wertung eingestellt. Den Gewinner bestimmt ihr selbst.',rows:[],winners:[],
@@ -2255,7 +2257,7 @@ app.get('/api/mvp-tipps/:day',async(req,res)=>{
   if(st.status==='finished'){const rows=managers.filter(m=>tips[m.id]).map(m=>({managerId:m.id,...tips[m.id]}));
    try{result=await tippResult(token,day,rule,rows);}catch(e){result={status:'missing',message:'Das fehlt: Auswertung nicht möglich ('+e.message+').',rows:[],winners:[]};}}
   let tracking=null;
-  if(reveal&&Object.keys(tips).length)try{tracking=await tippTracking(token,day,tips,st.status==='finished',tippKind(rule),await tippPool(token,rule,day),tippConds(rule,day));}catch{}
+  if(reveal&&Object.keys(tips).length)try{tracking=await tippTracking(token,day,tips,st.status==='finished',tippKind(rule,day),await tippPool(token,rule,day),tippConds(rule,day));}catch{}
   if(tracking)recordVerlauf(day,tracking,result,st.status==='finished');
   // Punkte-Aufschluesselung des gerade Besten (Krone): MVP laut Tippregel, ohne MVP-Wertung der Erste der Top 10.
   if(tracking){const mv=(st.status==='finished'?result?.mvp:tracking.mvp)?.players||[],t1=tracking.top10?.players||[];
