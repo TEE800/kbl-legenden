@@ -1,0 +1,36 @@
+name: Rückennummern holen
+# Holt die Rückennummern aller Spieler aus Kickbase (Dienst-Login, nur lesend) nach kbl-rueckennummern.json.
+# Für Tippregeln mit Rückennummer (ST 12). Startet von Hand oder wenn sich das Skript ändert.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/rueckennummern.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: seite
+  cancel-in-progress: false
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rückennummern holen
+        env:
+          KBL_AUTO_EMAIL: ${{ secrets.KBL_AUTO_EMAIL }}
+          KBL_AUTO_PASSWORD: ${{ secrets.KBL_AUTO_PASSWORD }}
+        run: node tools/rueckennummern.mjs
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add kbl-rueckennummern.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Rückennummern aktualisiert"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
+          exit 1
