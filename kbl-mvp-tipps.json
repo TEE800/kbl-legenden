@@ -1060,5 +1060,16 @@
         "liste"
       ]
     }
+  },
+  "12": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Die Rückennummer muss eines der Kriterien erfüllen:\n-Nummer 5\n-Quersumme 5\n-durch 5 teilbar",
+      "by": {
+        "id": "1403991",
+        "name": "Cello"
+      }
+    }
   }
 }
