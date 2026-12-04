@@ -342,7 +342,7 @@
   const rows=groups.map(g=>`<div class="toon-row${bestIds.has(String(g.t.playerId))?' best':''}"><span class="mvp-rank">${g.place??'–'}</span><b>${esc(g.t.player)}</b> <small class="muted">${esc(g.t.team)}</small><span class="toon-pts">${g.pts===null?'–':fmt(g.pts)}<small> Pkt.</small></span>
     <div class="mvp-lane-tips"><small class="muted">Fans:</small> ${g.rs.map(r=>`<span class="mvp-chip${leadIds.has(r.m.id)?' lead':''}${r.m.id===me?' me':''}">${mn(r.m.name,r.m.id)} <b>${fmt(r.t.points)}</b>${r.t.late?'<sup>*</sup>':''}</span>`).join('')}</div></div>`).join('');
   // Während des Spieltags gleich offen und ohne Erklärtext (Kevin-Wunsch, Ausnahme von der Zuklapp-Regel: kbl-keep-open).
-  return `<details class="acc-group toon-race${live?' kbl-keep-open':''}"${live?' open':''} style="margin-top:14px"><summary>Rennen der getippten Spieler</summary><div class="acc-sub">${pitch}<div class="toon-list">${ghostLine}${rows}</div>${live?'':`<p class="muted tiny">Jeder getippte Spieler läuft einmal mit, am Namensschild die Profilbilder seiner Tipper (gold = vorne nach der Wertung). Je mehr Punkte, desto weiter rechts. 👑 = der gerade Beste nach der Tippregel, er jubelt. Wessen Spiel läuft, rennt mit Ball, bei Minuspunkten liegt er auf der Nase. Halbtransparent und am Boden: wer nicht mehr gewinnen kann. Bei den Fans steht die getippte Zahl${groups.some(g=>g.rs.some(r=>r.t.late))?', * = nachgetragen':''}.</p>`}</div></details>`;
+  return `<details class="acc-group toon-race${live?' kbl-keep-open':''}"${live?' open':''} style="margin-top:14px"><summary>Rennen der getippten Spieler</summary><div class="acc-sub">${pitch}<div class="toon-list">${ghostLine}${rows}</div>${live?'':`<p class="muted tiny">Jeder getippte Spieler läuft einmal mit, am Namensschild die Profilbilder seiner Tipper (gold = vorne nach der Wertung). Je mehr Punkte, desto weiter rechts. 👑 = der gerade Beste nach der Tippregel, er jubelt. Wessen Spiel läuft, rennt mit Ball, bei Minuspunkten liegt er auf der Nase. Halbtransparent und am Boden: wer nicht mehr gewinnen kann. Bei den Fans steht die getippte Zahl${groups.some(g=>g.rs.some(r=>r.t.late))?', * = nachgetragen oder vom Admin geändert':''}.</p>`}</div></details>`;
  }
  // Zeitraffer (Kevin-Wunsch): der Spieltag als Animation aus den gespeicherten Zwischenständen (d.verlauf, Server kbl-mvp-verlauf.json).
  // Gleiche Männchen wie im Rennen; Krone = Bester nach der Tippregel zu dem Zeitpunkt, oben die Führenden nach der Wertung.
@@ -849,7 +849,7 @@
   y+=4+rows.length*RH+14;x.textAlign='left';x.font=`500 21px ${sans}`;x.fillStyle='#9db0bd';for(const l of noneL){y+=28;x.fillText(l,L,y);}
   const t=new Date(fin?Date.now():d.tracking?.updatedAt||Date.now()),p2=v=>String(v).padStart(2,'0');
   x.font=`22px ${sans}`;x.fillStyle='#728592';
-  x.fillText(`${fin?'Stand':'Punkte Stand'} ${p2(t.getDate())}.${p2(t.getMonth()+1)}.${t.getFullYear()}, ${p2(t.getHours())}:${p2(t.getMinutes())} Uhr${rows.some(r=>r.t.late)?' · * nachgetragen':''} · BumsKI 🤡`,L,H-P-22);
+  x.fillText(`${fin?'Stand':'Punkte Stand'} ${p2(t.getDate())}.${p2(t.getMonth()+1)}.${t.getFullYear()}, ${p2(t.getHours())}:${p2(t.getMinutes())} Uhr${rows.some(r=>r.t.late)?' · * nachgetragen/geändert':''} · BumsKI 🤡`,L,H-P-22);
   return c;
  }
  // Top 10 laut Tippregel als Bild (Kevin-Wunsch 10.11.), gleicher Stil wie die Übersicht aller Tipps.
@@ -949,25 +949,25 @@
   // Rangliste je Manager (eingeklappt, Liga-Vorgabe).
   // Wie das Bild „📷 Als Bild“ (Kevin-Wunsch 10.11.): Platz, Profilbild, Manager, Spielerkopf mit Verein und Stand, Tipp und Punkte; Vorne nach der Wertung gold.
   h+=`<details class="acc-group" style="margin-top:14px"><summary>Rangliste aller Manager</summary><div class="acc-sub"><div class="mvp-tips-head" style="margin:0 0 8px"><span></span><button type="button" class="ghost" data-mvp-shot title="Rangliste als Bild (z. B. für Discord)">📷 Als Bild</button></div><ol class="mvp-rl">${rows.map(r=>{const st=r.why||off(r,needMvp,'','',pool.length||condsOf(d).length)||STATE[r.state]||'';
-   return `<li class="${leadIds.has(r.m.id)?'gold':''}${r.m.id===d.me?' mvp-me':''}"><span class="mvp-rl-pl">${r.rank?r.rank+'.':'–'}</span>${window.kblMgrFace?window.kblMgrFace(r.m.name,'mvp-rl-av',r.m.id):''}<div class="mvp-rl-main"><div class="mvp-rl-mgr">${window.kblMgrLink?window.kblMgrLink(r.m.name,esc(r.m.name)):esc(r.m.name)}${r.t.late?'<sup>*</sup>':''}</div><div class="mvp-rl-player"><img class="mvp-rl-hd" src="${esc(headSrc(r.t.playerId))}" alt="" loading="lazy" onerror="this.style.display='none'"><span><b>${esc(r.t.player)}</b> <small>${esc(r.t.team)}</small>${st?`<small class="mvp-rl-st${r.ok===false&&r.why?' bad':''}">${esc(st)}</small>`:''}</span></div></div><div class="mvp-rl-num"><small>Tipp ${fmt(r.t.points)}</small><b>${r.pts===null?'–':fmt(r.pts)}</b></div></li>`;}).join('')}</ol>${rows.some(r=>r.t.late)?'<p class="muted tiny">* nachgetragen</p>':''}</div></details>`;
+   return `<li class="${leadIds.has(r.m.id)?'gold':''}${r.m.id===d.me?' mvp-me':''}"><span class="mvp-rl-pl">${r.rank?r.rank+'.':'–'}</span>${window.kblMgrFace?window.kblMgrFace(r.m.name,'mvp-rl-av',r.m.id):''}<div class="mvp-rl-main"><div class="mvp-rl-mgr">${window.kblMgrLink?window.kblMgrLink(r.m.name,esc(r.m.name)):esc(r.m.name)}${r.t.late?'<sup>*</sup>':''}</div><div class="mvp-rl-player"><img class="mvp-rl-hd" src="${esc(headSrc(r.t.playerId))}" alt="" loading="lazy" onerror="this.style.display='none'"><span><b>${esc(r.t.player)}</b> <small>${esc(r.t.team)}</small>${st?`<small class="mvp-rl-st${r.ok===false&&r.why?' bad':''}">${esc(st)}</small>`:''}</span></div></div><div class="mvp-rl-num"><small>Tipp ${fmt(r.t.points)}</small><b>${r.pts===null?'–':fmt(r.pts)}</b></div></li>`;}).join('')}</ol>${rows.some(r=>r.t.late)?'<p class="muted tiny">* nachgetragen oder vom Admin geändert</p>':''}</div></details>`;
   const none=d.managers.filter(m=>!m.tipped);
   if(none.length)h+=`<p class="muted tiny">Ohne Tipp: ${none.map(m=>esc(m.name)).join(', ')}</p>`;
   return h;
  }
- // Nachtragen nach dem Anpfiff (nur Admin): für Manager ohne eigenen Tipp, nachgetragene lassen sich korrigieren.
+ // Nachtragen oder Ändern nach dem Anpfiff (nur Admin, Kevin 04.12.: auch schon abgegebene Tipps), geänderte tragen * wie nachgetragene.
  let lateCode='',lateMsg='';
  function late(d){
   if(!d.reveal||!(API||d.admin&&!STATIC))return '';
-  const opts=d.managers.filter(m=>!m.tipped||m.tip?.late),ws=d.wertungen||overview?.wertungen||[];
-  return `<details class="acc-group" id="mvpLate" style="margin-top:18px"${lateMsg?' open':''}><summary>Wertung und Tipps nachtragen (nur Admin)</summary><div class="acc-sub">
+  const opts=d.managers,ws=d.wertungen||overview?.wertungen||[];
+  return `<details class="acc-group" id="mvpLate" style="margin-top:18px"${lateMsg?' open':''}><summary>Wertung und Tipps nachtragen oder ändern (nur Admin)</summary><div class="acc-sub">
    ${API?`<label class="acc-label" style="display:block;margin-bottom:10px">Admin-Code <input id="mvpLateCode" type="password" autocomplete="off" value="${esc(lateCode)}" style="display:block;margin-top:6px"></label>`:''}
    ${d.rule?`<div class="mvp-form"><label class="acc-label">So wird gewertet<select id="mvpLateWertung"><option value="">Automatisch aus dem Regeltext${kindAuto(d)&&kindOf(d)?` (${esc(kindTitle(d,kindOf(d)))})`:''}</option>${ws.map(w=>`<option value="${esc(w.id)}"${w.id===d.rule.wertung?' selected':''}>${esc(w.title)}</option>`).join('')}</select></label><button type="button" class="gold" id="mvpWertungSave">Wertung speichern</button></div>`:'<p class="muted">Für diesen Spieltag wurde keine Tippregel eingetragen.</p>'}
-   ${opts.length?`<h4 style="margin:16px 0 4px">Tipp nachtragen</h4><p class="muted">Für Manager, die nicht rechtzeitig in der App getippt haben, zum Beispiel im Chat. Eigene Tipps werden nie überschrieben, nachgetragene kannst du korrigieren.</p>
+   ${opts.length?`<h4 style="margin:16px 0 4px">Tipp nachtragen oder ändern</h4><p class="muted">Für Manager, die nicht rechtzeitig getippt haben oder deren Tipp falsch eingetragen ist. Geänderte Tipps bekommen wie nachgetragene ein * in der Übersicht.</p>
    <form class="mvp-form" id="mvpLateForm" autocomplete="off">
-    <label class="acc-label">Manager<select id="mvpLateWho" required><option value="">Bitte wählen …</option>${opts.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.tip?.late?' (nachgetragen)':''}</option>`).join('')}</select></label>
+    <label class="acc-label">Manager<select id="mvpLateWho" required><option value="">Bitte wählen …</option>${opts.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.tip?` · jetzt: ${esc(m.tip.player)} ${esc(fmt(m.tip.points))}${m.tip.late?'*':''}`:' · kein Tipp'}</option>`).join('')}</select></label>
     <label class="acc-label mvp-pick">Spieler<input id="mvpLatePlayer" data-mvp-player placeholder="Name eintippen …" autocomplete="off" required><div class="mvp-suggest" hidden></div></label>
     <label class="acc-label">Punkte<input id="mvpLatePoints" type="number" inputmode="numeric" step="1" min="-1000" max="2000" required></label>
-    <button class="gold" type="submit">Tipp nachtragen</button></form>
+    <button class="gold" type="submit">Tipp speichern</button></form>
 `:''}
    <p class="muted" id="mvpLateMsg" role="status">${esc(lateMsg)}</p></div></details>`;
  }
@@ -1142,6 +1142,8 @@
    if(r.codeCreated){const m=$('#mvpMsg');if(m)m.insertAdjacentHTML('beforeend','<br><b>Dein Tipp-Code ist gespeichert.</b> Merk ihn dir gut.');}}
   catch(err){msg.textContent='Nicht gespeichert: '+err.message;btn.disabled=false;}
  });
+ // Manager gewählt: seinen jetzigen Tipp zum Ändern vorbelegen.
+ document.addEventListener('change',e=>{if(e.target.id!=='mvpLateWho')return;const t=data?.managers?.find(m=>m.id===e.target.value)?.tip;const pl=$('#mvpLatePlayer'),pt=$('#mvpLatePoints');if(pl)pl.value=t?`${t.player} (${t.team})`:'';if(pt)pt.value=t?t.points:'';});
  document.addEventListener('submit',async e=>{
   if(e.target.id!=='mvpLateForm')return;e.preventDefault();
   const msg=$('#mvpLateMsg'),who=$('#mvpLateWho').value,pick=pickPlayer($('#mvpLatePlayer')),p=pick.p,pts=Number($('#mvpLatePoints').value);
@@ -1152,7 +1154,7 @@
   const btn=e.target.querySelector('button');btn.disabled=true;msg.textContent='Speichere …';
   try{await get(tippUrl(`/api/mvp-tipps/${data.day}/nachtrag`),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({managerId:who,playerId:p.id,points:pts,adminCode:lateCode})});
    const name=data.managers.find(m=>m.id===who)?.name||'';
-   lateMsg=`Tipp für ${name} nachgetragen.${API?' Die Punkte des Spielers erscheinen mit dem nächsten Abgleich (während der Spiele alle 5 Minuten).':''}`;
+   lateMsg=`Tipp für ${name} gespeichert.${API?' Die Punkte des Spielers erscheinen mit dem nächsten Abgleich (während der Spiele alle 5 Minuten).':''}`;
    await loadDay(data.day);}
   catch(err){msg.textContent='Nicht gespeichert: '+err.message;btn.disabled=false;}
  });

@@ -1070,6 +1070,177 @@
         "id": "1403991",
         "name": "Cello"
       }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "6080",
+        "player": "Pavlović",
+        "team": "Bayern",
+        "points": 225,
+        "updatedAt": "2026-12-04T18:55:51.577Z"
+      },
+      "1165589": {
+        "name": "Stammler9",
+        "playerId": "6080",
+        "player": "Pavlović",
+        "team": "Bayern",
+        "points": 278,
+        "late": true,
+        "updatedAt": "2026-12-04T19:42:13.527Z"
+      },
+      "1386995": {
+        "name": "Adam",
+        "playerId": "11675",
+        "player": "Díaz",
+        "team": "Bayern",
+        "points": 272,
+        "updatedAt": "2026-12-04T13:51:10.891Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "9683",
+        "player": "Ilic",
+        "team": "Union Berlin",
+        "points": 223,
+        "updatedAt": "2026-12-04T13:48:12.194Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "608",
+        "player": "Füllkrug",
+        "team": "Bremen",
+        "points": 267,
+        "late": true,
+        "updatedAt": "2026-12-04T19:42:44.203Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "6080",
+        "player": "Pavlović",
+        "team": "Bayern",
+        "points": 250,
+        "updatedAt": "2026-12-04T18:38:54.487Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "11886",
+        "player": "Rômulo",
+        "team": "Leipzig",
+        "points": 275,
+        "updatedAt": "2026-12-04T16:04:09.060Z"
+      },
+      "1906625": {
+        "name": "xDanii",
+        "playerId": "6080",
+        "player": "Pavlović",
+        "team": "Bayern",
+        "points": 312,
+        "late": true,
+        "updatedAt": "2026-12-04T19:40:53.847Z"
+      },
+      "1927404": {
+        "name": "LQ_R3lax0",
+        "playerId": "7737",
+        "player": "Veerman",
+        "team": "Dortmund",
+        "points": 261,
+        "updatedAt": "2026-12-04T14:34:37.053Z"
+      },
+      "1929473": {
+        "name": "Mic193",
+        "playerId": "6061",
+        "player": "Maza",
+        "team": "Leverkusen",
+        "points": 312,
+        "updatedAt": "2026-12-04T18:30:25.543Z"
+      },
+      "2038365": {
+        "name": "Fcpkicker",
+        "playerId": "7417",
+        "player": "Aséko",
+        "team": "Frankfurt",
+        "points": 212,
+        "late": true,
+        "updatedAt": "2026-12-04T19:41:17.617Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "11675",
+        "player": "Díaz",
+        "team": "Bayern",
+        "points": 333,
+        "updatedAt": "2026-12-04T13:14:33.774Z"
+      },
+      "2789934": {
+        "name": "Hansaaufdie1",
+        "playerId": "7676",
+        "player": "Rieder",
+        "team": "Augsburg",
+        "points": 212,
+        "updatedAt": "2026-12-04T19:05:32.684Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-12-04T19:54:02.589Z",
+      "points": 38,
+      "players": [
+        {
+          "id": "6080",
+          "name": "Pavlović",
+          "team": "Bayern"
+        }
+      ],
+      "top10": [
+        {
+          "id": "6080",
+          "name": "Pavlović",
+          "team": "Bayern",
+          "points": 38
+        },
+        {
+          "id": "7498",
+          "name": "Boey",
+          "team": "Bayern",
+          "points": 22
+        },
+        {
+          "id": "1964",
+          "name": "Götze",
+          "team": "Paderborn",
+          "points": 12
+        },
+        {
+          "id": "8292",
+          "name": "Castañeda",
+          "team": "Paderborn",
+          "points": 12
+        },
+        {
+          "id": "2977",
+          "name": "Noll",
+          "team": "Paderborn",
+          "points": 7
+        },
+        {
+          "id": "7320",
+          "name": "Scheller",
+          "team": "Paderborn",
+          "points": 4
+        },
+        {
+          "id": "3336",
+          "name": "Marino",
+          "team": "Paderborn",
+          "points": 0
+        }
+      ],
+      "checked": 474,
+      "failed": 0,
+      "reliable": true,
+      "conds": [
+        "liste"
+      ]
     }
   }
 }
