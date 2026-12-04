@@ -1,0 +1,2417 @@
+{
+ "at": "2026-12-04T18:57:23.062Z",
+ "quelle": "/v4/leagues/6422780/players/<id>",
+ "feld": "shn",
+ "players": {
+  "4": {
+   "name": "Blaswich",
+   "team": "Leverkusen",
+   "nr": 28
+  },
+  "32": {
+   "name": "Karius",
+   "team": "Schalke",
+   "nr": 1
+  },
+  "43": {
+   "name": "Weiser",
+   "team": "Bremen",
+   "nr": 8
+  },
+  "49": {
+   "name": "Ginter",
+   "team": "Freiburg",
+   "nr": 28
+  },
+  "51": {
+   "name": "Khedira",
+   "team": "Union Berlin",
+   "nr": 8
+  },
+  "54": {
+   "name": "Can",
+   "team": "Dortmund",
+   "nr": 23
+  },
+  "60": {
+   "name": "Kohr",
+   "team": "Mainz",
+   "nr": 31
+  },
+  "72": {
+   "name": "Flekken",
+   "team": "Leverkusen",
+   "nr": 1
+  },
+  "75": {
+   "name": "Drewes",
+   "team": "Dortmund",
+   "nr": 30
+  },
+  "78": {
+   "name": "Hofmann",
+   "team": "Leverkusen",
+   "nr": 7
+  },
+  "89": {
+   "name": "Günter",
+   "team": "Freiburg",
+   "nr": 30
+  },
+  "118": {
+   "name": "Grifo",
+   "team": "Freiburg",
+   "nr": 32
+  },
+  "157": {
+   "name": "Stark",
+   "team": "Bremen",
+   "nr": 4
+  },
+  "168": {
+   "name": "Michel",
+   "team": "Paderborn",
+   "nr": 11
+  },
+  "173": {
+   "name": "Tah",
+   "team": "Bayern",
+   "nr": 4
+  },
+  "237": {
+   "name": "Neuer",
+   "team": "Bayern",
+   "nr": 1
+  },
+  "357": {
+   "name": "Grahl",
+   "team": "Frankfurt",
+   "nr": 33
+  },
+  "383": {
+   "name": "Ulreich",
+   "team": "Bayern",
+   "nr": 26
+  },
+  "417": {
+   "name": "Zieler",
+   "team": "Köln",
+   "nr": 20
+  },
+  "461": {
+   "name": "Chandler",
+   "team": "Frankfurt",
+   "nr": 22
+  },
+  "493": {
+   "name": "Gregoritsch",
+   "team": "Augsburg",
+   "nr": 11
+  },
+  "513": {
+   "name": "Götze",
+   "team": "Frankfurt",
+   "nr": 27
+  },
+  "524": {
+   "name": "Baumann",
+   "team": "Hoffenheim",
+   "nr": 1
+  },
+  "550": {
+   "name": "Bell",
+   "team": "Mainz",
+   "nr": 16
+  },
+  "577": {
+   "name": "Batz",
+   "team": "M'gladbach",
+   "nr": 33
+  },
+  "608": {
+   "name": "Füllkrug",
+   "team": "Bremen",
+   "nr": 10
+  },
+  "619": {
+   "name": "Stöger",
+   "team": "M'gladbach",
+   "nr": 7
+  },
+  "620": {
+   "name": "Schwolow",
+   "team": "Mainz",
+   "nr": 1
+  },
+  "663": {
+   "name": "Andrich",
+   "team": "Leverkusen",
+   "nr": 8
+  },
+  "670": {
+   "name": "Karaman",
+   "team": "Schalke",
+   "nr": 19
+  },
+  "737": {
+   "name": "Waldschmidt",
+   "team": "Köln",
+   "nr": 7
+  },
+  "755": {
+   "name": "Müller",
+   "team": "Schalke",
+   "nr": 22
+  },
+  "849": {
+   "name": "Kleindienst",
+   "team": "M'gladbach",
+   "nr": 11
+  },
+  "859": {
+   "name": "Gyamerah",
+   "team": "Elversberg",
+   "nr": 30
+  },
+  "1012": {
+   "name": "Džeko",
+   "team": "Schalke",
+   "nr": 10
+  },
+  "1223": {
+   "name": "Friedrich",
+   "team": "Union Berlin",
+   "nr": 5
+  },
+  "1225": {
+   "name": "Zingerle",
+   "team": "Leipzig",
+   "nr": 25
+  },
+  "1246": {
+   "name": "Orban",
+   "team": "Leipzig",
+   "nr": 4
+  },
+  "1257": {
+   "name": "Kübler",
+   "team": "Freiburg",
+   "nr": 17
+  },
+  "1333": {
+   "name": "Klostermann",
+   "team": "Leipzig",
+   "nr": 16
+  },
+  "1540": {
+   "name": "Da Costa",
+   "team": "Mainz",
+   "nr": 21
+  },
+  "1553": {
+   "name": "Haberer",
+   "team": "Union Berlin",
+   "nr": 19
+  },
+  "1580": {
+   "name": "Schwäbe",
+   "team": "Köln",
+   "nr": 1
+  },
+  "1590": {
+   "name": "Zentner",
+   "team": "Mainz",
+   "nr": 27
+  },
+  "1639": {
+   "name": "Amiri",
+   "team": "Mainz",
+   "nr": 10
+  },
+  "1645": {
+   "name": "Eggestein",
+   "team": "Freiburg",
+   "nr": 8
+  },
+  "1664": {
+   "name": "Mittelstädt",
+   "team": "Stuttgart",
+   "nr": 7
+  },
+  "1671": {
+   "name": "Prömel",
+   "team": "Stuttgart",
+   "nr": 21
+  },
+  "1685": {
+   "name": "Kimmich",
+   "team": "Bayern",
+   "nr": 6
+  },
+  "1689": {
+   "name": "Henrichs",
+   "team": "Leipzig",
+   "nr": 39
+  },
+  "1691": {
+   "name": "Porath",
+   "team": "Schalke",
+   "nr": 27
+  },
+  "1704": {
+   "name": "Anton",
+   "team": "Dortmund",
+   "nr": 3
+  },
+  "1728": {
+   "name": "Nyland",
+   "team": "Leipzig",
+   "nr": 1
+  },
+  "1745": {
+   "name": "Condé",
+   "team": "Elversberg",
+   "nr": 6
+  },
+  "1767": {
+   "name": "Huth",
+   "team": "Freiburg",
+   "nr": 24
+  },
+  "1809": {
+   "name": "Wolf",
+   "team": "Augsburg",
+   "nr": 27
+  },
+  "1811": {
+   "name": "Gouweleeuw",
+   "team": "Augsburg",
+   "nr": 6
+  },
+  "1815": {
+   "name": "Kramarić",
+   "team": "Hoffenheim",
+   "nr": 27
+  },
+  "1856": {
+   "name": "Sabitzer",
+   "team": "Dortmund",
+   "nr": 20
+  },
+  "1858": {
+   "name": "Jung",
+   "team": "Freiburg",
+   "nr": 5
+  },
+  "1863": {
+   "name": "Heuer Fernandes",
+   "team": "Hamburg",
+   "nr": 1
+  },
+  "1865": {
+   "name": "Poulsen",
+   "team": "Hamburg",
+   "nr": 15
+  },
+  "1873": {
+   "name": "Kobel",
+   "team": "Dortmund",
+   "nr": 1
+  },
+  "1883": {
+   "name": "Nicolas",
+   "team": "M'gladbach",
+   "nr": 1
+  },
+  "1889": {
+   "name": "Jatta",
+   "team": "Hamburg",
+   "nr": 18
+  },
+  "1910": {
+   "name": "Müller",
+   "team": "Freiburg",
+   "nr": 21
+  },
+  "1920": {
+   "name": "Guirassy",
+   "team": "Dortmund",
+   "nr": 9
+  },
+  "1954": {
+   "name": "Bernardo",
+   "team": "Hoffenheim",
+   "nr": 13
+  },
+  "1955": {
+   "name": "Burke",
+   "team": "Union Berlin",
+   "nr": 7
+  },
+  "1961": {
+   "name": "Gnabry",
+   "team": "Bayern",
+   "nr": 7
+  },
+  "1964": {
+   "name": "Götze",
+   "team": "Paderborn",
+   "nr": 20
+  },
+  "1978": {
+   "name": "Torunarigha",
+   "team": "Hamburg",
+   "nr": 23
+  },
+  "1991": {
+   "name": "Upamecano",
+   "team": "Bayern",
+   "nr": 2
+  },
+  "1996": {
+   "name": "Friedl",
+   "team": "Bremen",
+   "nr": 32
+  },
+  "2006": {
+   "name": "Posch",
+   "team": "Mainz",
+   "nr": 4
+  },
+  "2015": {
+   "name": "Obermair",
+   "team": "Paderborn",
+   "nr": 23
+  },
+  "2030": {
+   "name": "Tietz",
+   "team": "Mainz",
+   "nr": 9
+  },
+  "2038": {
+   "name": "Laimer",
+   "team": "Bayern",
+   "nr": 27
+  },
+  "2065": {
+   "name": "Uduokhai",
+   "team": "Union Berlin",
+   "nr": 2
+  },
+  "2068": {
+   "name": "Zagadou",
+   "team": "Stuttgart",
+   "nr": 23
+  },
+  "2069": {
+   "name": "Hübers",
+   "team": "Köln",
+   "nr": 4
+  },
+  "2074": {
+   "name": "Hack",
+   "team": "M'gladbach",
+   "nr": 25
+  },
+  "2084": {
+   "name": "Lienhart",
+   "team": "Freiburg",
+   "nr": 3
+  },
+  "2120": {
+   "name": "Nartey",
+   "team": "Stuttgart",
+   "nr": 28
+  },
+  "2125": {
+   "name": "Beste",
+   "team": "Freiburg",
+   "nr": 19
+  },
+  "2126": {
+   "name": "Kühn",
+   "team": "M'gladbach",
+   "nr": 19
+  },
+  "2141": {
+   "name": "Baku",
+   "team": "Leipzig",
+   "nr": 17
+  },
+  "2144": {
+   "name": "Koch",
+   "team": "Frankfurt",
+   "nr": 4
+  },
+  "2148": {
+   "name": "Meyer",
+   "team": "Dortmund",
+   "nr": 33
+  },
+  "2172": {
+   "name": "Führich",
+   "team": "Stuttgart",
+   "nr": 10
+  },
+  "2176": {
+   "name": "Höler",
+   "team": "Freiburg",
+   "nr": 9
+  },
+  "2195": {
+   "name": "Dahmen",
+   "team": "Augsburg",
+   "nr": 1
+  },
+  "2199": {
+   "name": "Vagnoman",
+   "team": "Stuttgart",
+   "nr": 4
+  },
+  "2201": {
+   "name": "Maina",
+   "team": "Köln",
+   "nr": 37
+  },
+  "2214": {
+   "name": "Karazor",
+   "team": "Stuttgart",
+   "nr": 16
+  },
+  "2232": {
+   "name": "Mwene",
+   "team": "Mainz",
+   "nr": 2
+  },
+  "2237": {
+   "name": "Bredlow",
+   "team": "Stuttgart",
+   "nr": 1
+  },
+  "2247": {
+   "name": "Sosa",
+   "team": "Köln",
+   "nr": 3
+  },
+  "2255": {
+   "name": "Burkardt",
+   "team": "Frankfurt",
+   "nr": 9
+  },
+  "2261": {
+   "name": "Neuhaus",
+   "team": "M'gladbach",
+   "nr": 10
+  },
+  "2275": {
+   "name": "Baumgartner",
+   "team": "Leipzig",
+   "nr": 14
+  },
+  "2279": {
+   "name": "Rönnow",
+   "team": "Union Berlin",
+   "nr": 1
+  },
+  "2294": {
+   "name": "Pieper",
+   "team": "Bremen",
+   "nr": 5
+  },
+  "2300": {
+   "name": "Stanišić",
+   "team": "Bayern",
+   "nr": 44
+  },
+  "2301": {
+   "name": "Batista Meier",
+   "team": "Paderborn",
+   "nr": 7
+  },
+  "2302": {
+   "name": "Jeong",
+   "team": "Union Berlin",
+   "nr": 11
+  },
+  "2358": {
+   "name": "Krauß",
+   "team": "Köln",
+   "nr": 5
+  },
+  "2366": {
+   "name": "Davies",
+   "team": "Bayern",
+   "nr": 19
+  },
+  "2373": {
+   "name": "Kabak",
+   "team": "Hoffenheim",
+   "nr": 5
+  },
+  "2383": {
+   "name": "Schlotterbeck",
+   "team": "Dortmund",
+   "nr": 4
+  },
+  "2395": {
+   "name": "Ryerson",
+   "team": "Dortmund",
+   "nr": 26
+  },
+  "2399": {
+   "name": "Maloney",
+   "team": "Mainz",
+   "nr": 15
+  },
+  "2400": {
+   "name": "Trimmel",
+   "team": "Union Berlin",
+   "nr": 28
+  },
+  "2445": {
+   "name": "Funk",
+   "team": "Stuttgart",
+   "nr": 33
+  },
+  "2449": {
+   "name": "Hwang",
+   "team": "Schalke",
+   "nr": 7
+  },
+  "2471": {
+   "name": "Schubert",
+   "team": "Paderborn",
+   "nr": 1
+  },
+  "2476": {
+   "name": "Lee",
+   "team": "Mainz",
+   "nr": 7
+  },
+  "2491": {
+   "name": "Skarke",
+   "team": "Union Berlin",
+   "nr": 21
+  },
+  "2495": {
+   "name": "Boss",
+   "team": "Elversberg",
+   "nr": 28
+  },
+  "2498": {
+   "name": "Baack",
+   "team": "Paderborn",
+   "nr": 6
+  },
+  "2522": {
+   "name": "Raum",
+   "team": "Leipzig",
+   "nr": 22
+  },
+  "2536": {
+   "name": "Köbbing",
+   "team": "Köln",
+   "nr": 44
+  },
+  "2552": {
+   "name": "Bülter",
+   "team": "Köln",
+   "nr": 30
+  },
+  "2560": {
+   "name": "Sander",
+   "team": "M'gladbach",
+   "nr": 16
+  },
+  "2646": {
+   "name": "Becker",
+   "team": "Mainz",
+   "nr": 23
+  },
+  "2661": {
+   "name": "Diaby",
+   "team": "Leverkusen",
+   "nr": 19
+  },
+  "2687": {
+   "name": "Nkunku",
+   "team": "Leipzig",
+   "nr": 28
+  },
+  "2694": {
+   "name": "Stiller",
+   "team": "Stuttgart",
+   "nr": 6
+  },
+  "2702": {
+   "name": "Martel",
+   "team": "Mainz",
+   "nr": 5
+  },
+  "2714": {
+   "name": "Beier",
+   "team": "Dortmund",
+   "nr": 14
+  },
+  "2717": {
+   "name": "Skov",
+   "team": "Union Berlin",
+   "nr": 24
+  },
+  "2718": {
+   "name": "Skhiri",
+   "team": "Köln",
+   "nr": 6
+  },
+  "2722": {
+   "name": "Osterhage",
+   "team": "Freiburg",
+   "nr": 6
+  },
+  "2725": {
+   "name": "Bornauw",
+   "team": "Hamburg",
+   "nr": 33
+  },
+  "2736": {
+   "name": "Bensebaini",
+   "team": "Dortmund",
+   "nr": 5
+  },
+  "2746": {
+   "name": "Schick",
+   "team": "Leverkusen",
+   "nr": 14
+  },
+  "2749": {
+   "name": "Tigges",
+   "team": "Paderborn",
+   "nr": 27
+  },
+  "2762": {
+   "name": "Becker",
+   "team": "Schalke",
+   "nr": 5
+  },
+  "2764": {
+   "name": "Keitel",
+   "team": "Augsburg",
+   "nr": 14
+  },
+  "2765": {
+   "name": "Thielmann",
+   "team": "Köln",
+   "nr": 29
+  },
+  "2783": {
+   "name": "Tapsoba",
+   "team": "Leverkusen",
+   "nr": 12
+  },
+  "2803": {
+   "name": "Lemperle",
+   "team": "Hoffenheim",
+   "nr": 19
+  },
+  "2804": {
+   "name": "Musiala",
+   "team": "Bayern",
+   "nr": 10
+  },
+  "2822": {
+   "name": "Silas",
+   "team": "Mainz",
+   "nr": 26
+  },
+  "2842": {
+   "name": "Agu",
+   "team": "Bremen",
+   "nr": 27
+  },
+  "2846": {
+   "name": "Tillman",
+   "team": "Leverkusen",
+   "nr": 10
+  },
+  "2850": {
+   "name": "Olschowsky",
+   "team": "M'gladbach",
+   "nr": 23
+  },
+  "2852": {
+   "name": "Philipp",
+   "team": "Hoffenheim",
+   "nr": 37
+  },
+  "2854": {
+   "name": "Demirović",
+   "team": "Stuttgart",
+   "nr": 9
+  },
+  "2855": {
+   "name": "Ache",
+   "team": "Köln",
+   "nr": 9
+  },
+  "2862": {
+   "name": "Castrop",
+   "team": "M'gladbach",
+   "nr": 17
+  },
+  "2863": {
+   "name": "Knauff",
+   "team": "Frankfurt",
+   "nr": 7
+  },
+  "2864": {
+   "name": "Collins",
+   "team": "Frankfurt",
+   "nr": 34
+  },
+  "2876": {
+   "name": "Schallenberg",
+   "team": "Schalke",
+   "nr": 6
+  },
+  "2887": {
+   "name": "Dōan",
+   "team": "Frankfurt",
+   "nr": 20
+  },
+  "2895": {
+   "name": "Nebel",
+   "team": "Mainz",
+   "nr": 8
+  },
+  "2897": {
+   "name": "Reitz",
+   "team": "Leipzig",
+   "nr": 20
+  },
+  "2928": {
+   "name": "Petkov",
+   "team": "Elversberg",
+   "nr": 25
+  },
+  "2939": {
+   "name": "Dinkçi",
+   "team": "Bremen",
+   "nr": 18
+  },
+  "2941": {
+   "name": "Scally",
+   "team": "M'gladbach",
+   "nr": 29
+  },
+  "2967": {
+   "name": "El-Faouzi",
+   "team": "Schalke",
+   "nr": 23
+  },
+  "2977": {
+   "name": "Noll",
+   "team": "Paderborn",
+   "nr": 15
+  },
+  "2988": {
+   "name": "Leweling",
+   "team": "Stuttgart",
+   "nr": 18
+  },
+  "3019": {
+   "name": "Atubolu",
+   "team": "Frankfurt",
+   "nr": 1
+  },
+  "3022": {
+   "name": "Lasme",
+   "team": "Schalke",
+   "nr": 11
+  },
+  "3026": {
+   "name": "Günther",
+   "team": "Elversberg",
+   "nr": 21
+  },
+  "3027": {
+   "name": "Pieringer",
+   "team": "Paderborn",
+   "nr": 18
+  },
+  "3029": {
+   "name": "Ljubičić",
+   "team": "Schalke",
+   "nr": 21
+  },
+  "3041": {
+   "name": "Widmer",
+   "team": "Mainz",
+   "nr": 30
+  },
+  "3063": {
+   "name": "Chiarodia",
+   "team": "M'gladbach",
+   "nr": 2
+  },
+  "3069": {
+   "name": "Nmecha",
+   "team": "Dortmund",
+   "nr": 8
+  },
+  "3072": {
+   "name": "Urbig",
+   "team": "Bayern",
+   "nr": 40
+  },
+  "3081": {
+   "name": "Vidović",
+   "team": "Paderborn",
+   "nr": 40
+  },
+  "3089": {
+   "name": "Ito",
+   "team": "Bayern",
+   "nr": 21
+  },
+  "3102": {
+   "name": "Rothe",
+   "team": "Union Berlin",
+   "nr": 15
+  },
+  "3120": {
+   "name": "Bischof",
+   "team": "Bayern",
+   "nr": 8
+  },
+  "3124": {
+   "name": "Wimmer",
+   "team": "Hoffenheim",
+   "nr": 8
+  },
+  "3129": {
+   "name": "Itakura",
+   "team": "M'gladbach",
+   "nr": 6
+  },
+  "3139": {
+   "name": "Itten",
+   "team": "Bremen",
+   "nr": 26
+  },
+  "3158": {
+   "name": "Asllani",
+   "team": "Hoffenheim",
+   "nr": 11
+  },
+  "3166": {
+   "name": "Topp",
+   "team": "Bremen",
+   "nr": 9
+  },
+  "3176": {
+   "name": "Ibrahimović",
+   "team": "Augsburg",
+   "nr": 21
+  },
+  "3183": {
+   "name": "Kade",
+   "team": "Augsburg",
+   "nr": 30
+  },
+  "3187": {
+   "name": "Schäfer",
+   "team": "Union Berlin",
+   "nr": 13
+  },
+  "3190": {
+   "name": "Chabot",
+   "team": "Stuttgart",
+   "nr": 24
+  },
+  "3193": {
+   "name": "Tiago Tomás",
+   "team": "Stuttgart",
+   "nr": 8
+  },
+  "3204": {
+   "name": "Conté",
+   "team": "Hoffenheim",
+   "nr": 20
+  },
+  "3209": {
+   "name": "Engelhardt",
+   "team": "Freiburg",
+   "nr": 16
+  },
+  "3218": {
+   "name": "Backhaus",
+   "team": "Freiburg",
+   "nr": 1
+  },
+  "3228": {
+   "name": "Njinmah",
+   "team": "Bremen",
+   "nr": 11
+  },
+  "3232": {
+   "name": "Pfeiffer",
+   "team": "Elversberg",
+   "nr": 16
+  },
+  "3277": {
+   "name": "Muheim",
+   "team": "Hamburg",
+   "nr": 28
+  },
+  "3279": {
+   "name": "Vušković",
+   "team": "Hamburg",
+   "nr": 44
+  },
+  "3281": {
+   "name": "Reis",
+   "team": "Bremen",
+   "nr": 15
+  },
+  "3284": {
+   "name": "Rohr",
+   "team": "Elversberg",
+   "nr": 31
+  },
+  "3304": {
+   "name": "Matanović",
+   "team": "Freiburg",
+   "nr": 31
+  },
+  "3307": {
+   "name": "Bachmann",
+   "team": "Schalke",
+   "nr": 14
+  },
+  "3318": {
+   "name": "Königsdörffer",
+   "team": "Mainz",
+   "nr": 11
+  },
+  "3336": {
+   "name": "Marino",
+   "team": "Paderborn",
+   "nr": 30
+  },
+  "3350": {
+   "name": "Keidel",
+   "team": "Elversberg",
+   "nr": 43
+  },
+  "3364": {
+   "name": "Klaus",
+   "team": "Union Berlin",
+   "nr": 25
+  },
+  "3419": {
+   "name": "Raab",
+   "team": "Union Berlin",
+   "nr": 31
+  },
+  "3450": {
+   "name": "Kolke",
+   "team": "Bremen",
+   "nr": 25
+  },
+  "3453": {
+   "name": "Köhn",
+   "team": "Union Berlin",
+   "nr": 17
+  },
+  "3470": {
+   "name": "Caci",
+   "team": "Mainz",
+   "nr": 19
+  },
+  "3471": {
+   "name": "Hložek",
+   "team": "Hoffenheim",
+   "nr": 10
+  },
+  "3481": {
+   "name": "Stage",
+   "team": "Bremen",
+   "nr": 6
+  },
+  "3491": {
+   "name": "Klaas",
+   "team": "Paderborn",
+   "nr": 26
+  },
+  "3492": {
+   "name": "Hoffmeier",
+   "team": "Paderborn",
+   "nr": 33
+  },
+  "3516": {
+   "name": "Leopold",
+   "team": "M'gladbach",
+   "nr": 8
+  },
+  "3543": {
+   "name": "Brown",
+   "team": "Bayern",
+   "nr": 11
+  },
+  "3559": {
+   "name": "Ulrich",
+   "team": "Paderborn",
+   "nr": 28
+  },
+  "3754": {
+   "name": "Vázquez",
+   "team": "Leverkusen",
+   "nr": 17
+  },
+  "3759": {
+   "name": "Gutiérrez",
+   "team": "Leverkusen",
+   "nr": 3
+  },
+  "4199": {
+   "name": "García",
+   "team": "Leverkusen",
+   "nr": 24
+  },
+  "4292": {
+   "name": "Herold",
+   "team": "M'gladbach",
+   "nr": 20
+  },
+  "4296": {
+   "name": "Pejčinović",
+   "team": "Stuttgart",
+   "nr": 17
+  },
+  "4318": {
+   "name": "Oermann",
+   "team": "Leverkusen",
+   "nr": 15
+  },
+  "4333": {
+   "name": "Ullrich",
+   "team": "M'gladbach",
+   "nr": 26
+  },
+  "4335": {
+   "name": "Scherhant",
+   "team": "Freiburg",
+   "nr": 7
+  },
+  "4352": {
+   "name": "Nsoki",
+   "team": "Union Berlin",
+   "nr": 34
+  },
+  "4406": {
+   "name": "Dina Ebimbe",
+   "team": "Schalke",
+   "nr": 29
+  },
+  "4446": {
+   "name": "Kemlein",
+   "team": "Union Berlin",
+   "nr": 6
+  },
+  "4563": {
+   "name": "Badé",
+   "team": "Leverkusen",
+   "nr": 5
+  },
+  "4589": {
+   "name": "Diehl",
+   "team": "Stuttgart",
+   "nr": 31
+  },
+  "4596": {
+   "name": "Gruda",
+   "team": "Leipzig",
+   "nr": 10
+  },
+  "4598": {
+   "name": "Juranović",
+   "team": "Union Berlin",
+   "nr": 18
+  },
+  "4606": {
+   "name": "Kuruçay",
+   "team": "Schalke",
+   "nr": 4
+  },
+  "4654": {
+   "name": "Kömür",
+   "team": "Augsburg",
+   "nr": 10
+  },
+  "6061": {
+   "name": "Maza",
+   "team": "Leverkusen",
+   "nr": 30
+  },
+  "6080": {
+   "name": "Pavlović",
+   "team": "Bayern",
+   "nr": 45
+  },
+  "6081": {
+   "name": "Uzun",
+   "team": "Frankfurt",
+   "nr": 42
+  },
+  "6085": {
+   "name": "Seimen",
+   "team": "Stuttgart",
+   "nr": 41
+  },
+  "6104": {
+   "name": "Guiu",
+   "team": "Leipzig",
+   "nr": 9
+  },
+  "6111": {
+   "name": "Hollerbach",
+   "team": "Mainz",
+   "nr": 17
+  },
+  "6148": {
+   "name": "Pinckert",
+   "team": "Elversberg",
+   "nr": 19
+  },
+  "6149": {
+   "name": "Lehmann",
+   "team": "Elversberg",
+   "nr": 1
+  },
+  "6158": {
+   "name": "Schnellbacher",
+   "team": "Elversberg",
+   "nr": 24
+  },
+  "6160": {
+   "name": "Kristof",
+   "team": "Elversberg",
+   "nr": 20
+  },
+  "6168": {
+   "name": "Fellhauer",
+   "team": "Augsburg",
+   "nr": 19
+  },
+  "6172": {
+   "name": "Adamu",
+   "team": "Schalke",
+   "nr": 20
+  },
+  "6174": {
+   "name": "Arthur",
+   "team": "Bremen",
+   "nr": 13
+  },
+  "6176": {
+   "name": "Seiwald",
+   "team": "Leipzig",
+   "nr": 13
+  },
+  "6183": {
+   "name": "Futkeu",
+   "team": "Elversberg",
+   "nr": 9
+  },
+  "6197": {
+   "name": "Curda",
+   "team": "Paderborn",
+   "nr": 17
+  },
+  "6199": {
+   "name": "Machino",
+   "team": "M'gladbach",
+   "nr": 18
+  },
+  "6201": {
+   "name": "Remberg",
+   "team": "Hamburg",
+   "nr": 21
+  },
+  "6209": {
+   "name": "Treu",
+   "team": "Freiburg",
+   "nr": 29
+  },
+  "6217": {
+   "name": "Philippe",
+   "team": "Paderborn",
+   "nr": 9
+  },
+  "6292": {
+   "name": "Hansen",
+   "team": "Paderborn",
+   "nr": 22
+  },
+  "6300": {
+   "name": "Ouédraogo",
+   "team": "Leipzig",
+   "nr": 8
+  },
+  "6319": {
+   "name": "Honorat",
+   "team": "M'gladbach",
+   "nr": 9
+  },
+  "6668": {
+   "name": "Minjae",
+   "team": "Bayern",
+   "nr": 3
+  },
+  "6745": {
+   "name": "Boniface",
+   "team": "Leverkusen",
+   "nr": 22
+  },
+  "6751": {
+   "name": "Pruhs",
+   "team": "Paderborn",
+   "nr": 31
+  },
+  "7156": {
+   "name": "Wöber",
+   "team": "Schalke",
+   "nr": 39
+  },
+  "7158": {
+   "name": "Undav",
+   "team": "Stuttgart",
+   "nr": 26
+  },
+  "7167": {
+   "name": "Lynen",
+   "team": "Bremen",
+   "nr": 14
+  },
+  "7215": {
+   "name": "Makengo",
+   "team": "Freiburg",
+   "nr": 33
+  },
+  "7216": {
+   "name": "Rosenfelder",
+   "team": "Freiburg",
+   "nr": 37
+  },
+  "7219": {
+   "name": "Jóhannesson",
+   "team": "Köln",
+   "nr": 8
+  },
+  "7224": {
+   "name": "Castello Jr.",
+   "team": "Leipzig",
+   "nr": 23
+  },
+  "7226": {
+   "name": "Kane",
+   "team": "Bayern",
+   "nr": 9
+  },
+  "7239": {
+   "name": "Finkgräfe",
+   "team": "Leipzig",
+   "nr": 35
+  },
+  "7242": {
+   "name": "Gosens",
+   "team": "Schalke",
+   "nr": 8
+  },
+  "7257": {
+   "name": "Stergiou",
+   "team": "Stuttgart",
+   "nr": 20
+  },
+  "7269": {
+   "name": "Tella",
+   "team": "Leverkusen",
+   "nr": 23
+  },
+  "7275": {
+   "name": "Santos",
+   "team": "Frankfurt",
+   "nr": 40
+  },
+  "7277": {
+   "name": "Chaïbi",
+   "team": "Frankfurt",
+   "nr": 8
+  },
+  "7278": {
+   "name": "Poreba",
+   "team": "Elversberg",
+   "nr": 8
+  },
+  "7282": {
+   "name": "Deman",
+   "team": "Bremen",
+   "nr": 2
+  },
+  "7283": {
+   "name": "Brackelmann",
+   "team": "Augsburg",
+   "nr": 2
+  },
+  "7320": {
+   "name": "Scheller",
+   "team": "Paderborn",
+   "nr": 25
+  },
+  "7325": {
+   "name": "Baum",
+   "team": "Frankfurt",
+   "nr": 2
+  },
+  "7336": {
+   "name": "Suso",
+   "team": "Augsburg",
+   "nr": 8
+  },
+  "7349": {
+   "name": "Jeltsch",
+   "team": "Stuttgart",
+   "nr": 29
+  },
+  "7350": {
+   "name": "Stange",
+   "team": "Hamburg",
+   "nr": 19
+  },
+  "7394": {
+   "name": "Amoako",
+   "team": "Hamburg",
+   "nr": 22
+  },
+  "7417": {
+   "name": "Aséko",
+   "team": "Frankfurt",
+   "nr": 15
+  },
+  "7441": {
+   "name": "Campbell",
+   "team": "Elversberg",
+   "nr": 39
+  },
+  "7463": {
+   "name": "Onyeka",
+   "team": "Elversberg",
+   "nr": 40
+  },
+  "7498": {
+   "name": "Boey",
+   "team": "Bayern",
+   "nr": 23
+  },
+  "7514": {
+   "name": "Le Joncour",
+   "team": "Elversberg",
+   "nr": 3
+  },
+  "7543": {
+   "name": "Moerstedt",
+   "team": "Hoffenheim",
+   "nr": 9
+  },
+  "7616": {
+   "name": "ter Horst",
+   "team": "Paderborn",
+   "nr": 21
+  },
+  "7673": {
+   "name": "Hajdari",
+   "team": "Hoffenheim",
+   "nr": 21
+  },
+  "7676": {
+   "name": "Rieder",
+   "team": "Augsburg",
+   "nr": 32
+  },
+  "7684": {
+   "name": "Aebischer",
+   "team": "Union Berlin",
+   "nr": 20
+  },
+  "7696": {
+   "name": "Labrović",
+   "team": "Augsburg",
+   "nr": 22
+  },
+  "7717": {
+   "name": "Prass",
+   "team": "Hoffenheim",
+   "nr": 22
+  },
+  "7721": {
+   "name": "Grüll",
+   "team": "Bremen",
+   "nr": 17
+  },
+  "7723": {
+   "name": "Querfeld",
+   "team": "Union Berlin",
+   "nr": 14
+  },
+  "7737": {
+   "name": "Veerman",
+   "team": "Dortmund",
+   "nr": 25
+  },
+  "7745": {
+   "name": "Coufal",
+   "team": "Hoffenheim",
+   "nr": 34
+  },
+  "7750": {
+   "name": "Hranác",
+   "team": "Hoffenheim",
+   "nr": 2
+  },
+  "7774": {
+   "name": "Konoplia",
+   "team": "M'gladbach",
+   "nr": 22
+  },
+  "7781": {
+   "name": "Sauer",
+   "team": "Stuttgart",
+   "nr": 44
+  },
+  "7963": {
+   "name": "Quansah",
+   "team": "Leverkusen",
+   "nr": 4
+  },
+  "8001": {
+   "name": "Lochoshvili",
+   "team": "Köln",
+   "nr": 24
+  },
+  "8061": {
+   "name": "Bakayoko",
+   "team": "Leipzig",
+   "nr": 11
+  },
+  "8166": {
+   "name": "Chuki",
+   "team": "Bremen",
+   "nr": 20
+  },
+  "8222": {
+   "name": "Sylla",
+   "team": "Schalke",
+   "nr": 9
+  },
+  "8227": {
+   "name": "Vandevoordt",
+   "team": "Leipzig",
+   "nr": 26
+  },
+  "8235": {
+   "name": "Gantenbein",
+   "team": "Schalke",
+   "nr": 17
+  },
+  "8247": {
+   "name": "Hendriks",
+   "team": "Stuttgart",
+   "nr": 3
+  },
+  "8252": {
+   "name": "Krattenmacher",
+   "team": "Elversberg",
+   "nr": 7
+  },
+  "8273": {
+   "name": "El Mala",
+   "team": "Köln",
+   "nr": 19
+  },
+  "8274": {
+   "name": "El Mala",
+   "team": "Köln",
+   "nr": 10
+  },
+  "8277": {
+   "name": "Becker",
+   "team": "Schalke",
+   "nr": 33
+  },
+  "8289": {
+   "name": "Petersson",
+   "team": "Hoffenheim",
+   "nr": 36
+  },
+  "8292": {
+   "name": "Castañeda",
+   "team": "Paderborn",
+   "nr": 5
+  },
+  "8296": {
+   "name": "Schmahl",
+   "team": "Elversberg",
+   "nr": 17
+  },
+  "8301": {
+   "name": "Sirch",
+   "team": "Elversberg",
+   "nr": 26
+  },
+  "8307": {
+   "name": "Sano",
+   "team": "Mainz",
+   "nr": 6
+  },
+  "8329": {
+   "name": "Olise",
+   "team": "Bayern",
+   "nr": 17
+  },
+  "8351": {
+   "name": "Højlund",
+   "team": "Frankfurt",
+   "nr": 6
+  },
+  "8355": {
+   "name": "Banks",
+   "team": "Augsburg",
+   "nr": 40
+  },
+  "8363": {
+   "name": "Yilmaz",
+   "team": "Freiburg",
+   "nr": 27
+  },
+  "8364": {
+   "name": "Ogbus",
+   "team": "Freiburg",
+   "nr": 43
+  },
+  "8367": {
+   "name": "Sambi Lokonga",
+   "team": "Hamburg",
+   "nr": 6
+  },
+  "8374": {
+   "name": "Terrier",
+   "team": "Leverkusen",
+   "nr": 11
+  },
+  "8381": {
+   "name": "Burcu",
+   "team": "Union Berlin",
+   "nr": 9
+  },
+  "8872": {
+   "name": "Sticker",
+   "team": "Paderborn",
+   "nr": 3
+  },
+  "8984": {
+   "name": "Awortwie-Grant",
+   "team": "Paderborn",
+   "nr": 4
+  },
+  "9224": {
+   "name": "Zimmerschied",
+   "team": "Elversberg",
+   "nr": 29
+  },
+  "9283": {
+   "name": "Zeitler",
+   "team": "Paderborn",
+   "nr": 38
+  },
+  "9384": {
+   "name": "Darvich",
+   "team": "Elversberg",
+   "nr": 10
+  },
+  "9440": {
+   "name": "Mane",
+   "team": "Dortmund",
+   "nr": 39
+  },
+  "9507": {
+   "name": "Nusa",
+   "team": "Leipzig",
+   "nr": 7
+  },
+  "9513": {
+   "name": "Hein",
+   "team": "Bremen",
+   "nr": 1
+  },
+  "9540": {
+   "name": "Lidberg",
+   "team": "M'gladbach",
+   "nr": 3
+  },
+  "9598": {
+   "name": "Gendrey",
+   "team": "Hoffenheim",
+   "nr": 15
+  },
+  "9600": {
+   "name": "Schlager",
+   "team": "Bremen",
+   "nr": 30
+  },
+  "9605": {
+   "name": "Grønbæk",
+   "team": "Hamburg",
+   "nr": 11
+  },
+  "9615": {
+   "name": "Al Dakhil",
+   "team": "Stuttgart",
+   "nr": 2
+  },
+  "9642": {
+   "name": "Matsima",
+   "team": "Augsburg",
+   "nr": 5
+  },
+  "9683": {
+   "name": "Ilic",
+   "team": "Union Berlin",
+   "nr": 23
+  },
+  "9684": {
+   "name": "Claude-Maurice",
+   "team": "Augsburg",
+   "nr": 20
+  },
+  "9698": {
+   "name": "Fábio Silva",
+   "team": "Dortmund",
+   "nr": 21
+  },
+  "9754": {
+   "name": "Bah",
+   "team": "Augsburg",
+   "nr": 35
+  },
+  "9776": {
+   "name": "Maksimović",
+   "team": "Leipzig",
+   "nr": 30
+  },
+  "9965": {
+   "name": "Sakar",
+   "team": "Augsburg",
+   "nr": 23
+  },
+  "9995": {
+   "name": "Mokwa",
+   "team": "Elversberg",
+   "nr": 42
+  },
+  "10004": {
+   "name": "Ebnoutalib",
+   "team": "Frankfurt",
+   "nr": 11
+  },
+  "10024": {
+   "name": "Schmied",
+   "team": "Köln",
+   "nr": 2
+  },
+  "10048": {
+   "name": "Duric",
+   "team": "Paderborn",
+   "nr": 8
+  },
+  "10049": {
+   "name": "Behrens",
+   "team": "Augsburg",
+   "nr": 16
+  },
+  "10106": {
+   "name": "Ljubičić",
+   "team": "Union Berlin",
+   "nr": 27
+  },
+  "10112": {
+   "name": "Jaquez",
+   "team": "Stuttgart",
+   "nr": 14
+  },
+  "10113": {
+   "name": "Gomis",
+   "team": "Leipzig",
+   "nr": 27
+  },
+  "10114": {
+   "name": "Chukwuemeka",
+   "team": "Dortmund",
+   "nr": 17
+  },
+  "10115": {
+   "name": "Svensson",
+   "team": "Dortmund",
+   "nr": 24
+  },
+  "10120": {
+   "name": "Røssing-Lelesiit",
+   "team": "Hamburg",
+   "nr": 38
+  },
+  "10122": {
+   "name": "Gruber",
+   "team": "Mainz",
+   "nr": 3
+  },
+  "10131": {
+   "name": "Stalmach",
+   "team": "Bremen",
+   "nr": 23
+  },
+  "10134": {
+   "name": "Schmetgens",
+   "team": "Bremen",
+   "nr": 33
+  },
+  "10789": {
+   "name": "Karl",
+   "team": "Bayern",
+   "nr": 42
+  },
+  "10916": {
+   "name": "Ayhan",
+   "team": "Schalke",
+   "nr": 43
+  },
+  "11006": {
+   "name": "Suzuki",
+   "team": "Freiburg",
+   "nr": 14
+  },
+  "11007": {
+   "name": "Irié",
+   "team": "Freiburg",
+   "nr": 22
+  },
+  "11008": {
+   "name": "Banzuzi",
+   "team": "Leipzig",
+   "nr": 6
+  },
+  "11010": {
+   "name": "Diks",
+   "team": "M'gladbach",
+   "nr": 4
+  },
+  "11043": {
+   "name": "Assignon",
+   "team": "Stuttgart",
+   "nr": 22
+  },
+  "11099": {
+   "name": "Bellingham",
+   "team": "Dortmund",
+   "nr": 7
+  },
+  "11100": {
+   "name": "Inácio",
+   "team": "Dortmund",
+   "nr": 40
+  },
+  "11101": {
+   "name": "Albert",
+   "team": "Dortmund",
+   "nr": 41
+  },
+  "11161": {
+   "name": "Machida",
+   "team": "Hoffenheim",
+   "nr": 28
+  },
+  "11162": {
+   "name": "Avdullahu",
+   "team": "Hoffenheim",
+   "nr": 7
+  },
+  "11170": {
+   "name": "Müller",
+   "team": "Paderborn",
+   "nr": 2
+  },
+  "11186": {
+   "name": "Maluze",
+   "team": "Frankfurt",
+   "nr": 37
+  },
+  "11253": {
+   "name": "Mickelson",
+   "team": "Elversberg",
+   "nr": 2
+  },
+  "11255": {
+   "name": "Katic",
+   "team": "Schalke",
+   "nr": 25
+  },
+  "11261": {
+   "name": "Kawasaki",
+   "team": "Mainz",
+   "nr": 24
+  },
+  "11262": {
+   "name": "Musah",
+   "team": "Bremen",
+   "nr": 29
+  },
+  "11512": {
+   "name": "Capaldo",
+   "team": "Hamburg",
+   "nr": 24
+  },
+  "11513": {
+   "name": "Kofane",
+   "team": "Leverkusen",
+   "nr": 35
+  },
+  "11556": {
+   "name": "Massengo",
+   "team": "Augsburg",
+   "nr": 4
+  },
+  "11570": {
+   "name": "Sebulonsen",
+   "team": "Köln",
+   "nr": 28
+  },
+  "11591": {
+   "name": "Lenz",
+   "team": "Hoffenheim",
+   "nr": 32
+  },
+  "11631": {
+   "name": "Burger",
+   "team": "Hoffenheim",
+   "nr": 18
+  },
+  "11665": {
+   "name": "Potulski",
+   "team": "Mainz",
+   "nr": 48
+  },
+  "11666": {
+   "name": "Kinzig",
+   "team": "Mainz",
+   "nr": 40
+  },
+  "11675": {
+   "name": "Díaz",
+   "team": "Bayern",
+   "nr": 14
+  },
+  "11680": {
+   "name": "Eichhorn",
+   "team": "Leverkusen",
+   "nr": 18
+  },
+  "11748": {
+   "name": "Mohya",
+   "team": "M'gladbach",
+   "nr": 36
+  },
+  "11752": {
+   "name": "Omari",
+   "team": "Hamburg",
+   "nr": 17
+  },
+  "11756": {
+   "name": "Culbreath",
+   "team": "Leverkusen",
+   "nr": 42
+  },
+  "11875": {
+   "name": "van den Berg",
+   "team": "Köln",
+   "nr": 33
+  },
+  "11886": {
+   "name": "Rômulo",
+   "team": "Leipzig",
+   "nr": 40
+  },
+  "11949": {
+   "name": "Nandja",
+   "team": "Hamburg",
+   "nr": 43
+  },
+  "11955": {
+   "name": "El Khannouss",
+   "team": "Stuttgart",
+   "nr": 11
+  },
+  "11956": {
+   "name": "Fernández",
+   "team": "Leverkusen",
+   "nr": 6
+  },
+  "11957": {
+   "name": "Ben Seghir",
+   "team": "Leverkusen",
+   "nr": 29
+  },
+  "11958": {
+   "name": "Castro-Montes",
+   "team": "Köln",
+   "nr": 17
+  },
+  "11959": {
+   "name": "Daghim",
+   "team": "Hoffenheim",
+   "nr": 14
+  },
+  "11967": {
+   "name": "Vieira",
+   "team": "Hamburg",
+   "nr": 20
+  },
+  "12158": {
+   "name": "Vozar",
+   "team": "Schalke",
+   "nr": 38
+  },
+  "12243": {
+   "name": "Fleck",
+   "team": "M'gladbach",
+   "nr": 27
+  },
+  "12262": {
+   "name": "Millgramm",
+   "team": "Paderborn",
+   "nr": 19
+  },
+  "12263": {
+   "name": "Schnitzer",
+   "team": "Augsburg",
+   "nr": 37
+  },
+  "12284": {
+   "name": "Kosugi",
+   "team": "Frankfurt",
+   "nr": 26
+  },
+  "12285": {
+   "name": "Arrhov",
+   "team": "Frankfurt",
+   "nr": 31
+  },
+  "12294": {
+   "name": "Amaimouni",
+   "team": "Frankfurt",
+   "nr": 29
+  },
+  "12297": {
+   "name": "Tanaka",
+   "team": "Schalke",
+   "nr": 13
+  },
+  "12314": {
+   "name": "Ndiaye",
+   "team": "Bayern",
+   "nr": 39
+  },
+  "12317": {
+   "name": "Adam",
+   "team": "Elversberg",
+   "nr": 15
+  },
+  "12321": {
+   "name": "Simpson-Pusey",
+   "team": "Köln",
+   "nr": 22
+  },
+  "12341": {
+   "name": "Ribeiro",
+   "team": "Augsburg",
+   "nr": 9
+  },
+  "12367": {
+   "name": "Spalt",
+   "team": "Stuttgart",
+   "nr": 47
+  },
+  "12368": {
+   "name": "Tangvik",
+   "team": "Hamburg",
+   "nr": 12
+  },
+  "12763": {
+   "name": "Latte Lath",
+   "team": "Union Berlin",
+   "nr": 29
+  },
+  "13431": {
+   "name": "Siebeking",
+   "team": "Schalke",
+   "nr": 36
+  },
+  "13433": {
+   "name": "Lemke",
+   "team": "Hamburg",
+   "nr": 37
+  },
+  "13438": {
+   "name": "Ruoppi",
+   "team": "Mainz",
+   "nr": 20
+  },
+  "13442": {
+   "name": "Bolin",
+   "team": "M'gladbach",
+   "nr": 38
+  },
+  "13448": {
+   "name": "Aouchiche",
+   "team": "Schalke",
+   "nr": 24
+  },
+  "13449": {
+   "name": "Ndiaye",
+   "team": "Bremen",
+   "nr": 16
+  },
+  "13472": {
+   "name": "Reggiani",
+   "team": "Dortmund",
+   "nr": 49
+  },
+  "13479": {
+   "name": "Ogundu",
+   "team": "Augsburg",
+   "nr": 39
+  },
+  "13629": {
+   "name": "Güther",
+   "team": "Union Berlin",
+   "nr": 49
+  },
+  "13671": {
+   "name": "Wisbereit",
+   "team": "Augsburg",
+   "nr": 48
+  },
+  "13806": {
+   "name": "Seol",
+   "team": "Augsburg",
+   "nr": 7
+  },
+  "13888": {
+   "name": "Doué",
+   "team": "Leverkusen",
+   "nr": 20
+  },
+  "14048": {
+   "name": "Goto",
+   "team": "Freiburg",
+   "nr": 42
+  },
+  "14140": {
+   "name": "Mensah",
+   "team": "Köln",
+   "nr": 14
+  },
+  "14241": {
+   "name": "Medina",
+   "team": "Leverkusen",
+   "nr": 2
+  },
+  "14249": {
+   "name": "El Aynaoui",
+   "team": "Leipzig",
+   "nr": 21
+  },
+  "14251": {
+   "name": "Saibari",
+   "team": "Bayern",
+   "nr": 34
+  },
+  "14256": {
+   "name": "El Ouahdi",
+   "team": "Hamburg",
+   "nr": 7
+  },
+  "14300": {
+   "name": "Okon-Engstler",
+   "team": "Köln",
+   "nr": 23
+  },
+  "14425": {
+   "name": "Møller Wolfe",
+   "team": "Hamburg",
+   "nr": 3
+  },
+  "14662": {
+   "name": "Lerma",
+   "team": "Dortmund",
+   "nr": 28
+  },
+  "14896": {
+   "name": "Koné",
+   "team": "Leipzig",
+   "nr": 2
+  },
+  "14899": {
+   "name": "Prates",
+   "team": "Dortmund",
+   "nr": 36
+  },
+  "14908": {
+   "name": "Abraha",
+   "team": "Hoffenheim",
+   "nr": 29
+  },
+  "14911": {
+   "name": "Lippmann",
+   "team": "Paderborn",
+   "nr": 29
+  },
+  "14914": {
+   "name": "Gayret",
+   "team": "Paderborn",
+   "nr": 44
+  },
+  "14917": {
+   "name": "Van den Bosch",
+   "team": "Union Berlin",
+   "nr": 4
+  },
+  "14920": {
+   "name": "Pimpong",
+   "team": "Frankfurt",
+   "nr": 35
+  },
+  "14923": {
+   "name": "Quetant",
+   "team": "Bremen",
+   "nr": 19
+  },
+  "14926": {
+   "name": "Soylu",
+   "team": "Bremen",
+   "nr": 34
+  },
+  "15181": {
+   "name": "Leszczynski",
+   "team": "M'gladbach",
+   "nr": 5
+  },
+  "15193": {
+   "name": "Rots",
+   "team": "Hoffenheim",
+   "nr": 39
+  },
+  "15196": {
+   "name": "Yamamoto",
+   "team": "Freiburg",
+   "nr": 20
+  },
+  "15199": {
+   "name": "Moreira",
+   "team": "Leverkusen",
+   "nr": 9
+  },
+  "15202": {
+   "name": "Uno",
+   "team": "M'gladbach",
+   "nr": 47
+  },
+  "15211": {
+   "name": "Gadou",
+   "team": "Dortmund",
+   "nr": 22
+  },
+  "15256": {
+   "name": "Wójcik",
+   "team": "Bremen",
+   "nr": 3
+  },
+  "15262": {
+   "name": "De Cat",
+   "team": "Hoffenheim",
+   "nr": 17
+  },
+  "15283": {
+   "name": "Adeline",
+   "team": "Hamburg",
+   "nr": 5
+  },
+  "15301": {
+   "name": "Gray",
+   "team": "Union Berlin",
+   "nr": 32
+  },
+  "15313": {
+   "name": "Erevbenagie",
+   "team": "Bremen",
+   "nr": 38
+  },
+  "15373": {
+   "name": "Heskey",
+   "team": "Köln",
+   "nr": 11
+  },
+  "15376": {
+   "name": "Estève",
+   "team": "Leipzig",
+   "nr": 3
+  },
+  "15472": {
+   "name": "Daka",
+   "team": "Hamburg",
+   "nr": 27
+  },
+  "15478": {
+   "name": "Nadir",
+   "team": "Hamburg",
+   "nr": 4
+  },
+  "15502": {
+   "name": "Binder",
+   "team": "Bayern",
+   "nr": 46
+  },
+  "15529": {
+   "name": "Ilicevic",
+   "team": "Frankfurt",
+   "nr": 23
+  },
+  "15589": {
+   "name": "Otávio",
+   "team": "Frankfurt",
+   "nr": 5
+  },
+  "15613": {
+   "name": "Hashioka",
+   "team": "M'gladbach",
+   "nr": 14
+  },
+  "16369": {
+   "name": "Onyedika",
+   "team": "Frankfurt",
+   "nr": 25
+  },
+  "16378": {
+   "name": "Karetsas",
+   "team": "Dortmund",
+   "nr": 19
+  },
+  "16564": {
+   "name": "Nguefack",
+   "team": "M'gladbach",
+   "nr": 34
+  },
+  "16567": {
+   "name": "Danfa",
+   "team": "M'gladbach",
+   "nr": 39
+  },
+  "16945": {
+   "name": "Dallinga",
+   "team": "Köln",
+   "nr": 27
+  },
+  "16948": {
+   "name": "Konstantelias",
+   "team": "Dortmund",
+   "nr": 45
+  },
+  "17179": {
+   "name": "Nakuzola",
+   "team": "Mainz",
+   "nr": 47
+  },
+  "17203": {
+   "name": "Moffi",
+   "team": "Hamburg",
+   "nr": 9
+  },
+  "17282": {
+   "name": "Moore",
+   "team": "Köln",
+   "nr": 47
+  },
+  "17285": {
+   "name": "Brassier",
+   "team": "Frankfurt",
+   "nr": 3
+  },
+  "17288": {
+   "name": "Regeer",
+   "team": "Bremen",
+   "nr": 44
+  },
+  "17306": {
+   "name": "Imeri",
+   "team": "Union Berlin",
+   "nr": 30
+  },
+  "17309": {
+   "name": "Nwaneri",
+   "team": "Dortmund",
+   "nr": 18
+  },
+  "18550": {
+   "name": "Codjo-Evora",
+   "team": "Bayern",
+   "nr": 36
+  }
+ },
+ "fehlt": [],
+ "fehler": [],
+ "beispiel": {
+  "i": "14908",
+  "fn": "Natnael",
+  "ln": "Abraha",
+  "shn": 29,
+  "tid": "14",
+  "tn": "Hoffenheim",
+  "oui": "0",
+  "st": 0,
+  "pos": 2,
+  "iposl": false,
+  "tp": 35,
+  "ap": 35,
+  "sec": 5763,
+  "g": 0,
+  "a": 0,
+  "pes": 0,
+  "cs": 0,
+  "mv": 591770,
+  "cv": 500000,
+  "tfhmvt": 76695,
+  "mvt": 1,
+  "day": 12,
+  "r": 0,
+  "y": 0,
+  "smc": 1,
+  "ismc": 1,
+  "smdc": 11,
+  "sl": true,
+  "hnl": true,
+  "plpt": "Ligainsider",
+  "plpurl": "content/file/ef187fece16544febb50bd330706fd7d.png",
+  "pim": "content/file/1835f49349d841c5aaa72de8234f2cb1.png",
+  "tim": "content/file/5212904732a04199aab426e44067347c.svg",
+  "ua": "content/file/4efc4e5f2e06404ea819fc0fe05197c5.png",
+  "mi": "12226",
+  "mc": 1
+ }
+}
