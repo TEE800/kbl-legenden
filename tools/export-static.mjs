@@ -56,7 +56,11 @@ async function save(url) {
   try {
     const { status, body } = await call(url);
     const out = status === 200 ? body : { __status: status, ...(body && typeof body === 'object' ? body : {}) };
-    fs.writeFileSync(path.join(DATA, key(url)), JSON.stringify(out));
+    // Kevin 04.12.: OpenLigaDB lief in eine Zeitüberschreitung, mvp-tipps.json bekam nur den Fehler und der Tippdienst fand
+    // kurz vor dem Anpfiff keine Managerliste mehr. Bei Serverfehlern darum den letzten guten Stand behalten.
+    const f = path.join(DATA, key(url));
+    if (status >= 500) { try { if (!JSON.parse(fs.readFileSync(f, 'utf8')).__status) { failed.push(`${url} (${status}, alter Stand behalten)`); return null; } } catch {} }
+    fs.writeFileSync(f, JSON.stringify(out));
     (status === 200 ? saved : failed).push(`${url} (${status})`);
     return status === 200 ? body : null;
   } catch (e) { failed.push(`${url} (${e.message})`); return null; }
