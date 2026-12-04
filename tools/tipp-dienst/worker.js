@@ -790,7 +790,8 @@ async function handle(req, env, cors) {
     await env.TIPPS.put(`rule:${day}`, JSON.stringify(next));
     return json({ ok: true, rule: next }, 200, cors);
   }
-  // Tipp nachtragen (nur Admin, erst nach dem Anpfiff). Ein eigener Tipp wird nie ueberschrieben, ein nachgetragener darf korrigiert werden.
+  // Tipp nachtragen oder aendern (nur Admin, erst nach dem Anpfiff). Kevin 04.12.: auch eigene Tipps duerfen geaendert werden;
+  // der urspruengliche Tipp bleibt als orig erhalten, geaenderte Tipps tragen wie nachgetragene die Markierung late.
   if (parts[2] === 'nachtrag' && req.method === 'PUT') {
     if (!isAdmin(env, body.adminCode)) return json({ error: 'Falscher Admin-Code.' }, 403, cors);
     if (!st.locked || st.status === 'upcoming') return json({ error: 'Nachtragen geht erst nach dem Anpfiff. Bis dahin tippt jeder selbst.' }, 409, cors);
@@ -799,10 +800,10 @@ async function handle(req, env, cors) {
     const playerId = String(body.playerId || ''), points = Number(body.points);
     if (!/^\d{1,10}$/.test(playerId) || !Number.isInteger(points) || points < -1000 || points > 2000) return json({ error: 'Bitte einen Spieler aus der Liste und eine ganze Punktzahl angeben.' }, 400, cors);
     const old = await env.TIPPS.get(`tip:${day}:${me.id}`, 'json');
-    if (old && !old.late) return json({ error: `${me.name} hat selbst getippt. Ein eigener Tipp wird nicht überschrieben.` }, 409, cors);
     const player = ((await siteJson(env, 'mvp-tipps_players.json')).players || []).find(p => String(p.id) === playerId);
     if (!player) return json({ error: 'Spieler nicht gefunden.' }, 400, cors);
-    const tip = { name: me.name, playerId, player: player.name, team: player.team, points, late: true, updatedAt: new Date().toISOString() };
+    const orig = old?.orig || (old && !old.late ? { playerId: old.playerId, player: old.player, team: old.team, points: old.points, updatedAt: old.updatedAt } : null);
+    const tip = { name: me.name, playerId, player: player.name, team: player.team, points, late: true, ...(orig ? { orig } : {}), updatedAt: new Date().toISOString() };
     await env.TIPPS.put(`tip:${day}:${me.id}`, JSON.stringify(tip));
     await snapUpdate(env, day, s => { s.tips[String(me.id)] = tip; });
     return json({ ok: true, tip }, 200, cors);

@@ -2345,7 +2345,7 @@ app.put('/api/mvp-tipps/:day/wertung',(req,res)=>{
  res.set('Cache-Control','no-store').json({ok:true,rule:rec.rule});
 });
 // Tipp nachtragen (nur Admin, erst nach dem Anpfiff), z. B. wenn ein Manager im Chat getippt hat.
-// Nur fuer Manager ohne eigenen Tipp; ein eigener Tipp wird nie ueberschrieben, ein nachgetragener darf korrigiert werden.
+// Kevin 04.12.: auch eigene Tipps darf der Admin aendern; der urspruengliche Tipp bleibt als orig, geaenderte tragen late.
 app.put('/api/mvp-tipps/:day/nachtrag',async(req,res)=>{
  const day=validDay(req.params.day),token=getToken(req);
  if(!token)return res.status(401).json({error:'Nicht angemeldet.'});
@@ -2358,10 +2358,10 @@ app.put('/api/mvp-tipps/:day/nachtrag',async(req,res)=>{
   const me=(await tippManagers(token)).find(m=>m.id===id);
   if(!me)return res.status(400).json({error:'Bitte einen Manager aus der Liste wählen.'});
   const all=readTipps(),rec=all[day]||(all[day]={tips:{}});rec.tips=rec.tips||{};
-  if(rec.tips[id]&&!rec.tips[id].late)return res.status(409).json({error:`${me.name} hat selbst getippt. Ein eigener Tipp wird nicht überschrieben.`});
   const player=(await loadAllPlayers(token)).players.get(playerId);
   if(!player)return res.status(400).json({error:'Spieler nicht gefunden.'});
-  rec.tips[id]={name:me.name,playerId,player:player.name,team:player.team,points,late:true,updatedAt:new Date().toISOString()};
+  const old=rec.tips[id],orig=old?.orig||(old&&!old.late?{playerId:old.playerId,player:old.player,team:old.team,points:old.points,updatedAt:old.updatedAt}:null);
+  rec.tips[id]={name:me.name,playerId,player:player.name,team:player.team,points,late:true,...(orig?{orig}:{}),updatedAt:new Date().toISOString()};
   saveTipps(all);tippTrackCache.delete(day);
   res.set('Cache-Control','no-store').json({ok:true,tip:rec.tips[id]});
  }catch(e){res.status(502).json({error:e.message});}
