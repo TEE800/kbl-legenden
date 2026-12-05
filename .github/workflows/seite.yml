@@ -62,6 +62,9 @@ jobs:
           echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
           # Kevin 10.11.: Start der PC-App stoesst genau einen kurzen Lauf an (kbl-pc-start.json). Laeuft gerade ein Spiel,
           # wird er ausgelassen (keine Livepunkte waehrend der Spiele); die Daten kommen dann mit dem Lauf nach Spielende.
+          # 5.12.: Der Tippdienst stoesst nach Spielende einen Lauf an (GitHub startet geplante Laeufe oft Stunden zu spaet).
+          # Darf sein Schluessel nur Dateien schreiben, kommt er als Commit "Spiele vorbei": kurzer Lauf ohne Spiel-Pruefung.
+          if [ "$EVENT" = "push" ] && [ "$MSG" = "Spiele vorbei" ]; then echo "pcstart=true" >> "$GITHUB_OUTPUT"; echo "aktiv=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "$EVENT" = "push" ] && [ "$MSG" = "PC-App gestartet" ]; then
             if node -e "fetch('https://api.openligadb.de/getmatchdata/bl1/2026',{signal:AbortSignal.timeout(15000)}).then(r=>r.json()).then(m=>{const n=Date.now();process.exit(m.some(x=>{const t=Date.parse(x.matchDateTimeUTC||x.matchDateTime);return t<=n&&t>=n-2.5*3600e3})?0:1)}).catch(()=>process.exit(1))"; then
               echo "Gerade laeuft ein Spiel: Lauf ausgelassen."; echo "aktiv=false" >> "$GITHUB_OUTPUT"; exit 0

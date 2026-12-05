@@ -15,6 +15,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DISPATCH: ${{ secrets.KBL_DISPATCH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         if: env.CLOUDFLARE_API_TOKEN != ''
@@ -26,6 +27,11 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != ''
         working-directory: tools/tipp-dienst
         run: npx --yes wrangler@4 deploy
+      # 5.12.: Schluessel, mit dem der Tippdienst nach Spielende einen Lauf von seite.yml anstoesst (Repository-Secret KBL_DISPATCH_TOKEN).
+      - name: GitHub-Schluessel fuer Laeufe nach Spielende
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.DISPATCH != ''
+        working-directory: tools/tipp-dienst
+        run: printf '%s' "$DISPATCH" | npx --yes wrangler@4 secret put GH_TOKEN
       - name: Kein Schluessel hinterlegt
         if: env.CLOUDFLARE_API_TOKEN == ''
         run: echo "CLOUDFLARE_API_TOKEN fehlt, worker.js bitte von Hand im Cloudflare-Editor einfuegen."
