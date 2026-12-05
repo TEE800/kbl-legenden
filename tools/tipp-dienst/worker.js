@@ -50,7 +50,7 @@ async function matchdays() {
       const times = games.map(g => ({ g, t: Date.parse(g.matchDateTimeUTC || g.matchDateTime) })).filter(x => Number.isFinite(x.t)).sort((a, b) => a.t - b.t);
       const complete = games.length === 9 && games.every(g => g.matchIsFinished === true);
       const first = times[0];
-      return { day, status: complete ? 'finished' : times.some(x => x.t <= now) ? 'live' : 'upcoming',
+      return { day, status: complete ? 'finished' : times.some(x => x.t <= now) ? 'live' : 'upcoming', kicks: times.map(x => x.t),
         firstKickoffUTC: first ? new Date(first.t).toISOString() : null,
         firstMatch: first ? `${first.g.team1?.teamName || 'Team 1'} – ${first.g.team2?.teamName || 'Team 2'}` : null };
     });
@@ -246,6 +246,40 @@ function liveLine(it) {
 }
 
 // Zeitplan: alle 5 Minuten. Schreibt in KV nur, wenn sich etwas tut (kostenloser Tarif: 1000 Schreibvorgaenge am Tag).
+// Laeufe nach Spielende anstossen (5.12.: GitHub startet die geplanten Laeufe oft Stunden zu spaet oder gar nicht,
+// am 5.12. kam der Lauf nach den 15:30-Spielen nicht). Je Anstosszeit einmal, 125 bis 185 Min. nach dem Anstoss
+// (gleiche Zeiten wie die geplanten Laeufe in seite.yml). Kickbase fragt der Tippdienst dafuer nicht.
+// Braucht das Geheimnis GH_TOKEN (GitHub-Schluessel fuer dieses Repository: Actions schreiben, sonst Contents schreiben).
+const GH_REPO = 'TEE800/kbl-legenden';
+async function ghFetch(env, path, init = {}) {
+  return fetch(`https://api.github.com/repos/${GH_REPO}${path}`, { ...init, headers: { Authorization: `Bearer ${env.GH_TOKEN}`,
+    Accept: 'application/vnd.github+json', 'User-Agent': 'kbl-tipps', 'X-GitHub-Api-Version': '2022-11-28', ...(init.body ? { 'Content-Type': 'application/json' } : {}) } });
+}
+async function ghStart(env, why) {
+  const r = await ghFetch(env, '/actions/workflows/seite.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { live: 'true' } }) });
+  if (r.ok) return 'dispatch';
+  const err1 = `dispatch HTTP ${r.status}`;
+  // Ersatz, falls der Schluessel nur Contents darf: kbl-pc-start.json schreiben (startet seite.yml ueber push).
+  const path = '/contents/kbl-pc-start.json', g = await ghFetch(env, path + '?ref=main');
+  const sha = g.ok ? (await g.json()).sha : undefined;
+  const content = btoa(JSON.stringify({ at: new Date().toISOString(), grund: why }) + '\n');
+  const p = await ghFetch(env, path, { method: 'PUT', body: JSON.stringify({ message: 'Spiele vorbei', content, branch: 'main', ...(sha ? { sha } : {}) }) });
+  if (p.ok) return 'commit';
+  throw new Error(`${err1}, commit HTTP ${p.status}`);
+}
+async function ghTick(env, days) {
+  if (!env.GH_TOKEN) return;
+  const now = Date.now(), kicks = [...new Set(days.flatMap(d => d.kicks || []))];
+  const t = kicks.filter(k => now >= k + 125 * 60e3 && now < k + 185 * 60e3).sort((a, b) => b - a)[0];
+  if (!t) return;
+  const key = `gh:run:${t}`;
+  if (await env.TIPPS.get(key)) return;
+  let st;
+  try { st = { ok: true, how: await ghStart(env, `Anstoss ${new Date(t).toISOString()}`) }; await env.TIPPS.put(key, '1', { expirationTtl: 7 * 86400 }); }
+  catch (e) { st = { ok: false, fehler: e.message }; }
+  await env.TIPPS.put('gh:status', JSON.stringify({ ...st, at: new Date(now).toISOString(), anstoss: new Date(t).toISOString() }));
+}
+
 async function pushTick(env) {
   const now = Date.now(), days = await matchdays(), outbox = [];
   const stateKey = d => `push:st:${d}`;
@@ -821,7 +855,11 @@ async function handle(req, env, cors) {
 
 export default {
   // Zeitplan (Cron-Trigger alle 5 Minuten, wrangler.toml bzw. Cloudflare-Dashboard): Push-Nachrichten.
-  async scheduled(event, env, ctx) { if (env.TIPPS) ctx.waitUntil(pushTick(env).catch(e => console.log('Push:', e.message))); },
+  async scheduled(event, env, ctx) {
+    if (!env.TIPPS) return;
+    ctx.waitUntil(matchdays().then(d => ghTick(env, d)).catch(e => console.log('GitHub:', e.message)));
+    ctx.waitUntil(pushTick(env).catch(e => console.log('Push:', e.message)));
+  },
   async fetch(req, env) {
     // Nur die eigene Online-Seite darf aus dem Browser zugreifen (ALLOWED_ORIGIN, Standard: Herkunft von SITE_URL).
     const allowed = String(env.ALLOWED_ORIGIN || (env.SITE_URL ? new URL(env.SITE_URL).origin : '')).replace(/\/+$/, '');
@@ -829,6 +867,7 @@ export default {
     const cors = origin && (origin === allowed || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) ? { 'Access-Control-Allow-Origin': origin, 'Vary': 'Origin' } : {};
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'GET, PUT, POST, DELETE', 'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Code', 'Access-Control-Max-Age': '86400' } });
     if (!env.TIPPS) return json({ error: 'KV-Speicher TIPPS ist nicht verbunden.' }, 500, cors);
+    if (req.method === 'GET' && new URL(req.url).pathname === '/gh-status') return json({ token: !!env.GH_TOKEN, ...((await env.TIPPS.get('gh:status', 'json')) || {}) }, 200, cors);
     try { return await handle(req, env, cors); }
     catch (e) { return json({ error: e.message || 'Fehler im Tippdienst.' }, 502, cors); }
   }
