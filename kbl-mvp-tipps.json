@@ -1190,8 +1190,8 @@
       }
     },
     "liveMvp": {
-      "at": "2026-12-05T17:11:46.696Z",
-      "points": 325,
+      "at": "2026-12-05T22:59:57.639Z",
+      "points": 311,
       "players": [
         {
           "id": "2746",
@@ -1204,19 +1204,19 @@
           "id": "2746",
           "name": "Schick",
           "team": "Leverkusen",
-          "points": 325
+          "points": 311
         },
         {
           "id": "118",
           "name": "Grifo",
           "team": "Freiburg",
-          "points": 210
+          "points": 225
         },
         {
           "id": "2897",
           "name": "Reitz",
           "team": "Leipzig",
-          "points": 198
+          "points": 200
         },
         {
           "id": "2977",
@@ -1237,28 +1237,28 @@
           "points": 167
         },
         {
+          "id": "16369",
+          "name": "Onyedika",
+          "team": "Frankfurt",
+          "points": 165
+        },
+        {
           "id": "7498",
           "name": "Boey",
           "team": "Bayern",
           "points": 160
         },
         {
-          "id": "15283",
-          "name": "Adeline",
-          "team": "Hamburg",
-          "points": 153
-        },
-        {
           "id": "9754",
           "name": "Bah",
           "team": "Augsburg",
-          "points": 150
+          "points": 144
         },
         {
           "id": "7676",
           "name": "Rieder",
           "team": "Augsburg",
-          "points": 149
+          "points": 143
         }
       ],
       "checked": 474,
