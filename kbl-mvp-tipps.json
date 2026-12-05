@@ -1190,16 +1190,34 @@
       }
     },
     "liveMvp": {
-      "at": "2026-12-05T13:19:28.977Z",
-      "points": 175,
+      "at": "2026-12-05T17:11:46.696Z",
+      "points": 325,
       "players": [
         {
-          "id": "2977",
-          "name": "Noll",
-          "team": "Paderborn"
+          "id": "2746",
+          "name": "Schick",
+          "team": "Leverkusen"
         }
       ],
       "top10": [
+        {
+          "id": "2746",
+          "name": "Schick",
+          "team": "Leverkusen",
+          "points": 325
+        },
+        {
+          "id": "118",
+          "name": "Grifo",
+          "team": "Freiburg",
+          "points": 210
+        },
+        {
+          "id": "2897",
+          "name": "Reitz",
+          "team": "Leipzig",
+          "points": 198
+        },
         {
           "id": "2977",
           "name": "Noll",
@@ -1213,40 +1231,34 @@
           "points": 173
         },
         {
+          "id": "11959",
+          "name": "Daghim",
+          "team": "Hoffenheim",
+          "points": 167
+        },
+        {
           "id": "7498",
           "name": "Boey",
           "team": "Bayern",
           "points": 160
         },
         {
-          "id": "7320",
-          "name": "Scheller",
-          "team": "Paderborn",
-          "points": 104
+          "id": "15283",
+          "name": "Adeline",
+          "team": "Hamburg",
+          "points": 153
         },
         {
-          "id": "1964",
-          "name": "Götze",
-          "team": "Paderborn",
-          "points": 78
+          "id": "9754",
+          "name": "Bah",
+          "team": "Augsburg",
+          "points": 150
         },
         {
-          "id": "8292",
-          "name": "Castañeda",
-          "team": "Paderborn",
-          "points": 68
-        },
-        {
-          "id": "11675",
-          "name": "Díaz",
-          "team": "Bayern",
-          "points": 40
-        },
-        {
-          "id": "3336",
-          "name": "Marino",
-          "team": "Paderborn",
-          "points": 20
+          "id": "7676",
+          "name": "Rieder",
+          "team": "Augsburg",
+          "points": 149
         }
       ],
       "checked": 474,
