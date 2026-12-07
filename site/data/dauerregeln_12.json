@@ -1,1 +1,1 @@
-{"day":12,"rules":[{"code":"FV","name":"Frühverkauf","ab":1,"active":true}],"started":true,"start":{"at":"2026-12-07T18:00:00.000Z","by":"regel","begun":true},"accReady":true,"violations":[],"failures":[],"final":true,"updatedAt":"2026-12-07T18:10:23.777Z"}
+{"day":12,"rules":[{"code":"FV","name":"Frühverkauf","ab":1,"active":true}],"started":true,"start":{"at":"2026-12-07T18:00:00.000Z","by":"regel","begun":true},"accReady":true,"violations":[],"failures":[],"final":true,"updatedAt":"2026-12-07T18:19:38.254Z"}
