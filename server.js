@@ -2487,7 +2487,7 @@ async function detectAutoEvents({ token, day, lineupPlayers, ownerOf, getCenter:
 const TODO_FILE=path.join(process.cwd(),'kbl-todo-checks.json');
 function readTodos(){try{return JSON.parse(fs.readFileSync(TODO_FILE,'utf8'));}catch(e){if(e.code==='ENOENT')return {};throw e;}}
 function saveTodos(data){const tmp=TODO_FILE+'.tmp';fs.writeFileSync(tmp,JSON.stringify(data,null,2),{mode:0o600});fs.renameSync(tmp,TODO_FILE);}
-const validTodoKey=k=>typeof k==='string'&&/^[A-Z]{2,3}:\d{1,15}(:\d{1,12})?$/.test(k);
+const validTodoKey=k=>typeof k==='string'&&/^(?:[A-Z]{2,3}|HuHo):\d{1,15}(:\d{1,12})?$/.test(k);
 app.get('/api/todo-checks/:day',(req,res)=>{
   if(!getToken(req))return res.status(401).json({error:'Nicht angemeldet.'});
   const day=validDay(req.params.day);if(!day)return res.status(400).json({error:'Ungültiger Spieltag.'});
@@ -2528,10 +2528,10 @@ app.post('/api/bumsungen/:day',(req,res)=>{
   const clean={};
   for(const [id,v] of Object.entries(m)){
     if(!/^\d{1,15}$/.test(id)||!v||typeof v.name!=='string'||!v.name.trim()||v.name.length>60||!Number.isInteger(v.count)||v.count<0||v.count>60)return res.status(400).json({error:'Ungültige Angabe.'});
-    const rules={};for(const [r,n] of Object.entries(v.rules||{})){if(!/^[A-Z]{2,3}$/.test(r)||!Number.isInteger(n)||n<0||n>60)return res.status(400).json({error:'Ungültige Angabe.'});if(n)rules[r]=n;}
+    const rules={};for(const [r,n] of Object.entries(v.rules||{})){if(!/^(?:[A-Z]{2,3}|HuHo)$/.test(r)||!Number.isInteger(n)||n<0||n>60)return res.status(400).json({error:'Ungültige Angabe.'});if(n)rules[r]=n;}
     const dir={};for(const k of ['out','in','other'])if(v[k]!==undefined){if(!Number.isInteger(v[k])||v[k]<0||v[k]>60)return res.status(400).json({error:'Ungültige Angabe.'});dir[k]=v[k];}
     let moves;if(v.moves!==undefined){if(!Array.isArray(v.moves)||v.moves.length>40)return res.status(400).json({error:'Ungültige Angabe.'});
-      moves=[];for(const x of v.moves){if(!x||!/^[A-Z]{2,3}$/.test(x.r)||!['o','i','x'].includes(x.d)||typeof x.t!=='string'||x.t.length>200)return res.status(400).json({error:'Ungültige Angabe.'});moves.push({r:x.r,d:x.d,t:x.t});}}
+      moves=[];for(const x of v.moves){if(!x||!/^(?:[A-Z]{2,3}|HuHo)$/.test(x.r)||!['o','i','x'].includes(x.d)||typeof x.t!=='string'||x.t.length>200)return res.status(400).json({error:'Ungültige Angabe.'});moves.push({r:x.r,d:x.d,t:x.t});}}
     clean[id]={name:v.name.trim(),count:v.count,rules,...dir,...(moves?{moves}:{})};
   }
   try{
