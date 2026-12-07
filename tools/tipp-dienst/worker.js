@@ -584,7 +584,7 @@ async function handleNutzung(req, env, cors, parts, body) {
 // BumsParade-Haken von der Online-Seite (Kevin-Wunsch): nur mit Admin-Code. KV haken:<day> = { key: {done, target?, removed?, at} },
 // done:false bleibt als Eintrag stehen (zaehlt gegen einen aelteren Haken vom PC). Der GitHub-Export mischt alles nach "at" in
 // kbl-todo-checks.json, die Online-Seite mischt es beim Anzeigen sofort dazu.
-const HAKEN_KEY = /^[A-Z]{2,3}:\d{1,15}(:\d{1,12})?$/;
+const HAKEN_KEY = /^(?:[A-Z]{2,3}|HuHo):\d{1,15}(:\d{1,12})?$/; // HuHo hat Kleinbuchstaben (07.12.: Haken scheiterten)
 async function adminTry(env, code) {
   const fails = ((await env.TIPPS.get('fail:haken', 'json')) || []).filter(t => Date.now() - t < 15 * 60e3);
   if (fails.length >= 5) return { ok: false, status: 429, error: 'Zu viele falsche Codes. Bitte in 15 Minuten erneut versuchen.' };
