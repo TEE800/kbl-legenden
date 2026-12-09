@@ -255,20 +255,35 @@ async function ghFetch(env, path, init = {}) {
   return fetch(`https://api.github.com/repos/${GH_REPO}${path}`, { ...init, headers: { Authorization: `Bearer ${env.GH_TOKEN}`,
     Accept: 'application/vnd.github+json', 'User-Agent': 'kbl-tipps', 'X-GitHub-Api-Version': '2022-11-28', ...(init.body ? { 'Content-Type': 'application/json' } : {}) } });
 }
-async function ghStart(env, why) {
-  const r = await ghFetch(env, '/actions/workflows/seite.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { live: 'true' } }) });
+async function ghStart(env, why, voll = false) {
+  const r = await ghFetch(env, '/actions/workflows/seite.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { live: voll ? 'false' : 'true' } }) });
   if (r.ok) return 'dispatch';
   const err1 = `dispatch HTTP ${r.status}`;
   // Ersatz, falls der Schluessel nur Contents darf: kbl-pc-start.json schreiben (startet seite.yml ueber push).
   const path = '/contents/kbl-pc-start.json', g = await ghFetch(env, path + '?ref=main');
   const sha = g.ok ? (await g.json()).sha : undefined;
   const content = btoa(JSON.stringify({ at: new Date().toISOString(), grund: why }) + '\n');
-  const p = await ghFetch(env, path, { method: 'PUT', body: JSON.stringify({ message: 'Spiele vorbei', content, branch: 'main', ...(sha ? { sha } : {}) }) });
+  // "Spiele vorbei" = kurzer Lauf; jede andere Commit-Nachricht startet seite.yml voll.
+  const p = await ghFetch(env, path, { method: 'PUT', body: JSON.stringify({ message: voll ? 'Nach der BumsParade' : 'Spiele vorbei', content, branch: 'main', ...(sha ? { sha } : {}) }) });
   if (p.ok) return 'commit';
   throw new Error(`${err1}, commit HTTP ${p.status}`);
 }
+// Nach der BumsParade (9.12.): GitHub startete den geplanten Voll-Lauf Mo 23 Uhr am 30.11. und 7.12. gar nicht, darum
+// stoesst der Tippdienst ihn Mo zwischen 23:00 und 23:30 Uhr (deutsche Zeit) einmal selbst an.
+async function ghMontag(env) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { ...BERLIN, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  if (p.weekday !== 'Mon' || Number(p.hour) !== 23 || Number(p.minute) >= 30) return;
+  const key = `gh:montag:${p.year}-${p.month}-${p.day}`;
+  if (await env.TIPPS.get(key)) return;
+  let st;
+  try { st = { ok: true, how: await ghStart(env, 'nach der BumsParade', true) }; await env.TIPPS.put(key, '1', { expirationTtl: 7 * 86400 }); }
+  catch (e) { st = { ok: false, fehler: e.message }; }
+  await env.TIPPS.put('gh:status', JSON.stringify({ ...st, at: new Date().toISOString(), montag: true }));
+}
 async function ghTick(env, days) {
   if (!env.GH_TOKEN) return;
+  await ghMontag(env);
   const now = Date.now(), kicks = [...new Set(days.flatMap(d => d.kicks || []))];
   const t = kicks.filter(k => now >= k + 125 * 60e3 && now < k + 185 * 60e3).sort((a, b) => b - a)[0];
   if (!t) return;
