@@ -18,6 +18,11 @@ on:
     - cron: '1 19 * * 1'
     # Kevin 30.11.: nach der BumsParade Mo 23 Uhr (Winterzeit) ein Voll-Lauf, damit man sieht, ob alle Aufgaben umgesetzt sind.
     - cron: '1 22 * * 1'
+    # 9.12.: GitHub hat den 23-Uhr-Lauf am 30.11. und 7.12. gar nicht gestartet (Kimmich-TL von Stammler9 stand erst am
+    # Dienstagmorgen online). Darum zwei Ersatzversuche; sie laufen nur, wenn seit 23 Uhr noch kein Voll-Lauf da ist.
+    # Zusaetzlich stoesst der Tippdienst Mo 23 Uhr selbst einen Voll-Lauf an (sobald KBL_DISPATCH_TOKEN hinterlegt ist).
+    - cron: '31 22 * * 1'
+    - cron: '7 23 * * 1'
     - cron: '7 4 * * *'      # einmal taeglich (5:07 Uhr Winterzeit, 6:07 Uhr Sommerzeit) alles neu: Korrekturen, Transfers, Tabelle
     # Ersatz (24.11.: GitHub hat den 5:07-Lauf ausgelassen und die Montagslaeufe erst um 4:22/5:14 Uhr nachgeliefert):
     # laeuft nur, wenn heute noch kein Voll-Lauf da ist. 25.11.: GitHub liess 4:07 und 5:37 UTC beide aus, darum zwei weitere Versuche.
@@ -89,7 +94,12 @@ jobs:
             fi
           fi
           # Nach der BumsParade (Kevin 30.11.): Mo 23 Uhr immer voll (Verkaeufe, Empfaenger, Haken neu), ausser ein Spiel laeuft.
-          if [ "$EVENT" = "schedule" ] && [ "$SCHED" = "1 22 * * 1" ]; then
+          if [ "$EVENT" = "schedule" ] && { [ "$SCHED" = "1 22 * * 1" ] || [ "$SCHED" = "31 22 * * 1" ] || [ "$SCHED" = "7 23 * * 1" ]; }; then
+            # Schon ein Voll-Lauf nach 23 Uhr (Tippdienst oder frueherer Versuch)? Stand frisch von main lesen, nicht vom Startzeitpunkt.
+            git fetch -q --depth=1 origin main || true
+            if git show origin/main:site/data/_meta.json 2>/dev/null | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const m=JSON.parse(s);const n=new Date();const g=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),21,55);process.exit(m.mode==='full'&&Date.parse(m.exportedAt)>=g?0:1)}catch{process.exit(1)}})"; then
+              echo "Nach der BumsParade schon ein Voll-Lauf da: ausgelassen."; echo "aktiv=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
             if node -e "fetch('https://api.openligadb.de/getmatchdata/bl1/2026',{signal:AbortSignal.timeout(15000)}).then(r=>r.json()).then(m=>{const n=Date.now();process.exit(m.some(x=>{const t=Date.parse(x.matchDateTimeUTC||x.matchDateTime);return t<=n&&t>=n-2.5*3600e3})?0:1)}).catch(()=>process.exit(1))"; then
               echo "Gerade laeuft ein Spiel: Lauf ausgelassen."; echo "aktiv=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
