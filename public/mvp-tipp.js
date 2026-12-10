@@ -161,7 +161,7 @@
    return pts?'volltreffer':'name';
   }
   // "Punktbester Spieler (der Aufsteiger)": wer den Besten tippt; nennt die Regel Vereine, zaehlen nur deren Spieler (ruleTeams).
-  if(/punktbest|beste\w* (feld)?spieler|meiste\w* punkte|hoechste\w* punkt/.test(t))return 'volltreffer';
+  if(/punktbest|beste\w* (feld)?spieler|beste\w* punkter|meiste\w* punkte|hoechste\w* punkt/.test(t))return 'volltreffer';
   if(/(eigen|getippt|seine|ihre)\w* *spieler/.test(t)&&/genau|naechst|nah/.test(t))return 'prognose';
   return null;
  }
@@ -169,10 +169,12 @@
  // Ohne Wertungswörter im Text (ST 12: nur Rückennummer-Bedingungen) gilt die Wertung des passenden Listeneintrags (gleich wie tippKind in server.js).
  const kindOf=d=>d.rule?.wertung||(d.rule&&d.rule.id!=='eigene'?d.rule.id:detectWertung(d.rule?.text)||listeOf(d.day,normT(d.rule?.text))?.wertung||null);
  // Vereine, die der Regeltext nennt (gleiche Funktion wie in server.js). Leer = alle Spieler zählen.
+ // Gängige Kurznamen der Vereine (Kevin 10.12., ST 13 „Partie HSV - Schalke“): Schlüssel = Vereinsname klein, ohne Umlaute.
+ const TEAM_ALIAS={hamburg:['hsv'],bremen:['werder'],dortmund:['bvb'],leverkusen:['bayer'],frankfurt:['eintracht','sge'],'union berlin':['union'],hoffenheim:['tsg'],leipzig:['rb'],stuttgart:['vfb'],schalke:['s04'],augsburg:['fca'],'m\'gladbach':['gladbach','bmg','fohlen'],koeln:['fc koeln','effzeh'],mainz:['fsv'],paderborn:['scp'],elversberg:['sve'],freiburg:['scf']};
  function ruleTeams(text,teams){
   const n=v=>String(v||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/\s+/g,' ');
   const t=n(text);
-  return [...new Set(teams)].filter(x=>{const k=n(x);return [k,...k.split(/['\s]/).filter(w=>w.length>=5)].some(w=>w.length>=4&&new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}([^a-z0-9]|$)`).test(t));});
+  return [...new Set(teams)].filter(x=>{const k=n(x);return [k,...k.split(/['\s]/).filter(w=>w.length>=5),...(TEAM_ALIAS[k]||[])].some(w=>(w.length>=4||(TEAM_ALIAS[k]||[]).includes(w))&&new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}([^a-z0-9]|$)`).test(t));});
  }
  // Vereine nach Tabellenplatz ("obere/untere Tabellenhälfte", gleiche Funktion wie in server.js). order = Tabelle vor dem Anpfiff.
  function ruleTableTeams(text,order){
