@@ -1268,5 +1268,16 @@
         "liste"
       ]
     }
+  },
+  "13": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Not oder Elend?\nGesucht wird der beste Punkter der Partie HSV - Schalke.",
+      "by": {
+        "id": "699062",
+        "name": "T800"
+      }
+    }
   }
 }
