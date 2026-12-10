@@ -43,7 +43,7 @@
    "approvedAt": "2026-11-30T22:34:30.347Z"
   }
  },
- "stand": "Spieltagsbericht 12: Entwurf geschrieben, wartet auf Freigabe (claude-sonnet-5-5, 18542 rein, 9448 raus).",
+ "stand": "Spieltagsbericht 12: Nachbessern brachte nichts, Entwurf unverändert. Wartet auf Freigabe in der App.",
  "entwuerfe": {
   "7": {
    "vorgaben": 5,
@@ -2647,11 +2647,12 @@
     "1.7",
     "-10.7",
     "10.7"
-   ]
+   ],
+   "nachbesserungVersucht": "2026-12-10T10:07:00.871Z"
   }
  },
  "schluessel": {
   "ok": true,
-  "geprueft": "2026-12-09"
+  "geprueft": "2026-12-10"
  }
 }
