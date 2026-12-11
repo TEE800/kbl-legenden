@@ -1278,6 +1278,184 @@
         "id": "699062",
         "name": "T800"
       }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "3279",
+        "player": "Vušković",
+        "team": "Hamburg",
+        "points": 223,
+        "updatedAt": "2026-12-10T14:57:37.779Z"
+      },
+      "841764": {
+        "name": "Hasan",
+        "playerId": "9605",
+        "player": "Grønbæk",
+        "team": "Hamburg",
+        "points": 288,
+        "updatedAt": "2026-12-10T10:08:45.506Z"
+      },
+      "1386995": {
+        "name": "Adam",
+        "playerId": "11967",
+        "player": "Vieira",
+        "team": "Hamburg",
+        "points": 182,
+        "updatedAt": "2026-12-11T18:28:32.926Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "670",
+        "player": "Karaman",
+        "team": "Schalke",
+        "points": 212,
+        "updatedAt": "2026-12-11T10:51:38.674Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "3279",
+        "player": "Vušković",
+        "team": "Hamburg",
+        "points": 211,
+        "updatedAt": "2026-12-11T18:58:13.471Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "9605",
+        "player": "Grønbæk",
+        "team": "Hamburg",
+        "points": 297,
+        "updatedAt": "2026-12-10T22:00:22.532Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "9605",
+        "player": "Grønbæk",
+        "team": "Hamburg",
+        "points": 267,
+        "updatedAt": "2026-12-11T18:38:58.625Z"
+      },
+      "1927404": {
+        "name": "LQ_R3lax0",
+        "playerId": "11967",
+        "player": "Vieira",
+        "team": "Hamburg",
+        "points": 291,
+        "updatedAt": "2026-12-10T14:13:36.356Z"
+      },
+      "1929473": {
+        "name": "Mic193",
+        "playerId": "9605",
+        "player": "Grønbæk",
+        "team": "Hamburg",
+        "points": 267,
+        "updatedAt": "2026-12-10T10:24:17.410Z"
+      },
+      "2038365": {
+        "name": "Fcpkicker",
+        "playerId": "11967",
+        "player": "Vieira",
+        "team": "Hamburg",
+        "points": 211,
+        "updatedAt": "2026-12-10T20:41:40.484Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "3279",
+        "player": "Vušković",
+        "team": "Hamburg",
+        "points": 156,
+        "updatedAt": "2026-12-11T11:24:39.392Z"
+      },
+      "2789934": {
+        "name": "Hansaaufdie1",
+        "playerId": "9605",
+        "player": "Grønbæk",
+        "team": "Hamburg",
+        "points": 205,
+        "updatedAt": "2026-12-11T18:44:47.733Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-12-11T20:51:27.148Z",
+      "points": 148,
+      "players": [
+        {
+          "id": "2449",
+          "name": "Hwang",
+          "team": "Schalke"
+        }
+      ],
+      "top10": [
+        {
+          "id": "2449",
+          "name": "Hwang",
+          "team": "Schalke",
+          "points": 148
+        },
+        {
+          "id": "11255",
+          "name": "Katic",
+          "team": "Schalke",
+          "points": 141
+        },
+        {
+          "id": "670",
+          "name": "Karaman",
+          "team": "Schalke",
+          "points": 135
+        },
+        {
+          "id": "2967",
+          "name": "El-Faouzi",
+          "team": "Schalke",
+          "points": 117
+        },
+        {
+          "id": "8222",
+          "name": "Sylla",
+          "team": "Schalke",
+          "points": 106
+        },
+        {
+          "id": "7242",
+          "name": "Gosens",
+          "team": "Schalke",
+          "points": 103
+        },
+        {
+          "id": "10916",
+          "name": "Ayhan",
+          "team": "Schalke",
+          "points": 83
+        },
+        {
+          "id": "32",
+          "name": "Karius",
+          "team": "Schalke",
+          "points": 69
+        },
+        {
+          "id": "4606",
+          "name": "Kuruçay",
+          "team": "Schalke",
+          "points": 59
+        },
+        {
+          "id": "14256",
+          "name": "El Ouahdi",
+          "team": "Hamburg",
+          "points": 47
+        }
+      ],
+      "checked": 475,
+      "failed": 0,
+      "reliable": true,
+      "pool": [
+        "Hamburg",
+        "Schalke"
+      ]
     }
   }
 }
