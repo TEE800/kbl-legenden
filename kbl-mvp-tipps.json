@@ -1378,75 +1378,75 @@
       }
     },
     "liveMvp": {
-      "at": "2026-12-11T20:51:27.148Z",
-      "points": 148,
+      "at": "2026-12-12T08:56:04.819Z",
+      "points": 226,
       "players": [
         {
-          "id": "2449",
-          "name": "Hwang",
+          "id": "11255",
+          "name": "Katic",
           "team": "Schalke"
         }
       ],
       "top10": [
         {
-          "id": "2449",
-          "name": "Hwang",
-          "team": "Schalke",
-          "points": 148
-        },
-        {
           "id": "11255",
           "name": "Katic",
           "team": "Schalke",
-          "points": 141
+          "points": 226
         },
         {
           "id": "670",
           "name": "Karaman",
           "team": "Schalke",
-          "points": 135
+          "points": 193
         },
         {
-          "id": "2967",
-          "name": "El-Faouzi",
+          "id": "2449",
+          "name": "Hwang",
           "team": "Schalke",
-          "points": 117
+          "points": 179
         },
         {
-          "id": "8222",
-          "name": "Sylla",
-          "team": "Schalke",
-          "points": 106
-        },
-        {
-          "id": "7242",
-          "name": "Gosens",
-          "team": "Schalke",
-          "points": 103
-        },
-        {
-          "id": "10916",
-          "name": "Ayhan",
-          "team": "Schalke",
-          "points": 83
+          "id": "2725",
+          "name": "Bornauw",
+          "team": "Hamburg",
+          "points": 153
         },
         {
           "id": "32",
           "name": "Karius",
           "team": "Schalke",
-          "points": 69
+          "points": 149
         },
         {
-          "id": "4606",
-          "name": "Kuruçay",
+          "id": "7242",
+          "name": "Gosens",
           "team": "Schalke",
-          "points": 59
+          "points": 147
         },
         {
-          "id": "14256",
-          "name": "El Ouahdi",
+          "id": "2967",
+          "name": "El-Faouzi",
+          "team": "Schalke",
+          "points": 131
+        },
+        {
+          "id": "11967",
+          "name": "Vieira",
           "team": "Hamburg",
-          "points": 47
+          "points": 129
+        },
+        {
+          "id": "10916",
+          "name": "Ayhan",
+          "team": "Schalke",
+          "points": 127
+        },
+        {
+          "id": "8222",
+          "name": "Sylla",
+          "team": "Schalke",
+          "points": 117
         }
       ],
       "checked": 475,
