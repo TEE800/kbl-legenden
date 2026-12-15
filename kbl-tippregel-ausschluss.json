@@ -3769,5 +3769,1565 @@
     "why": "Rückennummer 4"
    }
   ]
+ },
+ "14": {
+  "grund": "Tippregel Spieltag 14 (Cello): Nachname (Kickbase-Anzeigename) enthält mindestens 2 der Buchstaben C, E, L, L, O",
+  "trigger": "buchstabe|nachname|c,? e,? l,? l,? o|doppel ?l",
+  "label": "mindestens 2 der Buchstaben C, E, L, L, O im Kickbase-Namen",
+  "covers": [
+   "Grenzen"
+  ],
+  "note": "Gezählt wird je Buchstabe höchstens so oft, wie er in CELLO steht (L bis zu 2×, ein doppeltes E zählt 1×). Akzente zählen als Grundbuchstabe (é = E, ć/č = C, ó = O), Umlaute nicht (ö ist kein O: Götze, Stöger, Wöber, Königsdörffer raus). Hier stehen die ausgeschlossenen Spieler.",
+  "quelle": "Kickbase-Anzeigenamen aus den Vereinsprofilen (mvp-tipps_players.json), Stand 2026-12-15",
+  "players": [
+   {
+    "id": "14908",
+    "name": "Abraha",
+    "team": "Hoffenheim",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "12317",
+    "name": "Adam",
+    "team": "Elversberg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "6172",
+    "name": "Adamu",
+    "team": "Schalke",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2842",
+    "name": "Agu",
+    "team": "Bremen",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "12294",
+    "name": "Amaimouni",
+    "team": "Frankfurt",
+    "why": "nur O"
+   },
+   {
+    "id": "1639",
+    "name": "Amiri",
+    "team": "Mainz",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "7394",
+    "name": "Amoako",
+    "team": "Hamburg",
+    "why": "nur O"
+   },
+   {
+    "id": "663",
+    "name": "Andrich",
+    "team": "Leverkusen",
+    "why": "nur C"
+   },
+   {
+    "id": "1704",
+    "name": "Anton",
+    "team": "Dortmund",
+    "why": "nur O"
+   },
+   {
+    "id": "12285",
+    "name": "Arrhov",
+    "team": "Frankfurt",
+    "why": "nur O"
+   },
+   {
+    "id": "6174",
+    "name": "Arthur",
+    "team": "Bremen",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "11043",
+    "name": "Assignon",
+    "team": "Stuttgart",
+    "why": "nur O"
+   },
+   {
+    "id": "10916",
+    "name": "Ayhan",
+    "team": "Schalke",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2498",
+    "name": "Baack",
+    "team": "Paderborn",
+    "why": "nur C"
+   },
+   {
+    "id": "3307",
+    "name": "Bachmann",
+    "team": "Schalke",
+    "why": "nur C"
+   },
+   {
+    "id": "3218",
+    "name": "Backhaus",
+    "team": "Freiburg",
+    "why": "nur C"
+   },
+   {
+    "id": "4563",
+    "name": "Badé",
+    "team": "Leverkusen",
+    "why": "nur E"
+   },
+   {
+    "id": "9754",
+    "name": "Bah",
+    "team": "Augsburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "8061",
+    "name": "Bakayoko",
+    "team": "Leipzig",
+    "why": "nur O"
+   },
+   {
+    "id": "2141",
+    "name": "Baku",
+    "team": "Leipzig",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "8355",
+    "name": "Banks",
+    "team": "Augsburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "11008",
+    "name": "Banzuzi",
+    "team": "Leipzig",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2301",
+    "name": "Batista Meier",
+    "team": "Paderborn",
+    "why": "nur E"
+   },
+   {
+    "id": "577",
+    "name": "Batz",
+    "team": "M'gladbach",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "7325",
+    "name": "Baum",
+    "team": "Frankfurt",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "524",
+    "name": "Baumann",
+    "team": "Hoffenheim",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2275",
+    "name": "Baumgartner",
+    "team": "Leipzig",
+    "why": "nur E"
+   },
+   {
+    "id": "10049",
+    "name": "Behrens",
+    "team": "Augsburg",
+    "why": "nur E"
+   },
+   {
+    "id": "2714",
+    "name": "Beier",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "11957",
+    "name": "Ben Seghir",
+    "team": "Leverkusen",
+    "why": "nur E"
+   },
+   {
+    "id": "2736",
+    "name": "Bensebaini",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "2125",
+    "name": "Beste",
+    "team": "Freiburg",
+    "why": "nur E"
+   },
+   {
+    "id": "15502",
+    "name": "Binder",
+    "team": "Bayern",
+    "why": "nur E"
+   },
+   {
+    "id": "2725",
+    "name": "Bornauw",
+    "team": "Hamburg",
+    "why": "nur O"
+   },
+   {
+    "id": "2495",
+    "name": "Boss",
+    "team": "Elversberg",
+    "why": "nur O"
+   },
+   {
+    "id": "17285",
+    "name": "Brassier",
+    "team": "Frankfurt",
+    "why": "nur E"
+   },
+   {
+    "id": "3543",
+    "name": "Brown",
+    "team": "Bayern",
+    "why": "nur O"
+   },
+   {
+    "id": "8381",
+    "name": "Burcu",
+    "team": "Union Berlin",
+    "why": "nur C"
+   },
+   {
+    "id": "11631",
+    "name": "Burger",
+    "team": "Hoffenheim",
+    "why": "nur E"
+   },
+   {
+    "id": "2255",
+    "name": "Burkardt",
+    "team": "Frankfurt",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "1955",
+    "name": "Burke",
+    "team": "Union Berlin",
+    "why": "nur E"
+   },
+   {
+    "id": "3470",
+    "name": "Caci",
+    "team": "Mainz",
+    "why": "nur C"
+   },
+   {
+    "id": "54",
+    "name": "Can",
+    "team": "Dortmund",
+    "why": "nur C"
+   },
+   {
+    "id": "7277",
+    "name": "Chaïbi",
+    "team": "Frankfurt",
+    "why": "nur C"
+   },
+   {
+    "id": "8166",
+    "name": "Chuki",
+    "team": "Bremen",
+    "why": "nur C"
+   },
+   {
+    "id": "6197",
+    "name": "Curda",
+    "team": "Paderborn",
+    "why": "nur C"
+   },
+   {
+    "id": "11959",
+    "name": "Daghim",
+    "team": "Hoffenheim",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2195",
+    "name": "Dahmen",
+    "team": "Augsburg",
+    "why": "nur E"
+   },
+   {
+    "id": "15472",
+    "name": "Daka",
+    "team": "Hamburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "16567",
+    "name": "Danfa",
+    "team": "M'gladbach",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "9384",
+    "name": "Darvich",
+    "team": "Elversberg",
+    "why": "nur C"
+   },
+   {
+    "id": "2366",
+    "name": "Davies",
+    "team": "Bayern",
+    "why": "nur E"
+   },
+   {
+    "id": "7282",
+    "name": "Deman",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "2661",
+    "name": "Diaby",
+    "team": "Leverkusen",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "11675",
+    "name": "Díaz",
+    "team": "Bayern",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "11010",
+    "name": "Diks",
+    "team": "M'gladbach",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "4406",
+    "name": "Dina Ebimbe",
+    "team": "Schalke",
+    "why": "nur E"
+   },
+   {
+    "id": "2939",
+    "name": "Dinkçi",
+    "team": "Bremen",
+    "why": "nur C"
+   },
+   {
+    "id": "2887",
+    "name": "Dōan",
+    "team": "Frankfurt",
+    "why": "nur O"
+   },
+   {
+    "id": "75",
+    "name": "Drewes",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "10048",
+    "name": "Duric",
+    "team": "Paderborn",
+    "why": "nur C"
+   },
+   {
+    "id": "1645",
+    "name": "Eggestein",
+    "team": "Freiburg",
+    "why": "nur E"
+   },
+   {
+    "id": "15313",
+    "name": "Erevbenagie",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "15376",
+    "name": "Estève",
+    "team": "Leipzig",
+    "why": "nur E"
+   },
+   {
+    "id": "11956",
+    "name": "Fernández",
+    "team": "Leverkusen",
+    "why": "nur E"
+   },
+   {
+    "id": "7239",
+    "name": "Finkgräfe",
+    "team": "Leipzig",
+    "why": "nur E"
+   },
+   {
+    "id": "2172",
+    "name": "Führich",
+    "team": "Stuttgart",
+    "why": "nur C"
+   },
+   {
+    "id": "2445",
+    "name": "Funk",
+    "team": "Stuttgart",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "6183",
+    "name": "Futkeu",
+    "team": "Elversberg",
+    "why": "nur E"
+   },
+   {
+    "id": "15211",
+    "name": "Gadou",
+    "team": "Dortmund",
+    "why": "nur O"
+   },
+   {
+    "id": "8235",
+    "name": "Gantenbein",
+    "team": "Schalke",
+    "why": "nur E"
+   },
+   {
+    "id": "4199",
+    "name": "García",
+    "team": "Leverkusen",
+    "why": "nur C"
+   },
+   {
+    "id": "14914",
+    "name": "Gayret",
+    "team": "Paderborn",
+    "why": "nur E"
+   },
+   {
+    "id": "9598",
+    "name": "Gendrey",
+    "team": "Hoffenheim",
+    "why": "nur E"
+   },
+   {
+    "id": "49",
+    "name": "Ginter",
+    "team": "Freiburg",
+    "why": "nur E"
+   },
+   {
+    "id": "1961",
+    "name": "Gnabry",
+    "team": "Bayern",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "10113",
+    "name": "Gomis",
+    "team": "Leipzig",
+    "why": "nur O"
+   },
+   {
+    "id": "14048",
+    "name": "Goto",
+    "team": "Freiburg",
+    "why": "nur O"
+   },
+   {
+    "id": "513",
+    "name": "Götze",
+    "team": "Frankfurt",
+    "why": "nur E"
+   },
+   {
+    "id": "1964",
+    "name": "Götze",
+    "team": "Paderborn",
+    "why": "nur E"
+   },
+   {
+    "id": "357",
+    "name": "Grahl",
+    "team": "Frankfurt",
+    "why": "nur L"
+   },
+   {
+    "id": "15301",
+    "name": "Gray",
+    "team": "Union Berlin",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "118",
+    "name": "Grifo",
+    "team": "Freiburg",
+    "why": "nur O"
+   },
+   {
+    "id": "9605",
+    "name": "Grønbæk",
+    "team": "Hamburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "10122",
+    "name": "Gruber",
+    "team": "Mainz",
+    "why": "nur E"
+   },
+   {
+    "id": "4596",
+    "name": "Gruda",
+    "team": "Leipzig",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "1920",
+    "name": "Guirassy",
+    "team": "Dortmund",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "6104",
+    "name": "Guiu",
+    "team": "Leipzig",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "89",
+    "name": "Günter",
+    "team": "Freiburg",
+    "why": "nur E"
+   },
+   {
+    "id": "3026",
+    "name": "Günther",
+    "team": "Elversberg",
+    "why": "nur E"
+   },
+   {
+    "id": "13629",
+    "name": "Güther",
+    "team": "Union Berlin",
+    "why": "nur E"
+   },
+   {
+    "id": "3759",
+    "name": "Gutiérrez",
+    "team": "Leverkusen",
+    "why": "nur E"
+   },
+   {
+    "id": "859",
+    "name": "Gyamerah",
+    "team": "Elversberg",
+    "why": "nur E"
+   },
+   {
+    "id": "1553",
+    "name": "Haberer",
+    "team": "Union Berlin",
+    "why": "nur E"
+   },
+   {
+    "id": "2074",
+    "name": "Hack",
+    "team": "M'gladbach",
+    "why": "nur C"
+   },
+   {
+    "id": "7673",
+    "name": "Hajdari",
+    "team": "Hoffenheim",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "6292",
+    "name": "Hansen",
+    "team": "Paderborn",
+    "why": "nur E"
+   },
+   {
+    "id": "15613",
+    "name": "Hashioka",
+    "team": "M'gladbach",
+    "why": "nur O"
+   },
+   {
+    "id": "9513",
+    "name": "Hein",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "8247",
+    "name": "Hendriks",
+    "team": "Stuttgart",
+    "why": "nur E"
+   },
+   {
+    "id": "15373",
+    "name": "Heskey",
+    "team": "Köln",
+    "why": "nur E"
+   },
+   {
+    "id": "1863",
+    "name": "Heuer Fernandes",
+    "team": "Hamburg",
+    "why": "nur E"
+   },
+   {
+    "id": "78",
+    "name": "Hofmann",
+    "team": "Leverkusen",
+    "why": "nur O"
+   },
+   {
+    "id": "8351",
+    "name": "Højlund",
+    "team": "Frankfurt",
+    "why": "nur L"
+   },
+   {
+    "id": "6319",
+    "name": "Honorat",
+    "team": "M'gladbach",
+    "why": "nur O"
+   },
+   {
+    "id": "7750",
+    "name": "Hranác",
+    "team": "Hoffenheim",
+    "why": "nur C"
+   },
+   {
+    "id": "2069",
+    "name": "Hübers",
+    "team": "Köln",
+    "why": "nur E"
+   },
+   {
+    "id": "1767",
+    "name": "Huth",
+    "team": "Freiburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2449",
+    "name": "Hwang",
+    "team": "Schalke",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "17306",
+    "name": "Imeri",
+    "team": "Union Berlin",
+    "why": "nur E"
+   },
+   {
+    "id": "11007",
+    "name": "Irié",
+    "team": "Freiburg",
+    "why": "nur E"
+   },
+   {
+    "id": "3129",
+    "name": "Itakura",
+    "team": "M'gladbach",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "3089",
+    "name": "Ito",
+    "team": "Bayern",
+    "why": "nur O"
+   },
+   {
+    "id": "3139",
+    "name": "Itten",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "10112",
+    "name": "Jaquez",
+    "team": "Stuttgart",
+    "why": "nur E"
+   },
+   {
+    "id": "1889",
+    "name": "Jatta",
+    "team": "Hamburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "1858",
+    "name": "Jung",
+    "team": "Freiburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2373",
+    "name": "Kabak",
+    "team": "Hoffenheim",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "3183",
+    "name": "Kade",
+    "team": "Augsburg",
+    "why": "nur E"
+   },
+   {
+    "id": "7226",
+    "name": "Kane",
+    "team": "Bayern",
+    "why": "nur E"
+   },
+   {
+    "id": "670",
+    "name": "Karaman",
+    "team": "Schalke",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2214",
+    "name": "Karazor",
+    "team": "Stuttgart",
+    "why": "nur O"
+   },
+   {
+    "id": "16378",
+    "name": "Karetsas",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "32",
+    "name": "Karius",
+    "team": "Schalke",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "10789",
+    "name": "Karl",
+    "team": "Bayern",
+    "why": "nur L"
+   },
+   {
+    "id": "11255",
+    "name": "Katic",
+    "team": "Schalke",
+    "why": "nur C"
+   },
+   {
+    "id": "11261",
+    "name": "Kawasaki",
+    "team": "Mainz",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "51",
+    "name": "Khedira",
+    "team": "Union Berlin",
+    "why": "nur E"
+   },
+   {
+    "id": "1685",
+    "name": "Kimmich",
+    "team": "Bayern",
+    "why": "nur C"
+   },
+   {
+    "id": "11666",
+    "name": "Kinzig",
+    "team": "Mainz",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "3491",
+    "name": "Klaas",
+    "team": "Paderborn",
+    "why": "nur L"
+   },
+   {
+    "id": "3364",
+    "name": "Klaus",
+    "team": "Union Berlin",
+    "why": "nur L"
+   },
+   {
+    "id": "2863",
+    "name": "Knauff",
+    "team": "Frankfurt",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2536",
+    "name": "Köbbing",
+    "team": "Köln",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "3453",
+    "name": "Köhn",
+    "team": "Union Berlin",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "60",
+    "name": "Kohr",
+    "team": "Mainz",
+    "why": "nur O"
+   },
+   {
+    "id": "4654",
+    "name": "Kömür",
+    "team": "Augsburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "3318",
+    "name": "Königsdörffer",
+    "team": "Mainz",
+    "why": "nur E"
+   },
+   {
+    "id": "12284",
+    "name": "Kosugi",
+    "team": "Frankfurt",
+    "why": "nur O"
+   },
+   {
+    "id": "1815",
+    "name": "Kramarić",
+    "team": "Hoffenheim",
+    "why": "nur C"
+   },
+   {
+    "id": "2358",
+    "name": "Krauß",
+    "team": "Köln",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "6160",
+    "name": "Kristof",
+    "team": "Elversberg",
+    "why": "nur O"
+   },
+   {
+    "id": "2126",
+    "name": "Kühn",
+    "team": "M'gladbach",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "4606",
+    "name": "Kuruçay",
+    "team": "Schalke",
+    "why": "nur C"
+   },
+   {
+    "id": "14911",
+    "name": "Lippmann",
+    "team": "Paderborn",
+    "why": "nur L"
+   },
+   {
+    "id": "11161",
+    "name": "Machida",
+    "team": "Hoffenheim",
+    "why": "nur C"
+   },
+   {
+    "id": "2201",
+    "name": "Maina",
+    "team": "Köln",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "9440",
+    "name": "Mane",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "3336",
+    "name": "Marino",
+    "team": "Paderborn",
+    "why": "nur O"
+   },
+   {
+    "id": "9642",
+    "name": "Matsima",
+    "team": "Augsburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "6061",
+    "name": "Maza",
+    "team": "Leverkusen",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "14241",
+    "name": "Medina",
+    "team": "Leverkusen",
+    "why": "nur E"
+   },
+   {
+    "id": "14140",
+    "name": "Mensah",
+    "team": "Köln",
+    "why": "nur E"
+   },
+   {
+    "id": "2148",
+    "name": "Meyer",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "6668",
+    "name": "Minjae",
+    "team": "Bayern",
+    "why": "nur E"
+   },
+   {
+    "id": "17203",
+    "name": "Moffi",
+    "team": "Hamburg",
+    "why": "nur O"
+   },
+   {
+    "id": "11748",
+    "name": "Mohya",
+    "team": "M'gladbach",
+    "why": "nur O"
+   },
+   {
+    "id": "9995",
+    "name": "Mokwa",
+    "team": "Elversberg",
+    "why": "nur O"
+   },
+   {
+    "id": "3277",
+    "name": "Muheim",
+    "team": "Hamburg",
+    "why": "nur E"
+   },
+   {
+    "id": "11262",
+    "name": "Musah",
+    "team": "Bremen",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2804",
+    "name": "Musiala",
+    "team": "Bayern",
+    "why": "nur L"
+   },
+   {
+    "id": "2232",
+    "name": "Mwene",
+    "team": "Mainz",
+    "why": "nur E"
+   },
+   {
+    "id": "15478",
+    "name": "Nadir",
+    "team": "Hamburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "11949",
+    "name": "Nandja",
+    "team": "Hamburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2120",
+    "name": "Nartey",
+    "team": "Stuttgart",
+    "why": "nur E"
+   },
+   {
+    "id": "12314",
+    "name": "Ndiaye",
+    "team": "Bayern",
+    "why": "nur E"
+   },
+   {
+    "id": "13449",
+    "name": "Ndiaye",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "237",
+    "name": "Neuer",
+    "team": "Bayern",
+    "why": "nur E"
+   },
+   {
+    "id": "2261",
+    "name": "Neuhaus",
+    "team": "M'gladbach",
+    "why": "nur E"
+   },
+   {
+    "id": "3228",
+    "name": "Njinmah",
+    "team": "Bremen",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2687",
+    "name": "Nkunku",
+    "team": "Leipzig",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "4352",
+    "name": "Nsoki",
+    "team": "Union Berlin",
+    "why": "nur O"
+   },
+   {
+    "id": "9507",
+    "name": "Nusa",
+    "team": "Leipzig",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "17309",
+    "name": "Nwaneri",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "1728",
+    "name": "Nyland",
+    "team": "Leipzig",
+    "why": "nur L"
+   },
+   {
+    "id": "8364",
+    "name": "Ogbus",
+    "team": "Freiburg",
+    "why": "nur O"
+   },
+   {
+    "id": "13479",
+    "name": "Ogundu",
+    "team": "Augsburg",
+    "why": "nur O"
+   },
+   {
+    "id": "11752",
+    "name": "Omari",
+    "team": "Hamburg",
+    "why": "nur O"
+   },
+   {
+    "id": "1246",
+    "name": "Orban",
+    "team": "Leipzig",
+    "why": "nur O"
+   },
+   {
+    "id": "15589",
+    "name": "Otávio",
+    "team": "Frankfurt",
+    "why": "nur O"
+   },
+   {
+    "id": "3232",
+    "name": "Pfeiffer",
+    "team": "Elversberg",
+    "why": "nur E"
+   },
+   {
+    "id": "2852",
+    "name": "Philipp",
+    "team": "Hoffenheim",
+    "why": "nur L"
+   },
+   {
+    "id": "2294",
+    "name": "Pieper",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "3027",
+    "name": "Pieringer",
+    "team": "Paderborn",
+    "why": "nur E"
+   },
+   {
+    "id": "14920",
+    "name": "Pimpong",
+    "team": "Frankfurt",
+    "why": "nur O"
+   },
+   {
+    "id": "1691",
+    "name": "Porath",
+    "team": "Schalke",
+    "why": "nur O"
+   },
+   {
+    "id": "7717",
+    "name": "Prass",
+    "team": "Hoffenheim",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "14899",
+    "name": "Prates",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "6751",
+    "name": "Pruhs",
+    "team": "Paderborn",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "7963",
+    "name": "Quansah",
+    "team": "Leverkusen",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "14923",
+    "name": "Quetant",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "3419",
+    "name": "Raab",
+    "team": "Union Berlin",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2522",
+    "name": "Raum",
+    "team": "Leipzig",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "17288",
+    "name": "Regeer",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "13472",
+    "name": "Reggiani",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "3281",
+    "name": "Reis",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "2897",
+    "name": "Reitz",
+    "team": "Leipzig",
+    "why": "nur E"
+   },
+   {
+    "id": "6201",
+    "name": "Remberg",
+    "team": "Hamburg",
+    "why": "nur E"
+   },
+   {
+    "id": "7676",
+    "name": "Rieder",
+    "team": "Augsburg",
+    "why": "nur E"
+   },
+   {
+    "id": "3284",
+    "name": "Rohr",
+    "team": "Elversberg",
+    "why": "nur O"
+   },
+   {
+    "id": "2279",
+    "name": "Rönnow",
+    "team": "Union Berlin",
+    "why": "nur O"
+   },
+   {
+    "id": "15193",
+    "name": "Rots",
+    "team": "Hoffenheim",
+    "why": "nur O"
+   },
+   {
+    "id": "13438",
+    "name": "Ruoppi",
+    "team": "Mainz",
+    "why": "nur O"
+   },
+   {
+    "id": "1856",
+    "name": "Sabitzer",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "14251",
+    "name": "Saibari",
+    "team": "Bayern",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "9965",
+    "name": "Sakar",
+    "team": "Augsburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2560",
+    "name": "Sander",
+    "team": "M'gladbach",
+    "why": "nur E"
+   },
+   {
+    "id": "8307",
+    "name": "Sano",
+    "team": "Mainz",
+    "why": "nur O"
+   },
+   {
+    "id": "7275",
+    "name": "Santos",
+    "team": "Frankfurt",
+    "why": "nur O"
+   },
+   {
+    "id": "7781",
+    "name": "Sauer",
+    "team": "Stuttgart",
+    "why": "nur E"
+   },
+   {
+    "id": "2746",
+    "name": "Schick",
+    "team": "Leverkusen",
+    "why": "nur C"
+   },
+   {
+    "id": "6085",
+    "name": "Seimen",
+    "team": "Stuttgart",
+    "why": "nur E"
+   },
+   {
+    "id": "13431",
+    "name": "Siebeking",
+    "team": "Schalke",
+    "why": "nur E"
+   },
+   {
+    "id": "2822",
+    "name": "Silas",
+    "team": "Mainz",
+    "why": "nur L"
+   },
+   {
+    "id": "8301",
+    "name": "Sirch",
+    "team": "Elversberg",
+    "why": "nur C"
+   },
+   {
+    "id": "2491",
+    "name": "Skarke",
+    "team": "Union Berlin",
+    "why": "nur E"
+   },
+   {
+    "id": "2718",
+    "name": "Skhiri",
+    "team": "Köln",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2717",
+    "name": "Skov",
+    "team": "Union Berlin",
+    "why": "nur O"
+   },
+   {
+    "id": "2247",
+    "name": "Sosa",
+    "team": "Köln",
+    "why": "nur O"
+   },
+   {
+    "id": "12367",
+    "name": "Spalt",
+    "team": "Stuttgart",
+    "why": "nur L"
+   },
+   {
+    "id": "3481",
+    "name": "Stage",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "7350",
+    "name": "Stange",
+    "team": "Hamburg",
+    "why": "nur E"
+   },
+   {
+    "id": "2300",
+    "name": "Stanišić",
+    "team": "Bayern",
+    "why": "nur C"
+   },
+   {
+    "id": "157",
+    "name": "Stark",
+    "team": "Bremen",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "619",
+    "name": "Stöger",
+    "team": "M'gladbach",
+    "why": "nur E"
+   },
+   {
+    "id": "7336",
+    "name": "Suso",
+    "team": "Augsburg",
+    "why": "nur O"
+   },
+   {
+    "id": "11006",
+    "name": "Suzuki",
+    "team": "Freiburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "173",
+    "name": "Tah",
+    "team": "Bayern",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "12297",
+    "name": "Tanaka",
+    "team": "Schalke",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "12368",
+    "name": "Tangvik",
+    "team": "Hamburg",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2783",
+    "name": "Tapsoba",
+    "team": "Leverkusen",
+    "why": "nur O"
+   },
+   {
+    "id": "8374",
+    "name": "Terrier",
+    "team": "Leverkusen",
+    "why": "nur E"
+   },
+   {
+    "id": "3193",
+    "name": "Tiago Tomás",
+    "team": "Stuttgart",
+    "why": "nur O"
+   },
+   {
+    "id": "2030",
+    "name": "Tietz",
+    "team": "Mainz",
+    "why": "nur E"
+   },
+   {
+    "id": "2749",
+    "name": "Tigges",
+    "team": "Paderborn",
+    "why": "nur E"
+   },
+   {
+    "id": "3166",
+    "name": "Topp",
+    "team": "Bremen",
+    "why": "nur O"
+   },
+   {
+    "id": "1978",
+    "name": "Torunarigha",
+    "team": "Hamburg",
+    "why": "nur O"
+   },
+   {
+    "id": "6209",
+    "name": "Treu",
+    "team": "Freiburg",
+    "why": "nur E"
+   },
+   {
+    "id": "2065",
+    "name": "Uduokhai",
+    "team": "Union Berlin",
+    "why": "nur O"
+   },
+   {
+    "id": "7158",
+    "name": "Undav",
+    "team": "Stuttgart",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "15202",
+    "name": "Uno",
+    "team": "M'gladbach",
+    "why": "nur O"
+   },
+   {
+    "id": "3072",
+    "name": "Urbig",
+    "team": "Bayern",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "6081",
+    "name": "Uzun",
+    "team": "Frankfurt",
+    "why": "kein Buchstabe aus CELLO"
+   },
+   {
+    "id": "2199",
+    "name": "Vagnoman",
+    "team": "Stuttgart",
+    "why": "nur O"
+   },
+   {
+    "id": "11875",
+    "name": "van den Berg",
+    "team": "Köln",
+    "why": "nur E"
+   },
+   {
+    "id": "3754",
+    "name": "Vázquez",
+    "team": "Leverkusen",
+    "why": "nur E"
+   },
+   {
+    "id": "7737",
+    "name": "Veerman",
+    "team": "Dortmund",
+    "why": "nur E"
+   },
+   {
+    "id": "11967",
+    "name": "Vieira",
+    "team": "Hamburg",
+    "why": "nur E"
+   },
+   {
+    "id": "12158",
+    "name": "Vozar",
+    "team": "Schalke",
+    "why": "nur O"
+   },
+   {
+    "id": "43",
+    "name": "Weiser",
+    "team": "Bremen",
+    "why": "nur E"
+   },
+   {
+    "id": "3041",
+    "name": "Widmer",
+    "team": "Mainz",
+    "why": "nur E"
+   },
+   {
+    "id": "3124",
+    "name": "Wimmer",
+    "team": "Hoffenheim",
+    "why": "nur E"
+   },
+   {
+    "id": "13671",
+    "name": "Wisbereit",
+    "team": "Augsburg",
+    "why": "nur E"
+   },
+   {
+    "id": "7156",
+    "name": "Wöber",
+    "team": "Schalke",
+    "why": "nur E"
+   },
+   {
+    "id": "15196",
+    "name": "Yamamoto",
+    "team": "Freiburg",
+    "why": "nur O"
+   },
+   {
+    "id": "8363",
+    "name": "Yilmaz",
+    "team": "Freiburg",
+    "why": "nur L"
+   },
+   {
+    "id": "2068",
+    "name": "Zagadou",
+    "team": "Stuttgart",
+    "why": "nur O"
+   },
+   {
+    "id": "1590",
+    "name": "Zentner",
+    "team": "Mainz",
+    "why": "nur E"
+   }
+  ]
  }
 }
