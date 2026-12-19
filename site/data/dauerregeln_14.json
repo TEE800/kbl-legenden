@@ -1,0 +1,1 @@
+{"day":14,"rules":[{"code":"FV","name":"Frühverkauf","ab":1,"active":true}],"started":true,"start":{"at":"2026-12-21T18:00:00.000Z","by":"regel","begun":false},"accReady":false,"violations":[],"failures":[],"final":false,"updatedAt":"2026-12-19T00:54:33.937Z"}

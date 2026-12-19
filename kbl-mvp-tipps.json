@@ -1457,5 +1457,163 @@
         "Schalke"
       ]
     }
+  },
+  "14": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Das letzte Mal war es Mathe, heute widmen wir uns den Fach Deutsch. Das Motto lautet \"Wer lesen kann, ist klar im Vorteil.\"\nGesucht wird der Spieler mit den meisten Punkten, dessen Nachname mindestens 2 der folgenden Buchstaben enthält:\nC E L L O \nEin Spieler mit einem Doppel L darf auch gewählt werden. Als Nachname zählt der Anzeigenname in der BumsApp.\nEin é zählt als E, aber ein ö/ä/ü zählt nicht als oe/a/u.",
+      "by": {
+        "id": "1403991",
+        "name": "Cello"
+      }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "8329",
+        "player": "Olise",
+        "team": "Bayern",
+        "points": 333,
+        "updatedAt": "2026-12-18T19:16:45.703Z"
+      },
+      "1165589": {
+        "name": "Stammler9",
+        "playerId": "8329",
+        "player": "Olise",
+        "team": "Bayern",
+        "points": 321,
+        "updatedAt": "2026-12-18T19:22:52.910Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "849",
+        "player": "Kleindienst",
+        "team": "M'gladbach",
+        "points": 229,
+        "updatedAt": "2026-12-18T14:13:17.210Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "2928",
+        "player": "Petkov",
+        "team": "Elversberg",
+        "points": 265,
+        "updatedAt": "2026-12-18T19:10:01.186Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "8329",
+        "player": "Olise",
+        "team": "Bayern",
+        "points": 300,
+        "updatedAt": "2026-12-18T18:09:09.853Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "2928",
+        "player": "Petkov",
+        "team": "Elversberg",
+        "points": 277,
+        "updatedAt": "2026-12-18T18:39:21.098Z"
+      },
+      "1927404": {
+        "name": "LQ_R3lax0",
+        "playerId": "493",
+        "player": "Gregoritsch",
+        "team": "Augsburg",
+        "points": 243,
+        "updatedAt": "2026-12-18T14:48:04.034Z"
+      },
+      "1929473": {
+        "name": "Mic193",
+        "playerId": "8329",
+        "player": "Olise",
+        "team": "Bayern",
+        "points": 452,
+        "updatedAt": "2026-12-18T18:39:32.008Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "3304",
+        "player": "Matanović",
+        "team": "Freiburg",
+        "points": 268,
+        "updatedAt": "2026-12-18T13:38:32.451Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-12-19T00:54:39.992Z",
+      "points": 309,
+      "players": [
+        {
+          "id": "3120",
+          "name": "Bischof",
+          "team": "Bayern"
+        }
+      ],
+      "top10": [
+        {
+          "id": "3120",
+          "name": "Bischof",
+          "team": "Bayern",
+          "points": 309
+        },
+        {
+          "id": "1991",
+          "name": "Upamecano",
+          "team": "Bayern",
+          "points": 275
+        },
+        {
+          "id": "8329",
+          "name": "Olise",
+          "team": "Bayern",
+          "points": 190
+        },
+        {
+          "id": "10134",
+          "name": "Schmetgens",
+          "team": "Bremen",
+          "points": 71
+        },
+        {
+          "id": "7721",
+          "name": "Grüll",
+          "team": "Bremen",
+          "points": 39
+        },
+        {
+          "id": "7167",
+          "name": "Lynen",
+          "team": "Bremen",
+          "points": 35
+        },
+        {
+          "id": "15256",
+          "name": "Wójcik",
+          "team": "Bremen",
+          "points": 33
+        },
+        {
+          "id": "608",
+          "name": "Füllkrug",
+          "team": "Bremen",
+          "points": 21
+        },
+        {
+          "id": "18550",
+          "name": "Codjo-Evora",
+          "team": "Bayern",
+          "points": 19
+        }
+      ],
+      "checked": 475,
+      "failed": 0,
+      "reliable": true,
+      "conds": [
+        "liste"
+      ]
+    }
   }
 }
