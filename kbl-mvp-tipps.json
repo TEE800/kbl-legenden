@@ -1543,8 +1543,8 @@
       }
     },
     "liveMvp": {
-      "at": "2026-12-19T20:23:37.339Z",
-      "points": 318,
+      "at": "2026-12-20T10:12:20.436Z",
+      "points": 312,
       "players": [
         {
           "id": "9684",
@@ -1557,7 +1557,7 @@
           "id": "9684",
           "name": "Claude-Maurice",
           "team": "Augsburg",
-          "points": 318
+          "points": 312
         },
         {
           "id": "3120",
@@ -1605,13 +1605,13 @@
           "id": "1689",
           "name": "Henrichs",
           "team": "Leipzig",
-          "points": 161
+          "points": 166
         },
         {
-          "id": "7283",
-          "name": "Brackelmann",
-          "team": "Augsburg",
-          "points": 155
+          "id": "11570",
+          "name": "Sebulonsen",
+          "team": "Köln",
+          "points": 152
         }
       ],
       "checked": 475,
