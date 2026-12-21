@@ -103,6 +103,11 @@ try {
   const status = await save('/api/matchday-status');
   const days = (status?.days || []).filter(d => d.status === 'live' || d.status === 'finished').map(d => d.day);
   const live = (status?.days || []).find(d => d.status === 'live')?.day;
+  // Halbserien-Archiv (tools/archiv-sichern.mjs, Kevin 21.12.): Spieltage einer fest archivierten Halbserie nie mehr neu holen.
+  // Nach dem Zuruecksetzen der Liga liefert Kickbase dafuer nichts Brauchbares mehr; der gesicherte Stand bleibt stehen.
+  const archivBis = (() => { try { return Math.max(0, ...JSON.parse(fs.readFileSync(path.join(SITE, 'archiv', 'index.json'), 'utf8')).halbserien.filter(h => h.fertig).map(h => Number(h.bis) || 0)); } catch { return 0; } })();
+  const archiviert = d => d <= archivBis && have(`/api/rule-accounting/${d}`);
+  if (archivBis) console.log('Archivierte Spieltage (nicht neu geholt): 1 bis', archivBis);
 
   // Startelfen einfrieren, solange ein Spieltag laeuft (wird nie ueberschrieben).
   if (live) { const r = await call('/api/lineup-snapshots/capture-frozen', { method: 'POST', body: JSON.stringify({ day: live }) }); console.log('Startelfen Spieltag', live, r.status, JSON.stringify(r.body).slice(0, 200)); }
@@ -135,6 +140,7 @@ try {
   const notFinal = u => { try { const j = JSON.parse(fs.readFileSync(path.join(DATA, key(u)), 'utf8')); return j.status !== 'finished' || j.kbFinal !== true; } catch { return true; } };
   const stampFinal = (u, d) => { try { const f = path.join(DATA, key(u)), j = JSON.parse(fs.readFileSync(f, 'utf8')); if (j.status === 'finished' && !j.__status && kbClosed(d)) fs.writeFileSync(f, JSON.stringify({ ...j, kbFinal: true })); } catch {} };
   for (const d of days) {
+    if (archiviert(d)) continue;
     let accFresh = false;
     const urls = [`/api/ranking/${LEAGUE}?dayNumber=${d}`, `/api/rule-accounting/${d}`, `/api/points-overview/${d}`, `/api/todo-checks/${d}`,
       `/api/lineup-snapshots/${d}`, `/api/lineup-coverage/${d}`, `/api/npc-jokers/${d}`, `/api/bench-points/${d}`, `/api/lineup-points/${d}`];
@@ -163,7 +169,7 @@ try {
   try {
     const store = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'kbl-points-overview.json'), 'utf8')); } catch { return {}; } })();
     const accOk = d => { try { return !JSON.parse(fs.readFileSync(path.join(DATA, key(`/api/rule-accounting/${d}`)), 'utf8')).pendingCorrections; } catch { return false; } };
-    const todo = days.filter(d => d !== live && (!store[d] || store[d].failedPlayers > 20) && !rankingLive(`/api/ranking/${LEAGUE}?dayNumber=${d}`) && accOk(d));
+    const todo = days.filter(d => d !== live && !archiviert(d) && (!store[d] || store[d].failedPlayers > 20) && !rankingLive(`/api/ranking/${LEAGUE}?dayNumber=${d}`) && accOk(d));
     if (todo.length) {
       const d = todo[todo.length - 1], r = await call(`/api/playercenter-scan/${d}?final=1`);
       console.log('Einzelereignisse Spieltag', d, r.status, r.status === 200 ? `${r.body.playersScanned} Spieler, ${r.body.failedPlayers} Fehler` : JSON.stringify(r.body).slice(0, 200));
@@ -201,6 +207,7 @@ try {
   const tipps = await save('/api/mvp-tipps');
   for (const d of (tipps?.days || []).map(x => x.day)) {
     const u = `/api/mvp-tipps/${d}`;
+    if (archiviert(d) && have(u)) continue;
     // Nach Spielende einmal endgueltig nachladen (sonst bleibt der Spieltag bis 6:07 auf dem letzten Live-Stand ohne Auswertung).
     // Auch nach Spielende weiter, bis Kickbase den Spieltag abgeschlossen hat (kbFinal), sonst bleiben die Punkte direkt nach Abpfiff stehen.
     if (MODE === 'full' || d === live || d === tipps.next || !have(u) || notFinal(u)) await save(u);
