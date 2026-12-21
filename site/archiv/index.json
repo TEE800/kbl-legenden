@@ -6,7 +6,9 @@
       "von": 1,
       "bis": 14,
       "stand": "2026-12-21T22:13:07.815Z",
-      "fertig": false
+      "fertig": true,
+      "fertigAt": "2026-12-21T22:50:57.033Z",
+      "grund": "von Hand festgesetzt nach der BumsParade ST 14 (vor dem Zurücksetzen)"
     }
   ]
 }
