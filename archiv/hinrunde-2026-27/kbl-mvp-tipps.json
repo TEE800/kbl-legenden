@@ -1,0 +1,1625 @@
+{
+  "7": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Punktbester Spieler von den 3 Aufsteigern Schalke, Elversberg und Paderborn",
+      "by": {
+        "id": "1981519",
+        "name": "Daniel_Niederlande"
+      }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "11255",
+        "player": "Katic",
+        "team": "Schalke",
+        "points": 165,
+        "updatedAt": "2026-10-23T18:19:46.476Z"
+      },
+      "841764": {
+        "name": "Hasan",
+        "playerId": "32",
+        "player": "Karius",
+        "team": "Schalke",
+        "points": 180,
+        "late": true,
+        "updatedAt": "2026-10-23T18:34:54.086Z"
+      },
+      "1165589": {
+        "name": "Stammler9",
+        "playerId": "6197",
+        "player": "Curda",
+        "team": "Paderborn",
+        "points": 187,
+        "updatedAt": "2026-10-23T17:19:44.221Z"
+      },
+      "1386995": {
+        "name": "Adam",
+        "playerId": "11255",
+        "player": "Katic",
+        "team": "Schalke",
+        "points": 134,
+        "late": true,
+        "updatedAt": "2026-10-23T18:35:32.470Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "32",
+        "player": "Karius",
+        "team": "Schalke",
+        "points": 184,
+        "updatedAt": "2026-10-23T17:23:01.060Z"
+      },
+      "1450470": {
+        "name": "Meister",
+        "playerId": "2977",
+        "player": "Noll",
+        "team": "Paderborn",
+        "points": 231,
+        "late": true,
+        "updatedAt": "2026-10-23T18:37:31.788Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "8292",
+        "player": "Castañeda",
+        "team": "Paderborn",
+        "points": 187,
+        "updatedAt": "2026-10-23T18:14:01.605Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "11255",
+        "player": "Katic",
+        "team": "Schalke",
+        "points": 195,
+        "updatedAt": "2026-10-23T18:05:38.590Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "8292",
+        "player": "Castañeda",
+        "team": "Paderborn",
+        "points": 155,
+        "updatedAt": "2026-10-23T17:32:32.798Z"
+      },
+      "1906625": {
+        "name": "xDanii",
+        "playerId": "6197",
+        "player": "Curda",
+        "team": "Paderborn",
+        "points": 176,
+        "updatedAt": "2026-10-23T17:24:40.834Z"
+      },
+      "1927404": {
+        "name": "LQ_R3lax0",
+        "playerId": "2749",
+        "player": "Tigges",
+        "team": "Paderborn",
+        "points": 218,
+        "updatedAt": "2026-10-23T17:25:56.968Z"
+      },
+      "1929473": {
+        "name": "Mic193",
+        "playerId": "2015",
+        "player": "Obermair",
+        "team": "Paderborn",
+        "points": 212,
+        "updatedAt": "2026-10-23T17:28:37.726Z"
+      },
+      "1981519": {
+        "name": "Daniel_Niederlande",
+        "playerId": "11255",
+        "player": "Katic",
+        "team": "Schalke",
+        "points": 247,
+        "late": true,
+        "updatedAt": "2026-10-23T18:34:10.338Z"
+      },
+      "2038365": {
+        "name": "Fcpkicker",
+        "playerId": "32",
+        "player": "Karius",
+        "team": "Schalke",
+        "points": 189,
+        "late": true,
+        "updatedAt": "2026-10-23T18:33:42.237Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "3350",
+        "player": "Keidel",
+        "team": "Elversberg",
+        "points": 178,
+        "late": true,
+        "updatedAt": "2026-10-23T18:37:10.149Z"
+      },
+      "2789934": {
+        "name": "Hansaaufdie1",
+        "playerId": "8292",
+        "player": "Castañeda",
+        "team": "Paderborn",
+        "points": 188,
+        "late": true,
+        "updatedAt": "2026-10-23T18:38:41.658Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-10-25T18:00:35.292Z",
+      "points": 176,
+      "players": [
+        {
+          "id": "7320",
+          "name": "Scheller",
+          "team": "Paderborn"
+        }
+      ],
+      "top10": [
+        {
+          "id": "7320",
+          "name": "Scheller",
+          "team": "Paderborn",
+          "points": 176
+        },
+        {
+          "id": "8292",
+          "name": "Castañeda",
+          "team": "Paderborn",
+          "points": 175
+        },
+        {
+          "id": "32",
+          "name": "Karius",
+          "team": "Schalke",
+          "points": 162
+        },
+        {
+          "id": "1964",
+          "name": "Götze",
+          "team": "Paderborn",
+          "points": 149
+        },
+        {
+          "id": "6292",
+          "name": "Hansen",
+          "team": "Paderborn",
+          "points": 147
+        },
+        {
+          "id": "6217",
+          "name": "Philippe",
+          "team": "Paderborn",
+          "points": 141
+        },
+        {
+          "id": "2762",
+          "name": "Becker",
+          "team": "Schalke",
+          "points": 139
+        },
+        {
+          "id": "2015",
+          "name": "Obermair",
+          "team": "Paderborn",
+          "points": 134
+        },
+        {
+          "id": "6197",
+          "name": "Curda",
+          "team": "Paderborn",
+          "points": 121
+        },
+        {
+          "id": "2977",
+          "name": "Noll",
+          "team": "Paderborn",
+          "points": 115
+        },
+        {
+          "id": "11255",
+          "name": "Katic",
+          "team": "Schalke",
+          "points": 115
+        }
+      ],
+      "checked": 468,
+      "failed": 0,
+      "reliable": true,
+      "pool": [
+        "Elversberg",
+        "Paderborn",
+        "Schalke"
+      ]
+    }
+  },
+  "8": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Der beste Feldspieler ohne direkte Torbeteiligung \n(ohne Tor, Eigentor erzwungen, Vorlage, absichtliche Vorlage, abgefälschte Vorlage, Tor eingeleitet und Eigentor)",
+      "by": {
+        "id": "1631136",
+        "name": "Fabio"
+      }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "4199",
+        "player": "García",
+        "team": "Leverkusen",
+        "points": 145,
+        "updatedAt": "2026-10-29T15:54:10.772Z"
+      },
+      "841764": {
+        "name": "Hasan",
+        "playerId": "1685",
+        "player": "Kimmich",
+        "team": "Bayern",
+        "points": 180,
+        "updatedAt": "2026-10-30T03:27:17.510Z"
+      },
+      "1165589": {
+        "name": "Stammler9",
+        "playerId": "7224",
+        "player": "Castello Jr.",
+        "team": "Leipzig",
+        "points": 208,
+        "updatedAt": "2026-10-30T14:51:34.546Z"
+      },
+      "1386995": {
+        "name": "Adam",
+        "playerId": "1685",
+        "player": "Kimmich",
+        "team": "Bayern",
+        "points": 182,
+        "updatedAt": "2026-10-30T12:44:30.945Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "1246",
+        "player": "Orban",
+        "team": "Leipzig",
+        "points": 158,
+        "updatedAt": "2026-10-29T06:30:33.645Z"
+      },
+      "1450470": {
+        "name": "Meister",
+        "playerId": "7224",
+        "player": "Castello Jr.",
+        "team": "Leipzig",
+        "points": 228,
+        "late": true,
+        "updatedAt": "2026-10-30T19:31:50.350Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "1991",
+        "player": "Upamecano",
+        "team": "Bayern",
+        "points": 196,
+        "updatedAt": "2026-10-30T08:37:36.717Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "1685",
+        "player": "Kimmich",
+        "team": "Bayern",
+        "points": 222,
+        "updatedAt": "2026-10-29T23:20:28.513Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "1246",
+        "player": "Orban",
+        "team": "Leipzig",
+        "points": 176,
+        "updatedAt": "2026-10-30T13:29:05.065Z"
+      },
+      "1906625": {
+        "name": "xDanii",
+        "playerId": "1246",
+        "player": "Orban",
+        "team": "Leipzig",
+        "points": 212,
+        "updatedAt": "2026-10-30T15:38:49.386Z"
+      },
+      "1927404": {
+        "name": "LQ_R3lax0",
+        "playerId": "1246",
+        "player": "Orban",
+        "team": "Leipzig",
+        "points": 208,
+        "updatedAt": "2026-10-30T10:05:45.763Z"
+      },
+      "1929473": {
+        "name": "Mic193",
+        "playerId": "1246",
+        "player": "Orban",
+        "team": "Leipzig",
+        "points": 208,
+        "updatedAt": "2026-10-30T15:23:59.248Z"
+      },
+      "1981519": {
+        "name": "Daniel_Niederlande",
+        "playerId": "1246",
+        "player": "Orban",
+        "team": "Leipzig",
+        "points": 234,
+        "updatedAt": "2026-10-29T05:57:42.629Z"
+      },
+      "2038365": {
+        "name": "Fcpkicker",
+        "playerId": "6080",
+        "player": "Pavlović",
+        "team": "Bayern",
+        "points": 188,
+        "updatedAt": "2026-10-30T14:17:44.848Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "4199",
+        "player": "García",
+        "team": "Leverkusen",
+        "points": 198,
+        "updatedAt": "2026-10-29T21:29:05.949Z"
+      },
+      "2789934": {
+        "name": "Hansaaufdie1",
+        "playerId": "2144",
+        "player": "Koch",
+        "team": "Frankfurt",
+        "points": 175,
+        "updatedAt": "2026-10-30T07:22:11.319Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-11-01T18:22:21.990Z",
+      "points": 183,
+      "players": [
+        {
+          "id": "2294",
+          "name": "Pieper",
+          "team": "Bremen"
+        }
+      ],
+      "top10": [
+        {
+          "id": "2294",
+          "name": "Pieper",
+          "team": "Bremen",
+          "points": 183
+        },
+        {
+          "id": "2358",
+          "name": "Krauß",
+          "team": "Köln",
+          "points": 162
+        },
+        {
+          "id": "6292",
+          "name": "Hansen",
+          "team": "Paderborn",
+          "points": 145
+        },
+        {
+          "id": "2522",
+          "name": "Raum",
+          "team": "Leipzig",
+          "points": 144
+        },
+        {
+          "id": "2373",
+          "name": "Kabak",
+          "team": "Hoffenheim",
+          "points": 137
+        },
+        {
+          "id": "3281",
+          "name": "Reis",
+          "team": "Bremen",
+          "points": 137
+        },
+        {
+          "id": "3190",
+          "name": "Chabot",
+          "team": "Stuttgart",
+          "points": 130
+        },
+        {
+          "id": "1996",
+          "name": "Friedl",
+          "team": "Bremen",
+          "points": 130
+        },
+        {
+          "id": "17288",
+          "name": "Regeer",
+          "team": "Bremen",
+          "points": 130
+        },
+        {
+          "id": "8329",
+          "name": "Olise",
+          "team": "Bayern",
+          "points": 126
+        }
+      ],
+      "checked": 470,
+      "failed": 0,
+      "reliable": true,
+      "conds": [
+        "field",
+        "noGoal"
+      ]
+    }
+  },
+  "9": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Tippe den MVP aus der unteren Tabellenhälfte!",
+      "by": {
+        "id": "1165589",
+        "name": "Stammler9"
+      }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "2373",
+        "player": "Kabak",
+        "team": "Hoffenheim",
+        "points": 175,
+        "updatedAt": "2026-11-04T14:35:18.366Z"
+      },
+      "841764": {
+        "name": "Hasan",
+        "playerId": "3158",
+        "player": "Asllani",
+        "team": "Hoffenheim",
+        "points": 232,
+        "updatedAt": "2026-11-06T08:34:05.882Z"
+      },
+      "1165589": {
+        "name": "Stammler9",
+        "playerId": "3158",
+        "player": "Asllani",
+        "team": "Hoffenheim",
+        "points": 221,
+        "updatedAt": "2026-11-06T14:03:57.291Z"
+      },
+      "1386995": {
+        "name": "Adam",
+        "playerId": "11959",
+        "player": "Daghim",
+        "team": "Hoffenheim",
+        "points": 172,
+        "updatedAt": "2026-11-06T12:34:06.865Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "7158",
+        "player": "Undav",
+        "team": "Stuttgart",
+        "points": 235,
+        "updatedAt": "2026-11-06T12:28:26.045Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "32",
+        "player": "Karius",
+        "team": "Schalke",
+        "points": 211,
+        "updatedAt": "2026-11-06T12:07:03.720Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "577",
+        "player": "Batz",
+        "team": "M'gladbach",
+        "points": 222,
+        "updatedAt": "2026-11-06T10:35:12.858Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "7158",
+        "player": "Undav",
+        "team": "Stuttgart",
+        "points": 267,
+        "updatedAt": "2026-11-06T17:33:17.164Z"
+      },
+      "1906625": {
+        "name": "xDanii",
+        "playerId": "2074",
+        "player": "Hack",
+        "team": "M'gladbach",
+        "points": 167,
+        "updatedAt": "2026-11-06T19:21:55.802Z"
+      },
+      "1981519": {
+        "name": "Daniel_Niederlande",
+        "playerId": "11748",
+        "player": "Mohya",
+        "team": "M'gladbach",
+        "points": 222,
+        "updatedAt": "2026-11-06T13:48:02.191Z"
+      },
+      "2038365": {
+        "name": "Fcpkicker",
+        "playerId": "11959",
+        "player": "Daghim",
+        "team": "Hoffenheim",
+        "points": 178,
+        "updatedAt": "2026-11-05T21:05:31.443Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "11631",
+        "player": "Burger",
+        "team": "Hoffenheim",
+        "points": 166,
+        "updatedAt": "2026-11-04T14:50:25.771Z"
+      },
+      "2789934": {
+        "name": "Hansaaufdie1",
+        "playerId": "2941",
+        "player": "Scally",
+        "team": "M'gladbach",
+        "points": 176,
+        "updatedAt": "2026-11-06T16:09:22.861Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-11-06T19:35:25.215Z",
+      "points": 17,
+      "players": [
+        {
+          "id": "2074",
+          "name": "Hack",
+          "team": "M'gladbach"
+        }
+      ],
+      "top10": [
+        {
+          "id": "2074",
+          "name": "Hack",
+          "team": "M'gladbach",
+          "points": 17
+        },
+        {
+          "id": "11752",
+          "name": "Omari",
+          "team": "Hamburg",
+          "points": 13
+        },
+        {
+          "id": "6199",
+          "name": "Machino",
+          "team": "M'gladbach",
+          "points": 11
+        },
+        {
+          "id": "8367",
+          "name": "Sambi Lokonga",
+          "team": "Hamburg",
+          "points": 11
+        },
+        {
+          "id": "2560",
+          "name": "Sander",
+          "team": "M'gladbach",
+          "points": 10
+        },
+        {
+          "id": "9605",
+          "name": "Grønbæk",
+          "team": "Hamburg",
+          "points": 10
+        },
+        {
+          "id": "15202",
+          "name": "Uno",
+          "team": "M'gladbach",
+          "points": 9
+        },
+        {
+          "id": "3277",
+          "name": "Muheim",
+          "team": "Hamburg",
+          "points": 9
+        },
+        {
+          "id": "2941",
+          "name": "Scally",
+          "team": "M'gladbach",
+          "points": 8
+        },
+        {
+          "id": "2725",
+          "name": "Bornauw",
+          "team": "Hamburg",
+          "points": 8
+        }
+      ],
+      "checked": 473,
+      "failed": 0,
+      "reliable": true,
+      "pool": [
+        "Augsburg",
+        "Stuttgart",
+        "Hoffenheim",
+        "Köln",
+        "Paderborn",
+        "Hamburg",
+        "Union Berlin",
+        "Schalke",
+        "M'gladbach"
+      ]
+    }
+  },
+  "10": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Tippe den MVP der Spieler, die NICHT auf Länderspielreise waren! (inklusive U-Mannschaften)",
+      "by": {
+        "id": "1165589",
+        "name": "Stammler9"
+      }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "1704",
+        "player": "Anton",
+        "team": "Dortmund",
+        "points": 233,
+        "updatedAt": "2026-11-20T19:26:09.113Z"
+      },
+      "841764": {
+        "name": "Hasan",
+        "playerId": "2687",
+        "player": "Nkunku",
+        "team": "Leipzig",
+        "points": 280,
+        "updatedAt": "2026-11-20T08:32:55.725Z"
+      },
+      "1165589": {
+        "name": "Stammler9",
+        "playerId": "2746",
+        "player": "Schick",
+        "team": "Leverkusen",
+        "points": 212,
+        "updatedAt": "2026-11-19T07:19:37.825Z"
+      },
+      "1386995": {
+        "name": "Adam",
+        "playerId": "7158",
+        "player": "Undav",
+        "team": "Stuttgart",
+        "points": 245,
+        "updatedAt": "2026-11-20T12:59:20.181Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "2172",
+        "player": "Führich",
+        "team": "Stuttgart",
+        "points": 236,
+        "updatedAt": "2026-11-20T05:05:24.078Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "2746",
+        "player": "Schick",
+        "team": "Leverkusen",
+        "points": 289,
+        "updatedAt": "2026-11-20T18:15:41.961Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "4199",
+        "player": "García",
+        "team": "Leverkusen",
+        "points": 311,
+        "updatedAt": "2026-11-20T00:13:16.841Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "7158",
+        "player": "Undav",
+        "team": "Stuttgart",
+        "points": 288,
+        "updatedAt": "2026-11-20T17:32:41.097Z"
+      },
+      "1927404": {
+        "name": "LQ_R3lax0",
+        "playerId": "2687",
+        "player": "Nkunku",
+        "team": "Leipzig",
+        "points": 269,
+        "updatedAt": "2026-11-20T16:27:06.990Z"
+      },
+      "1981519": {
+        "name": "Daniel_Niederlande",
+        "playerId": "9995",
+        "player": "Mokwa",
+        "team": "Elversberg",
+        "points": 287,
+        "updatedAt": "2026-11-20T13:40:17.043Z"
+      },
+      "2038365": {
+        "name": "Fcpkicker",
+        "playerId": "2687",
+        "player": "Nkunku",
+        "team": "Leipzig",
+        "points": 258,
+        "updatedAt": "2026-11-20T09:27:21.055Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "7158",
+        "player": "Undav",
+        "team": "Stuttgart",
+        "points": 235,
+        "updatedAt": "2026-11-20T09:17:11.021Z"
+      },
+      "2789934": {
+        "name": "Hansaaufdie1",
+        "playerId": "2746",
+        "player": "Schick",
+        "team": "Leverkusen",
+        "points": 210,
+        "updatedAt": "2026-11-20T18:37:04.461Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-11-22T12:34:57.334Z",
+      "points": 250,
+      "players": [
+        {
+          "id": "7269",
+          "name": "Tella",
+          "team": "Leverkusen"
+        }
+      ],
+      "top10": [
+        {
+          "id": "7269",
+          "name": "Tella",
+          "team": "Leverkusen",
+          "points": 250
+        },
+        {
+          "id": "4199",
+          "name": "García",
+          "team": "Leverkusen",
+          "points": 241
+        },
+        {
+          "id": "3019",
+          "name": "Atubolu",
+          "team": "Frankfurt",
+          "points": 236
+        },
+        {
+          "id": "2522",
+          "name": "Raum",
+          "team": "Leipzig",
+          "points": 232
+        },
+        {
+          "id": "2863",
+          "name": "Knauff",
+          "team": "Frankfurt",
+          "points": 203
+        },
+        {
+          "id": "524",
+          "name": "Baumann",
+          "team": "Hoffenheim",
+          "points": 182
+        },
+        {
+          "id": "11886",
+          "name": "Rômulo",
+          "team": "Leipzig",
+          "points": 181
+        },
+        {
+          "id": "2144",
+          "name": "Koch",
+          "team": "Frankfurt",
+          "points": 179
+        },
+        {
+          "id": "2746",
+          "name": "Schick",
+          "team": "Leverkusen",
+          "points": 174
+        },
+        {
+          "id": "2897",
+          "name": "Reitz",
+          "team": "Leipzig",
+          "points": 167
+        }
+      ],
+      "checked": 475,
+      "failed": 0,
+      "reliable": true,
+      "conds": [
+        "noNational"
+      ]
+    }
+  },
+  "11": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Ass alle Ass: Tippe den MVP der Krisen-Klubs Gladbach, Köln, Elversberg, HSV, Schalke, Union Berlin und Mainz. Der Spieler darf in dieser Saison noch kein Tor und keine Vorlage haben und keinen Punkteschnitt von 50 oder mehr.",
+      "by": {
+        "id": "1631954",
+        "name": "YW7"
+      }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "10024",
+        "player": "Schmied",
+        "team": "Köln",
+        "points": 122,
+        "updatedAt": "2026-11-27T14:24:15.363Z"
+      },
+      "841764": {
+        "name": "Hasan",
+        "playerId": "14300",
+        "player": "Okon-Engstler",
+        "team": "Köln",
+        "points": 80,
+        "updatedAt": "2026-11-27T17:31:04.430Z"
+      },
+      "1165589": {
+        "name": "Stammler9",
+        "playerId": "2862",
+        "player": "Castrop",
+        "team": "M'gladbach",
+        "points": 146,
+        "updatedAt": "2026-11-27T15:56:03.433Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "2552",
+        "player": "Bülter",
+        "team": "Köln",
+        "points": 108,
+        "updatedAt": "2026-11-27T12:51:16.531Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "10024",
+        "player": "Schmied",
+        "team": "Köln",
+        "points": 132,
+        "updatedAt": "2026-11-27T18:22:14.134Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "2862",
+        "player": "Castrop",
+        "team": "M'gladbach",
+        "points": 188,
+        "updatedAt": "2026-11-25T10:18:32.541Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "14300",
+        "player": "Okon-Engstler",
+        "team": "Köln",
+        "points": 122,
+        "updatedAt": "2026-11-27T18:26:16.450Z"
+      },
+      "1906625": {
+        "name": "xDanii",
+        "playerId": "9224",
+        "player": "Zimmerschied",
+        "team": "Elversberg",
+        "points": 123,
+        "updatedAt": "2026-11-27T17:39:35.626Z"
+      },
+      "1929473": {
+        "name": "Mic193",
+        "playerId": "2895",
+        "player": "Nebel",
+        "team": "Mainz",
+        "points": 187,
+        "updatedAt": "2026-11-27T17:06:01.545Z"
+      },
+      "1981519": {
+        "name": "Daniel_Niederlande",
+        "playerId": "13448",
+        "player": "Aouchiche",
+        "team": "Schalke",
+        "points": 250,
+        "updatedAt": "2026-11-27T13:34:51.787Z"
+      },
+      "2038365": {
+        "name": "Fcpkicker",
+        "playerId": "9683",
+        "player": "Ilic",
+        "team": "Union Berlin",
+        "points": 133,
+        "updatedAt": "2026-11-25T20:21:34.699Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "1012",
+        "player": "Džeko",
+        "team": "Schalke",
+        "points": 167,
+        "updatedAt": "2026-11-27T08:31:30.750Z"
+      },
+      "2789934": {
+        "name": "Hansaaufdie1",
+        "playerId": "14300",
+        "player": "Okon-Engstler",
+        "team": "Köln",
+        "points": 171,
+        "updatedAt": "2026-11-27T14:47:18.676Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-11-29T13:18:46.685Z",
+      "points": 390,
+      "players": [
+        {
+          "id": "2552",
+          "name": "Bülter",
+          "team": "Köln"
+        }
+      ],
+      "top10": [
+        {
+          "id": "2552",
+          "name": "Bülter",
+          "team": "Köln",
+          "points": 390
+        },
+        {
+          "id": "10024",
+          "name": "Schmied",
+          "team": "Köln",
+          "points": 224
+        },
+        {
+          "id": "11010",
+          "name": "Diks",
+          "team": "M'gladbach",
+          "points": 134
+        },
+        {
+          "id": "17306",
+          "name": "Imeri",
+          "team": "Union Berlin",
+          "points": 133
+        },
+        {
+          "id": "3279",
+          "name": "Vušković",
+          "team": "Hamburg",
+          "points": 121
+        },
+        {
+          "id": "14300",
+          "name": "Okon-Engstler",
+          "team": "Köln",
+          "points": 118
+        },
+        {
+          "id": "2862",
+          "name": "Castrop",
+          "team": "M'gladbach",
+          "points": 77
+        },
+        {
+          "id": "15283",
+          "name": "Adeline",
+          "team": "Hamburg",
+          "points": 75
+        },
+        {
+          "id": "10120",
+          "name": "Røssing-Lelesiit",
+          "team": "Hamburg",
+          "points": 73
+        },
+        {
+          "id": "3453",
+          "name": "Köhn",
+          "team": "Union Berlin",
+          "points": 68
+        }
+      ],
+      "checked": 474,
+      "failed": 0,
+      "reliable": true,
+      "pool": [
+        "Elversberg",
+        "Köln",
+        "Union Berlin",
+        "Mainz",
+        "M'gladbach",
+        "Schalke",
+        "Hamburg"
+      ],
+      "conds": [
+        "liste"
+      ]
+    }
+  },
+  "12": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Die Rückennummer muss eines der Kriterien erfüllen:\n-Nummer 5\n-Quersumme 5\n-durch 5 teilbar",
+      "by": {
+        "id": "1403991",
+        "name": "Cello"
+      }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "6080",
+        "player": "Pavlović",
+        "team": "Bayern",
+        "points": 225,
+        "updatedAt": "2026-12-04T18:55:51.577Z"
+      },
+      "1165589": {
+        "name": "Stammler9",
+        "playerId": "6080",
+        "player": "Pavlović",
+        "team": "Bayern",
+        "points": 278,
+        "late": true,
+        "updatedAt": "2026-12-04T19:42:13.527Z"
+      },
+      "1386995": {
+        "name": "Adam",
+        "playerId": "11675",
+        "player": "Díaz",
+        "team": "Bayern",
+        "points": 272,
+        "updatedAt": "2026-12-04T13:51:10.891Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "9683",
+        "player": "Ilic",
+        "team": "Union Berlin",
+        "points": 223,
+        "updatedAt": "2026-12-04T13:48:12.194Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "608",
+        "player": "Füllkrug",
+        "team": "Bremen",
+        "points": 267,
+        "late": true,
+        "updatedAt": "2026-12-04T19:42:44.203Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "6080",
+        "player": "Pavlović",
+        "team": "Bayern",
+        "points": 250,
+        "updatedAt": "2026-12-04T18:38:54.487Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "11886",
+        "player": "Rômulo",
+        "team": "Leipzig",
+        "points": 275,
+        "updatedAt": "2026-12-04T16:04:09.060Z"
+      },
+      "1906625": {
+        "name": "xDanii",
+        "playerId": "6080",
+        "player": "Pavlović",
+        "team": "Bayern",
+        "points": 312,
+        "late": true,
+        "updatedAt": "2026-12-04T19:40:53.847Z"
+      },
+      "1927404": {
+        "name": "LQ_R3lax0",
+        "playerId": "7737",
+        "player": "Veerman",
+        "team": "Dortmund",
+        "points": 261,
+        "updatedAt": "2026-12-04T14:34:37.053Z"
+      },
+      "1929473": {
+        "name": "Mic193",
+        "playerId": "6061",
+        "player": "Maza",
+        "team": "Leverkusen",
+        "points": 312,
+        "updatedAt": "2026-12-04T18:30:25.543Z"
+      },
+      "2038365": {
+        "name": "Fcpkicker",
+        "playerId": "7417",
+        "player": "Aséko",
+        "team": "Frankfurt",
+        "points": 212,
+        "late": true,
+        "updatedAt": "2026-12-04T19:41:17.617Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "6080",
+        "player": "Pavlović",
+        "team": "Bayern",
+        "points": 227,
+        "late": true,
+        "orig": {
+          "playerId": "11675",
+          "player": "Díaz",
+          "team": "Bayern",
+          "points": 333,
+          "updatedAt": "2026-12-04T13:14:33.774Z"
+        },
+        "updatedAt": "2026-12-04T19:59:01.089Z"
+      },
+      "2789934": {
+        "name": "Hansaaufdie1",
+        "playerId": "7676",
+        "player": "Rieder",
+        "team": "Augsburg",
+        "points": 212,
+        "updatedAt": "2026-12-04T19:05:32.684Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-12-06T13:18:21.616Z",
+      "points": 311,
+      "players": [
+        {
+          "id": "2746",
+          "name": "Schick",
+          "team": "Leverkusen"
+        }
+      ],
+      "top10": [
+        {
+          "id": "2746",
+          "name": "Schick",
+          "team": "Leverkusen",
+          "points": 311
+        },
+        {
+          "id": "118",
+          "name": "Grifo",
+          "team": "Freiburg",
+          "points": 225
+        },
+        {
+          "id": "2897",
+          "name": "Reitz",
+          "team": "Leipzig",
+          "points": 200
+        },
+        {
+          "id": "2977",
+          "name": "Noll",
+          "team": "Paderborn",
+          "points": 175
+        },
+        {
+          "id": "6080",
+          "name": "Pavlović",
+          "team": "Bayern",
+          "points": 173
+        },
+        {
+          "id": "11959",
+          "name": "Daghim",
+          "team": "Hoffenheim",
+          "points": 167
+        },
+        {
+          "id": "16369",
+          "name": "Onyedika",
+          "team": "Frankfurt",
+          "points": 165
+        },
+        {
+          "id": "7498",
+          "name": "Boey",
+          "team": "Bayern",
+          "points": 160
+        },
+        {
+          "id": "9754",
+          "name": "Bah",
+          "team": "Augsburg",
+          "points": 144
+        },
+        {
+          "id": "7676",
+          "name": "Rieder",
+          "team": "Augsburg",
+          "points": 143
+        }
+      ],
+      "checked": 474,
+      "failed": 0,
+      "reliable": true,
+      "conds": [
+        "liste"
+      ]
+    }
+  },
+  "13": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Not oder Elend?\nGesucht wird der beste Punkter der Partie HSV - Schalke.",
+      "by": {
+        "id": "699062",
+        "name": "T800"
+      }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "3279",
+        "player": "Vušković",
+        "team": "Hamburg",
+        "points": 223,
+        "updatedAt": "2026-12-10T14:57:37.779Z"
+      },
+      "841764": {
+        "name": "Hasan",
+        "playerId": "9605",
+        "player": "Grønbæk",
+        "team": "Hamburg",
+        "points": 288,
+        "updatedAt": "2026-12-10T10:08:45.506Z"
+      },
+      "1386995": {
+        "name": "Adam",
+        "playerId": "11967",
+        "player": "Vieira",
+        "team": "Hamburg",
+        "points": 182,
+        "updatedAt": "2026-12-11T18:28:32.926Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "670",
+        "player": "Karaman",
+        "team": "Schalke",
+        "points": 212,
+        "updatedAt": "2026-12-11T10:51:38.674Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "3279",
+        "player": "Vušković",
+        "team": "Hamburg",
+        "points": 211,
+        "updatedAt": "2026-12-11T18:58:13.471Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "9605",
+        "player": "Grønbæk",
+        "team": "Hamburg",
+        "points": 297,
+        "updatedAt": "2026-12-10T22:00:22.532Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "9605",
+        "player": "Grønbæk",
+        "team": "Hamburg",
+        "points": 267,
+        "updatedAt": "2026-12-11T18:38:58.625Z"
+      },
+      "1927404": {
+        "name": "LQ_R3lax0",
+        "playerId": "11967",
+        "player": "Vieira",
+        "team": "Hamburg",
+        "points": 291,
+        "updatedAt": "2026-12-10T14:13:36.356Z"
+      },
+      "1929473": {
+        "name": "Mic193",
+        "playerId": "9605",
+        "player": "Grønbæk",
+        "team": "Hamburg",
+        "points": 267,
+        "updatedAt": "2026-12-10T10:24:17.410Z"
+      },
+      "2038365": {
+        "name": "Fcpkicker",
+        "playerId": "11967",
+        "player": "Vieira",
+        "team": "Hamburg",
+        "points": 211,
+        "updatedAt": "2026-12-10T20:41:40.484Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "3279",
+        "player": "Vušković",
+        "team": "Hamburg",
+        "points": 156,
+        "updatedAt": "2026-12-11T11:24:39.392Z"
+      },
+      "2789934": {
+        "name": "Hansaaufdie1",
+        "playerId": "9605",
+        "player": "Grønbæk",
+        "team": "Hamburg",
+        "points": 205,
+        "updatedAt": "2026-12-11T18:44:47.733Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-12-13T19:07:09.740Z",
+      "points": 226,
+      "players": [
+        {
+          "id": "11255",
+          "name": "Katic",
+          "team": "Schalke"
+        }
+      ],
+      "top10": [
+        {
+          "id": "11255",
+          "name": "Katic",
+          "team": "Schalke",
+          "points": 226
+        },
+        {
+          "id": "670",
+          "name": "Karaman",
+          "team": "Schalke",
+          "points": 193
+        },
+        {
+          "id": "2449",
+          "name": "Hwang",
+          "team": "Schalke",
+          "points": 179
+        },
+        {
+          "id": "2725",
+          "name": "Bornauw",
+          "team": "Hamburg",
+          "points": 153
+        },
+        {
+          "id": "32",
+          "name": "Karius",
+          "team": "Schalke",
+          "points": 149
+        },
+        {
+          "id": "7242",
+          "name": "Gosens",
+          "team": "Schalke",
+          "points": 147
+        },
+        {
+          "id": "2967",
+          "name": "El-Faouzi",
+          "team": "Schalke",
+          "points": 131
+        },
+        {
+          "id": "11967",
+          "name": "Vieira",
+          "team": "Hamburg",
+          "points": 129
+        },
+        {
+          "id": "10916",
+          "name": "Ayhan",
+          "team": "Schalke",
+          "points": 127
+        },
+        {
+          "id": "8222",
+          "name": "Sylla",
+          "team": "Schalke",
+          "points": 117
+        }
+      ],
+      "checked": 475,
+      "failed": 0,
+      "reliable": true,
+      "pool": [
+        "Hamburg",
+        "Schalke"
+      ]
+    }
+  },
+  "14": {
+    "rule": {
+      "id": "eigene",
+      "title": "Eigene Regel",
+      "text": "Das letzte Mal war es Mathe, heute widmen wir uns den Fach Deutsch. Das Motto lautet \"Wer lesen kann, ist klar im Vorteil.\"\nGesucht wird der Spieler mit den meisten Punkten, dessen Nachname mindestens 2 der folgenden Buchstaben enthält:\nC E L L O \nEin Spieler mit einem Doppel L darf auch gewählt werden. Als Nachname zählt der Anzeigenname in der BumsApp.\nEin é zählt als E, aber ein ö/ä/ü zählt nicht als oe/a/u.",
+      "by": {
+        "id": "1403991",
+        "name": "Cello"
+      }
+    },
+    "tips": {
+      "699062": {
+        "name": "T800",
+        "playerId": "8329",
+        "player": "Olise",
+        "team": "Bayern",
+        "points": 333,
+        "updatedAt": "2026-12-18T19:16:45.703Z"
+      },
+      "1165589": {
+        "name": "Stammler9",
+        "playerId": "8329",
+        "player": "Olise",
+        "team": "Bayern",
+        "points": 321,
+        "updatedAt": "2026-12-18T19:22:52.910Z"
+      },
+      "1403991": {
+        "name": "Cello",
+        "playerId": "849",
+        "player": "Kleindienst",
+        "team": "M'gladbach",
+        "points": 229,
+        "updatedAt": "2026-12-18T14:13:17.210Z"
+      },
+      "1631136": {
+        "name": "Fabio",
+        "playerId": "2928",
+        "player": "Petkov",
+        "team": "Elversberg",
+        "points": 265,
+        "updatedAt": "2026-12-18T19:10:01.186Z"
+      },
+      "1631954": {
+        "name": "YW7",
+        "playerId": "8329",
+        "player": "Olise",
+        "team": "Bayern",
+        "points": 300,
+        "updatedAt": "2026-12-18T18:09:09.853Z"
+      },
+      "1646647": {
+        "name": "Baumann",
+        "playerId": "2928",
+        "player": "Petkov",
+        "team": "Elversberg",
+        "points": 277,
+        "updatedAt": "2026-12-18T18:39:21.098Z"
+      },
+      "1927404": {
+        "name": "LQ_R3lax0",
+        "playerId": "493",
+        "player": "Gregoritsch",
+        "team": "Augsburg",
+        "points": 243,
+        "updatedAt": "2026-12-18T14:48:04.034Z"
+      },
+      "1929473": {
+        "name": "Mic193",
+        "playerId": "8329",
+        "player": "Olise",
+        "team": "Bayern",
+        "points": 452,
+        "updatedAt": "2026-12-18T18:39:32.008Z"
+      },
+      "2710049": {
+        "name": "diminator",
+        "playerId": "3304",
+        "player": "Matanović",
+        "team": "Freiburg",
+        "points": 268,
+        "updatedAt": "2026-12-18T13:38:32.451Z"
+      }
+    },
+    "liveMvp": {
+      "at": "2026-12-20T10:12:20.436Z",
+      "points": 312,
+      "players": [
+        {
+          "id": "9684",
+          "name": "Claude-Maurice",
+          "team": "Augsburg"
+        }
+      ],
+      "top10": [
+        {
+          "id": "9684",
+          "name": "Claude-Maurice",
+          "team": "Augsburg",
+          "points": 312
+        },
+        {
+          "id": "3120",
+          "name": "Bischof",
+          "team": "Bayern",
+          "points": 309
+        },
+        {
+          "id": "1991",
+          "name": "Upamecano",
+          "team": "Bayern",
+          "points": 275
+        },
+        {
+          "id": "15199",
+          "name": "Moreira",
+          "team": "Leverkusen",
+          "points": 270
+        },
+        {
+          "id": "2006",
+          "name": "Posch",
+          "team": "Mainz",
+          "points": 218
+        },
+        {
+          "id": "8329",
+          "name": "Olise",
+          "team": "Bayern",
+          "points": 190
+        },
+        {
+          "id": "493",
+          "name": "Gregoritsch",
+          "team": "Augsburg",
+          "points": 172
+        },
+        {
+          "id": "12321",
+          "name": "Simpson-Pusey",
+          "team": "Köln",
+          "points": 169
+        },
+        {
+          "id": "1689",
+          "name": "Henrichs",
+          "team": "Leipzig",
+          "points": 166
+        },
+        {
+          "id": "11570",
+          "name": "Sebulonsen",
+          "team": "Köln",
+          "points": 152
+        }
+      ],
+      "checked": 475,
+      "failed": 0,
+      "reliable": true,
+      "conds": [
+        "liste"
+      ]
+    }
+  }
+}
