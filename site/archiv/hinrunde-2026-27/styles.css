@@ -1341,3 +1341,22 @@ div.mw-who{display:grid;gap:2px;cursor:default}
 .rg-editing details>.rg-ectl button{font-size:12px;padding:4px 8px}
 .rg-tools.rg-sticky{position:sticky;top:62px;z-index:15;background:var(--surface-1);padding:8px 0;border-bottom:1px solid var(--line)}
 .hs-box{border:1px solid var(--line-strong);border-radius:8px;padding:12px 14px;margin:0 0 16px;background:var(--surface-2)}.hs-link{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--gold)}.hs-link+.hs-link{margin-top:8px}
+
+/* Alltime (alltime.js) */
+.at-seasons{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.at-chip{border:1px solid var(--line-strong);border-radius:999px;padding:4px 10px;font-size:13px;background:var(--surface-2);white-space:nowrap}
+.at-chip.at-off{opacity:.45;text-decoration:line-through}
+.at-toggle{display:inline-flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;cursor:pointer}
+.at-group{margin-top:12px}
+.at-rules{font-size:12px;line-height:1.7;min-width:220px}
+.at-rule{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 5px;margin:0 2px 2px 0;white-space:nowrap}
+.at-sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.at-season{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-0);min-width:0}
+.at-shead{margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.at-shead b{color:var(--gold)}
+.at-line{margin:4px 0;overflow-wrap:anywhere}
+.at-recgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.at-recgrid h4{margin:4px 0 8px;font-size:14px}
+.at-rec{margin:0;padding-left:22px}
+.at-rec li{margin:3px 0;overflow-wrap:anywhere}
+.at-pos{color:var(--ok)}.at-neg{color:var(--bad)}
