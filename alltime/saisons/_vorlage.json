@@ -1,0 +1,9 @@
+{
+  "name": "Rückrunde 2025/26",
+  "spieltage": 17,
+  "hinweis": "Von Hand nachgetragen aus Screenshots der Kickbase-App.",
+  "manager": [
+    { "name": "Cello", "id": "1403991", "platz": 1, "punkte": 15000, "spieltagssiege": 3, "bumsungen": 20 },
+    { "name": "T800", "id": "699062", "platz": 2, "punkte": 14800 }
+  ]
+}

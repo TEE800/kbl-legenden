@@ -12,10 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Neue Halbserien hier anhängen. bis = letzter Spieltag der Halbserie.
-export const HALBSERIEN = [
-  { id: 'hinrunde-2026-27', name: 'Hinrunde 2026/27', von: 1, bis: 14 },
-];
+import { HALBSERIEN } from './halbserien.mjs';
+export { HALBSERIEN };
 const ROOT = process.cwd(), SITE = path.join(ROOT, 'site'), DATA = path.join(SITE, 'data');
 const ARCH = path.join(SITE, 'archiv'), INDEX = path.join(ARCH, 'index.json');
 const RAW = ['kbl-bumsungen.json', 'kbl-todo-checks.json', 'kbl-lineup-snapshots.json', 'kbl-points-overview.json', 'kbl-berichte.json',
