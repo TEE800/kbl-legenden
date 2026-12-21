@@ -47,15 +47,15 @@
     const bd=t.rule==='BD'?((d.bd||[]).find(x=>same(x,t.managerId,t.key.split(':')[2]))?.points??null):null;
     const to=k==='to'&&g?g:tos||(/an den Markt/.test(t.text||'')?'Markt':'');
     return `${pl||t.text||''}${bd!=null?` (${fmt(bd)})`:''}${to?` → ${to}`:''}`;})();
-   get(t.managerId,t.manager).charges.push({key:t.key,rule:t.rule,manager:t.manager,pts:t.rule==='BD'?((d.bd||[]).find(x=>same(x,t.managerId,t.key.split(':')[2]))?.points??null):null,text:t.text,proof:proof(t),recv:recv(t),done,auto:t.check?.state==='done',needPick:todoNeedsPick(t)&&!checks[t.key]?.target,options:t.rule==='DD'?(t.options||[]):[],player:todoPlayer(t),short});
+   get(t.managerId,t.manager).charges.push({key:t.key,rule:t.rule,manager:t.manager,pts:t.rule==='BD'?((d.bd||[]).find(x=>same(x,t.managerId,t.key.split(':')[2]))?.points??null):null,text:t.text,proof:proof(t),recv:recv(t),done,auto:t.check?.state==='done',needPick:todoNeedsPick(t)&&!checks[t.key]?.target,options:t.rule==='DD'?(t.options||[]):[],player:todoPlayer(t),short,todo:t,target:checks[t.key]?.target||null,mv:t.marketValue?.mv??null});
    // Empfänger (UM, DD, RK, BN, AH, MM) sind auch gebumst und bekommen einen eigenen Anklagepunkt, genau wie in der BumsTabelle (bumsCounts); TL nur erste Ebene.
    if(t.rule==='TL')continue;
    const g=checks[t.key]?.target,k=todoPick(t);
-   const inCharge=(name,id,text,short)=>{if(isEligibleManager(name))get(id,name).charges.push({key:`IN:${t.key}:${name}`,rule:t.rule,manager:name,in:true,src:t.key,text,short,proof:proof(t),recv:[],done,auto:t.check?.state==='done',needPick:false,options:[],player:null});};
+   const inCharge=(name,id,text,short,player)=>{if(isEligibleManager(name))get(id,name).charges.push({key:`IN:${t.key}:${name}`,rule:t.rule,manager:name,in:true,src:t.key,text,short,proof:proof(t),recv:[],done,auto:t.check?.state==='done',needPick:false,options:t.rule==='DD'?(t.options||[]):[],player:player||null,from:t.manager,todo:t,target:g||null});};
    if(t.rule==='MM'){if(g)inCharge(g,idOf(g),`Muss am nächsten Spieltag einen Spieler weniger aufstellen (von ${t.manager})`,`← ${t.manager} (1 weniger)`);continue;}
    let to=(t.to||[]).map(r=>({name:r.manager,id:r.managerId,player:k==='dd'&&g?g:r.playerName}));
    if(k==='to'&&g)to=g==='Markt'?[]:[{name:g,id:idOf(g),player:todoPlayer(t)}];
-   for(const r of to)inCharge(r.name,r.id,`Bekommt ${r.player||'einen Spieler'} von ${t.manager}`,`${r.player||'Spieler'} ← ${t.manager}`);}
+   for(const r of to)inCharge(r.name,r.id,`Bekommt ${r.player||'einen Spieler'} von ${t.manager}`,`${r.player||'Spieler'} ← ${t.manager}`,r.player);}
   for(const u of ae?.unclear||[]){if(!isEligibleManager(u.manager))continue;const k=unclearKey(u),g=checks[k]?.target;
    if(g==='Entfällt')continue;
    get(u.managerId,u.manager).charges.push({key:k,rule:u.rule,manager:u.manager,text:`${u.playerName||u.name||'Spieler'}: ${g?(g==='Markt'?'an den Markt':'an '+g):'wird vom Gericht geprüft'}`,short:`${u.playerName||u.name||'Spieler'} → ${g||'?'}`,proof:u.reason||'',recv:[],done:!!g,auto:false,needPick:!g,options:[],player:u.playerName});
@@ -76,7 +76,7 @@
   const el=document.getElementById('zeremonieBox');if(!el)return;
   const m=model();if(!m){el.innerHTML='';return;}
   const rows=m.defendants.map((x,i)=>`<li><span class="zer-row-name">${mgrName(x.name,'',x.id)}<span class="muted tiny">${x.charges.length} Anklagepunkt${x.charges.length===1?'':'e'}</span></span><span class="zer-row-rules">${x.charges.map(c=>`<span class="bums-rule bums-r-${safe(c.rule)}">${safe(c.rule)}</span>`).join('')}</span><button type="button" class="ghost" data-zer-akte="${i}">📜 Anklageschrift</button></li>`).join('');
-  el.innerHTML=`<p style="margin:0 0 10px"><button type="button" class="ghost" data-zer-overview title="Alle Bumsungen dieses Spieltags als ein Bild (z. B. für Discord)">📷 Alle Bumsungen als Bild</button></p><details class="center-box acc-todo-box zer-box"${boxOpen?' open':''}><summary class="center-boxhead"><strong>🎺 BumsParade · Spieltag ${m.day} · ${m.defendants.length} Angeklagte</strong><span class="pill">für Discord</span></summary>
+  el.innerHTML=`<p style="margin:0 0 10px" class="zer-tools"><button type="button" class="ghost" data-zer-overview title="Alle Bumsungen dieses Spieltags als ein Bild (z. B. für Discord)">📷 Alle Bumsungen als Bild</button> <span class="zer-zettel"><select id="zerZettelSel" aria-label="Manager für den Bums-Zettel">${zettelList(m).map((x,i)=>`<option value="${i}">${safe(x.name)} · ${x.charges.length}×</option>`).join('')}</select><button type="button" class="ghost" data-zer-zettel title="Bumsungen und Aufgaben eines Managers als Bild (z. B. für Discord)">🧾 Bums-Zettel als Bild</button></span></p><details class="center-box acc-todo-box zer-box"${boxOpen?' open':''}><summary class="center-boxhead"><strong>🎺 BumsParade · Spieltag ${m.day} · ${m.defendants.length} Angeklagte</strong><span class="pill">für Discord</span></summary>
   <p class="muted" style="margin-top:0">Für den Montagabend: Bildschirm in Discord teilen und die Strafen einzeln vollstrecken. Mit Trommelwirbel, Drehtür und Abspann. Leertaste oder → geht weiter, Esc beendet.</p>
   <p><button type="button" class="gold" data-zer-start>▶ BumsParade starten</button> <button type="button" class="ghost" data-zer-alltext>📝 Alle Anklagen als Text kopieren</button></p>
   ${m.defendants.length?`<p class="muted tiny" style="margin:14px 0 6px"><b>Anklageschriften</b> · je Sünder ein Bild zum Posten in Discord</p><ul class="zer-rows">${rows}</ul>`:'<p>Keine Angeklagten. Die Parade fällt aus. 😴</p>'}</details>`;
@@ -320,10 +320,118 @@
   imgDialog(box,await overviewCanvas(m),`bumsparade-st${m.day}.png`,()=>overviewText(m));
  }
 
+
+ // ---------- Bums-Zettel je Manager (Kevin-Wunsch 21.12.): seine Bumsungen und was er tun muss, als Bild ----------
+ // Gleiche Daten wie die Anklageschriften (model), also genau die Bumsungen der BumsParade/BumsTabelle. Erledigtes ist abgehakt.
+ function zettelList(m){
+  const cl=m.clean.map(x=>({id:x.id,name:x.name,pts:x.pts,place:null,charges:[]}));
+  const all=[...m.defendants,...cl],ps=all.map(x=>x.pts).filter(v=>v!=null);
+  for(const x of all)if(x.place==null&&x.pts!=null)x.place=1+ps.filter(v=>v>x.pts).length;
+  return all.sort((a,b)=>(a.place??99)-(b.place??99)||a.name.localeCompare(b.name,'de'));}
+ const mio=v=>`${new Intl.NumberFormat('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1}).format(v/1e6)} Mio. €`;
+ // Eine Bumsung in einem Satz (was ist passiert).
+ function zDesc(c){
+  if(c.in){if(c.rule==='MM')return `${c.from} hat dich ausgewählt: einen Spieler weniger aufstellen`;
+   return c.player?`bekommt ${c.player} von ${c.from}`:`bekommt einen Spieler von ${c.from}`;}
+  const p=String(c.proof||'');
+  if(c.rule==='DD')return `Spieltagssieger: gibt einen Spieler an ${(c.todo?.to||[]).map(r=>r.manager).join(', ')||'den Letzten'}`;
+  if(c.rule==='TL'){const h=/verkauft (.+?) \((.+?)\)/.exec(c.text||'');if(h)return `${h[1]}: zweiter Spieler von ${h[2]}`;}
+  if(c.rule==='BD'&&c.player&&c.pts!=null)return `${c.player} hat ${fmt(c.pts)} Punkte (Schnapszahl)`;
+  if(c.player&&p&&!p.includes(c.player))return `${c.player}: ${p}`;
+  return p||c.text||'';}
+ // Was der Manager tun muss, als Liste [Text mit **fett**, erledigt?].
+ function zTodo(c){const t=c.todo||{},g=c.target,pl=c.player||'den Spieler',done=!!c.done,out=[];
+  const opts=(c.options||[]).map(o=>`${o.name} (${fmt(o.points)})`).join(', ');
+  if(c.in){
+   if(c.rule==='DD'){if(g)out.push([`**${g}** von **${c.from}** bekommen`,done]);else out.push([`Bei **${c.from}** einen Spieler **aussuchen**: ${opts}`,done]);
+    for(const o of c.options||[])if(o.clash&&(!g||g===o.name))out.push([`Teamlimit: Nimmst du **${o.name}**, musst du **${o.clash}** verkaufen`,false]);}
+   else if(c.rule==='MM')out.push([`Am nächsten Spieltag **einen Spieler weniger** aufstellen`,false]);
+   else if(['RK','BN','UM','EZ'].includes(c.rule))out.push([`**${pl}** am nächsten Spieltag **aufstellen** (Aufstellpflicht)`,false]);
+   return out;}
+  const to=g&&g!=='Markt'?g:null;
+  switch(c.rule){
+   case 'BD':out.push([`**${pl}** an den **Markt** verkaufen`,done]);break;
+   case 'AH':out.push([`**${pl}** zum Verkauf anbieten: Höchstbietender bekommt ihn, sonst Kickbase`,done]);break;
+   case 'RK':case 'BN':case 'EZ':out.push([to?`**${pl}** an **${to}** abgeben${c.mv?` (Marktwert ${mio(c.mv)})`:''}`:g==='Markt'?`**${pl}** an den **Markt** verkaufen`:`**${pl}** an einen **Mitmanager deiner Wahl** abgeben${c.mv?`, zum Marktwert am Abrechnungstag (${mio(c.mv)})`:''}`,done]);break;
+   case 'UM':{const r=to||(t.to||[]).map(x=>x.manager).join(', ');out.push([r?`**${pl}** an **${r}** abgeben`:`**${pl}** an den **Markt** verkaufen`,done]);break;}
+   case 'TL':{const h=/verkauft (.+?) \((.+?)\), weil (.+?) über/.exec(c.text||'');out.push([h?`**${h[1]}** verkaufen (Markt oder Manager), weil du mit ${h[3]} sonst zwei Spieler von ${h[2]} hast`:String(c.text||''),done]);break;}
+   case 'DD':{const r=(t.to||[]).map(x=>x.manager).join(', ');out.push([g?`**${g}** an **${r}** abgeben`:`Den Spieler an **${r}** abgeben, den ${r} aussucht: ${opts}`,done]);break;}
+   case 'MM':out.push([g?`**${g}** stellt am nächsten Spieltag einen Spieler weniger auf`:`**Einen Manager bestimmen**, der am nächsten Spieltag einen Spieler weniger aufstellen muss`,!!g||done]);break;
+   case 'HuHo':out.push([`Nichts zu tun: der Admin zieht die Punkte in Kickbase ab`,done]);break;
+   default:out.push([String(c.text||''),done]);}
+  return out;}
+ // Text mit **fett** zeilenweise umbrechen und zeichnen.
+ function richLines(ctx,text,maxW,font,bold){
+  // Wörter aus Teilen (fett/normal); Satzzeichen direkt nach Fettem kleben am Wort, ohne Leerzeichen.
+  const words=[];let endSp=true;String(text).split('**').forEach((seg,i)=>{seg.split(' ').forEach((w,j)=>{if(!w)return;const pc={t:w,b:i%2===1};
+   if(j===0&&words.length&&!endSp)words[words.length-1].push(pc);else words.push([pc]);});if(seg)endSp=/\s$/.test(seg);});
+  const wOf=w=>w.reduce((n,pc)=>{ctx.font=pc.b?bold:font;return n+ctx.measureText(pc.t).width;},0);
+  ctx.font=font;const sp=ctx.measureText(' ').width,lines=[];let cur=[],wd=0;
+  for(const w of words){const ww=wOf(w);if(cur.length&&wd+sp+ww>maxW){lines.push(cur);cur=[];wd=0;}wd+=(cur.length?sp:0)+ww;cur.push(w);}
+  if(cur.length)lines.push(cur);return lines;}
+ function drawRich(ctx,line,x,y,font,bold,col,bcol){ctx.font=font;const sp=ctx.measureText(' ').width;let xx=x;
+  for(const [i,w] of line.entries()){if(i)xx+=sp;for(const pc of w){ctx.font=pc.b?bold:font;ctx.fillStyle=pc.b?bcol:col;ctx.fillText(pc.t,xx,y);xx+=ctx.measureText(pc.t).width;}}}
+ async function zettelCanvas(m,x){
+  const W=1080,P=56,cw=W-2*P,c=document.createElement('canvas'),ctx=c.getContext('2d');
+  const serif='Georgia,"Times New Roman",serif',sans='"Segoe UI",Arial,sans-serif';
+  const F=`500 29px ${sans}`,FB=`800 29px ${sans}`;
+  const charges=x.charges.map(ch=>{ctx.font=`600 29px ${sans}`;return {ch,l:wrap(ctx,zDesc(ch),cw-150)};});
+  const todos=x.charges.flatMap(zTodo).map(([t,d])=>({t,d,l:richLines(ctx,t,cw-60,F,FB)}));
+  const d=m.d,prov=!!d.pendingCorrections;
+  let dl='';if(todos.some(t=>!t.d)&&d.saleDeadline){try{dl=new Date(d.saleDeadline).toLocaleString('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}catch{}}
+  let H=280;H+=x.charges.length?80+charges.reduce((n,b)=>n+56+b.l.length*38,0):90;
+  H+=80+(todos.length?todos.reduce((n,t)=>n+24+t.l.length*40,0):60)+(dl?56:0)+(!x.charges.length?50:0)+90;
+  c.width=W;c.height=H;
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#14212b');g.addColorStop(1,'#081118');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#b48633';ctx.lineWidth=6;ctx.strokeRect(14,14,W-28,H-28);
+  ctx.textAlign='left';ctx.fillStyle='#ebc768';ctx.font=`800 22px ${sans}`;ctx.fillText(`KBL LEGENDEN · BUMSPARADE · SPIELTAG ${m.day}`,P,78);
+  // Kopf: Profilbild, Name, Platz, Anzahl
+  const img=await loadImg(faceUrl(x)),R=62,cx=P+R,cy=110+R;
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle='#22313c';ctx.fill();ctx.clip();
+  if(img){const s=Math.min(img.naturalWidth,img.naturalHeight);try{ctx.drawImage(img,(img.naturalWidth-s)/2,0,s,s,cx-R,cy-R,2*R,2*R);}catch{}}
+  else{ctx.fillStyle='#ebc768';ctx.font=`700 56px ${sans}`;ctx.textAlign='center';ctx.fillText((x.name[0]||'?').toUpperCase(),cx,cy+20);ctx.textAlign='left';}
+  ctx.restore();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.strokeStyle='#ebc768';ctx.lineWidth=4;ctx.stroke();
+  const n=x.charges.length,cntCol=n?'#f1a5aa':'#7fd3a6';
+  ctx.textAlign='right';ctx.fillStyle=cntCol;ctx.font=`900 78px ${sans}`;ctx.fillText(`${n}×`,W-P,cy+18);
+  const cntW=Math.max(ctx.measureText(`${n}×`).width,150);
+  ctx.font=`800 20px ${sans}`;ctx.fillText(n===1?'BUMSUNG':'BUMSUNGEN',W-P,cy+50);
+  ctx.textAlign='left';const nx=P+2*R+26,ell=(t,max)=>{if(ctx.measureText(t).width<=max)return t;while(t.length>1&&ctx.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…';};
+  ctx.fillStyle='#f4d777';ctx.font=`700 56px ${serif}`;ctx.fillText(ell(x.name,W-P-cntW-30-nx),nx,cy+6);
+  ctx.fillStyle='#9db0bd';ctx.font=`500 24px ${sans}`;ctx.fillText([x.place?`Spieltag: Platz ${x.place}`:'',x.pts!=null?`${fmt(x.pts)} Pkt.`:''].filter(Boolean).join(' · '),nx,cy+46);
+  let y=280;
+  const head=t=>{ctx.fillStyle='#ebc768';ctx.font=`800 25px ${sans}`;ctx.fillText(t,P,y+30);ctx.fillStyle='rgba(235,199,104,.35)';ctx.fillRect(P,y+44,cw,2);y+=64;};
+  if(x.charges.length){head('DEINE BUMSUNGEN');
+   for(const b of charges){const col=COLOR[b.ch.rule]||'#ebc768',h=40+b.l.length*38;
+    ctx.fillStyle='rgba(255,255,255,.05)';ctx.beginPath();ctx.roundRect?ctx.roundRect(P,y,cw,h,14):ctx.rect(P,y,cw,h);ctx.fill();
+    ctx.font=`900 23px ${sans}`;const tw=76;ctx.fillStyle=col;ctx.beginPath();ctx.roundRect?ctx.roundRect(P+16,y+h/2-20,tw,40,8):ctx.rect(P+16,y+h/2-20,tw,40);ctx.fill();
+    ctx.fillStyle='#081118';ctx.textAlign='center';ctx.fillText(b.ch.rule,P+16+tw/2,y+h/2+8);ctx.textAlign='left';
+    ctx.fillStyle='#9db0bd';ctx.font=`600 19px ${sans}`;ctx.fillText(`${ICON[b.ch.rule]||''} ${RULE[b.ch.rule]||b.ch.rule}`.trim(),P+110,y+26);
+    let yy=y+26;ctx.fillStyle=b.ch.in?'#cfe0ea':'#e9f0f4';ctx.font=`${b.ch.in?'italic ':''}600 29px ${sans}`;for(const l of b.l){yy+=36;ctx.fillText(l,P+110,yy);}
+    y+=h+16;}}
+  else{ctx.fillStyle='#7fd3a6';ctx.font=`800 30px ${sans}`;ctx.fillText('🧜‍♀️ Ungebumst! Diesmal bist du davongekommen.',P,y+40);y+=80;}
+  y+=10;head('DAS MUSST DU TUN');
+  if(!todos.length){ctx.fillStyle='#cfd9e0';ctx.font=`500 29px ${sans}`;ctx.fillText('Nichts. Zurücklehnen und zuschauen.',P+6,y+30);y+=60;}
+  for(const t of todos){const bx=P+4,by=y+6;ctx.lineWidth=3;ctx.strokeStyle=t.d?'#7fd3a6':'#ebc768';ctx.strokeRect(bx,by,28,28);
+   if(t.d){ctx.strokeStyle='#7fd3a6';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(bx+5,by+14);ctx.lineTo(bx+12,by+22);ctx.lineTo(bx+24,by+6);ctx.stroke();}
+   let yy=y+28;for(const l of t.l){drawRich(ctx,l,P+50,yy,F,FB,t.d?'#7f909c':'#e9f0f4',t.d?'#9db0bd':'#ffffff');yy+=40;}
+   if(t.d){ctx.fillStyle='#7fd3a6';ctx.font=`800 18px ${sans}`;ctx.textAlign='right';ctx.fillText('ERLEDIGT',W-P,y+22);ctx.textAlign='left';}
+   y+=t.l.length*40+24;ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(P,y-12,cw,1);}
+  if(dl){ctx.fillStyle='#f0c27a';ctx.font=`500 23px ${sans}`;ctx.fillText(`⏰ Richtwert: bis ${dl} Uhr (vor der Marktwertanpassung)`,P,y+24);y+=56;}
+  if(!x.charges.length){ctx.fillStyle='#9db0bd';ctx.font=`500 21px ${sans}`;ctx.fillText('Noch möglich: Ein Spieler aus RK oder BN kann an dich gehen oder du wirst Ziel von Magic Miyoshi.',P,y+24);}
+  const now=new Date(),p2=v=>String(v).padStart(2,'0');
+  ctx.textAlign='right';ctx.fillStyle='#728592';ctx.font=`19px ${sans}`;
+  ctx.fillText(`${prov?'Punkte noch vorläufig':'Punkte endgültig'} · Stand ${p2(now.getDate())}.${p2(now.getMonth()+1)}.${now.getFullYear()}, ${p2(now.getHours())}:${p2(now.getMinutes())} Uhr · BumsKI 🤡`,W-P,H-38);
+  return c;}
+ function zettelText(m,x){const todos=x.charges.flatMap(zTodo);
+  return `**🧾 BUMS-ZETTEL · Spieltag ${m.day} · ${x.name}** (${x.charges.length}× gebumst)\n${x.charges.length?x.charges.map(c=>`• **${c.rule}** ${zDesc(c)}`).join('\n'):'🧜‍♀️ Ungebumst!'}\n**Das musst du tun:**\n${todos.length?todos.map(([t,d])=>`${d?'✅':'⬜'} ${t}`).join('\n'):'Nichts.'}`;}
+ function openZettel(i){const m=model();if(!m)return;const x=zettelList(m)[i];if(!x)return;
+  window.kblImgDialog(()=>zettelCanvas(m,x),`bums-zettel-st${m.day}-${x.name}.png`,()=>zettelText(m,x),`Bums-Zettel ${x.name}`);}
+
  // ---------- Bedienung ----------
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-zer-start]'))return start();
   if(e.target.closest('[data-zer-overview]'))return openOverview();
+  if(e.target.closest('[data-zer-zettel]'))return openZettel(Number(document.getElementById('zerZettelSel')?.value||0));
   const ak=e.target.closest('[data-zer-akte]');if(ak)return openAkte(Number(ak.dataset.zerAkte));
   if(e.target.closest('[data-zer-alltext]')){const m=model();if(m)copyText(m.defendants.map(x=>akteText(m,x)).join('\n\n'),e.target);return;}
   const ex=e.target.closest('[data-zer-exec]');if(ex)return execute(ex.dataset.zerExec);
