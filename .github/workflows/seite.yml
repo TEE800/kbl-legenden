@@ -39,7 +39,7 @@ on:
         default: 'false'
   push:                      # nach Programm-Aenderungen gleich neu bauen, voll (sonst bleiben beendete Spieltage bis 6:07 auf altem Stand)
     branches: [main]
-    paths: ['public/**', 'server.js', 'challenges.js', 'event-types-de.js', 'tools/export-static.mjs', 'tools/spieltagsbericht.mjs', 'tools/kickbase-bremse.mjs', 'tools/kinn-linien.mjs', 'tools/png.mjs', 'tools/archiv-sichern.mjs', 'kbl-pc-start.json']
+    paths: ['public/**', 'server.js', 'challenges.js', 'event-types-de.js', 'tools/export-static.mjs', 'tools/spieltagsbericht.mjs', 'tools/kickbase-bremse.mjs', 'tools/kinn-linien.mjs', 'tools/png.mjs', 'tools/archiv-sichern.mjs', 'tools/halbserien.mjs', 'tools/bums-zaehlen.mjs', 'tools/alltime.mjs', 'alltime/**', 'kbl-pc-start.json']
 permissions:
   contents: write
   pages: write
@@ -162,6 +162,13 @@ jobs:
         if: steps.gate.outputs.aktiv == 'true'
         continue-on-error: true
         run: node tools/archiv-sichern.mjs
+      # Alltime-Übersicht (Kevin 21.12.): alle Halbserien zusammen, aus dem Archiv, alltime/saisons/*.json und den Transfers.
+      - name: Alltime-Übersicht
+        if: steps.gate.outputs.aktiv == 'true'
+        continue-on-error: true
+        env:
+          KBL_TIPP_DIENST: ${{ vars.KBL_TIPP_DIENST }}
+        run: node tools/alltime.mjs
       # Vor dem Veroeffentlichen sichern (24.11.: deploy-pages scheiterte an einer GitHub-Stoerung, die Daten gingen verloren).
       - name: Gespeicherte Daten sichern
         if: steps.gate.outputs.aktiv == 'true'
