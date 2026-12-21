@@ -39,7 +39,7 @@ on:
         default: 'false'
   push:                      # nach Programm-Aenderungen gleich neu bauen, voll (sonst bleiben beendete Spieltage bis 6:07 auf altem Stand)
     branches: [main]
-    paths: ['public/**', 'server.js', 'challenges.js', 'event-types-de.js', 'tools/export-static.mjs', 'tools/spieltagsbericht.mjs', 'tools/kickbase-bremse.mjs', 'tools/kinn-linien.mjs', 'tools/png.mjs', 'kbl-pc-start.json']
+    paths: ['public/**', 'server.js', 'challenges.js', 'event-types-de.js', 'tools/export-static.mjs', 'tools/spieltagsbericht.mjs', 'tools/kickbase-bremse.mjs', 'tools/kinn-linien.mjs', 'tools/png.mjs', 'tools/archiv-sichern.mjs', 'kbl-pc-start.json']
 permissions:
   contents: write
   pages: write
@@ -157,6 +157,11 @@ jobs:
           KBL_BERICHT_MODEL: ${{ vars.KBL_BERICHT_MODEL }}
           KBL_BERICHT_NEU: ${{ github.event.inputs.bericht_neu }}
         run: node tools/spieltagsbericht.mjs
+      # Halbserien-Archiv (Kevin 21.12.): ganze Seite der Halbserie nach site/archiv/<id>/, bis ihr letzter Spieltag abgerechnet ist.
+      - name: Halbserie archivieren
+        if: steps.gate.outputs.aktiv == 'true'
+        continue-on-error: true
+        run: node tools/archiv-sichern.mjs
       # Vor dem Veroeffentlichen sichern (24.11.: deploy-pages scheiterte an einer GitHub-Stoerung, die Daten gingen verloren).
       - name: Gespeicherte Daten sichern
         if: steps.gate.outputs.aktiv == 'true'
@@ -164,6 +169,7 @@ jobs:
           git config user.name "kbl-bot"
           git config user.email "kbl-bot@users.noreply.github.com"
           git add kbl-*.json site
+          if [ -d archiv ]; then git add archiv; fi
           git diff --cached --quiet && exit 0
           git commit -m "Daten aktualisiert"
           # Bei gleichzeitigen Aenderungen gewinnen die eben erzeugten Daten.

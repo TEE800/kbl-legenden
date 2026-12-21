@@ -1340,3 +1340,4 @@ div.mw-who{display:grid;gap:2px;cursor:default}
 .rg-editing details>.rg-ectl{display:block;margin:6px 0 0}
 .rg-editing details>.rg-ectl button{font-size:12px;padding:4px 8px}
 .rg-tools.rg-sticky{position:sticky;top:62px;z-index:15;background:var(--surface-1);padding:8px 0;border-bottom:1px solid var(--line)}
+.hs-box{border:1px solid var(--line-strong);border-radius:8px;padding:12px 14px;margin:0 0 16px;background:var(--surface-2)}.hs-link{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--gold)}.hs-link+.hs-link{margin-top:8px}
