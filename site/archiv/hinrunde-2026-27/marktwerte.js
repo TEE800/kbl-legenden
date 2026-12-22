@@ -1,5 +1,5 @@
 // Ansicht "Marktwerte" (Kevin-Wunsch 4.11.): Marktwerte aller Bundesliga-Spieler und ihre Entwicklung.
-// Daten: /api/marktwerte (je Spieler Wert, Änderung 1/7/30 Tage, Höchst-/Tiefstwert, Besitzer; je Manager Kaderwert heute),
+// Daten: /api/marktwerte (je Spieler Wert, Änderung 1/7/30 Tage und Halbserie, Höchst-/Tiefstwert, Besitzer; je Manager Kaderwert heute),
 // /api/marktwerte/verlauf (alle Verläufe, erst beim Aufklappen des Spieler-Verlaufs geladen) und die Ranglisten je Spieltag
 // (Feld tv = Teamwert laut Kickbase) für die Kaderwerte. Alle Bereiche starten eingeklappt (feste Regel).
 (()=>{
@@ -27,26 +27,29 @@
  }
  const ownerOf=p=>p.owner?data.managers.find(m=>m.id===p.owner):null;
  const sub=p=>{const o=ownerOf(p);return `${esc(p.t||'ohne Verein')}${POS[p.pos]?' · '+POS[p.pos]:''}</small>${o?`<small class="mw-owner">bei ${mgr(o,'mw-mgr')}</small>`:''}<small hidden>`;};
- const PER={d1:['1 Tag','letzte Anpassung'],d7:['7 Tage','letzte 7 Tage'],d30:['30 Tage','letzte 30 Tage']};
+ const PER={d1:['1 Tag','letzte Anpassung'],d7:['7 Tage','letzte 7 Tage'],d30:['30 Tage','letzte 30 Tage'],dh:['Halbserie','ganze Halbserie']};
+ // „Halbserie“ (Kevin-Wunsch 22.12.) = seit dem ersten Anpfiff der laufenden Halbserie (data.season vom Server), sonst ausgeblendet.
+ const pers=()=>Object.entries(PER).filter(([k])=>k!=='dh'||data.season);
+ const hsNote=(P,k)=>P==='dh'&&data.season?`<p class="muted tiny">${esc(data.season.name)}: Veränderung seit dem ersten Anpfiff (Spieltag ${data.season.day}, ${ddmm(data.season.date)}). ${k?'Bei den Kadern zählen Käufe und Verkäufe mit, damals waren sie zum Teil noch im Aufbau. ':''}Wer da noch keinen Wert hatte, fehlt (–).</p>`:'';
 
  // Kaderwert-Änderung über n Tage aus dem Kaderwert-Verlauf (Kader, wie er an dem Tag war, mit Transfers; Kevin 5.11.).
- const kaderChg=(m,n)=>{const v=m.hist?.v;if(!v||v.length<=n)return null;const a=v[v.length-1],b=v[v.length-1-n];return a==null||b==null?null:(a-b)*1e4;};
- const DAYS={d1:1,d7:7,d30:30};
+ const kaderChg=(m,n)=>{const v=m.hist?.v;if(!n||!v||v.length<=n)return null;const a=v[v.length-1]??(m.value?m.value/1e4:null),b=v[v.length-1-n];return a==null||b==null?null:Math.round((a-b)*1e4);};
+ const days=P=>P==='dh'?data.season?.n:{d1:1,d7:7,d30:30}[P];
  // Kacheln: größter Gewinner/Verlierer im gewählten Zeitraum (Spieler und Kader), Gleichstand = alle. Umschaltbar 1/7/30 Tage (Kevin 5.11.).
  function tiles(){
-  const P=tPeriod,pv=p=>p[P],mv=m=>kaderChg(m,DAYS[P]);
+  const P=tPeriod,pv=p=>p[P],mv=m=>kaderChg(m,days(P));
   const ps=data.players.filter(p=>pv(p)!=null),ms=data.managers.filter(m=>!m.error&&mv(m)!=null);
   const best=(list,val,dir)=>{if(!list.length)return [];const v=dir>0?Math.max(...list.map(val)):Math.min(...list.map(val));return dir>0?(v>0?list.filter(x=>val(x)===v):[]):(v<0?list.filter(x=>val(x)===v):[]);};
   const pTile=(label,hits)=>`<div class="tr-tile tr-record"><span>${label}</span>${hits.length?`<b class="${cls(pv(hits[0]))}">${money(pv(hits[0]),true)}</b>${hits.map(p=>`<button type="button" class="mw-who" data-mw-player="${esc(p.id)}">${face(p.img,p.n)}<div><strong>${esc(p.n)}</strong><small>${sub(p)}</small><small>jetzt ${money(p.mv)}${esc(pct(pv(p),p.mv))}</small></div></button>`).join('')}`:'<b class="muted">–</b>'}</div>`;
   const mTile=(label,hits)=>`<div class="tr-tile tr-record"><span>${label}</span>${hits.length?`<b class="${cls(mv(hits[0]))}">${money(mv(hits[0]),true)}</b>${hits.map(m=>`<div class="mw-who">${mgr(m)}<small>Kader jetzt ${money(m.value)}</small></div>`).join('')}`:'<b class="muted">–</b><small>keiner</small>'}</div>`;
-  return `${chips('tperiod',Object.entries(PER).map(([k,v])=>[k,v[0]]),P)}<div class="tr-tiles mw-tiles">${pTile('Spieler-Gewinner',best(ps,pv,1))}${pTile('Spieler-Verlierer',best(ps,pv,-1))}${mTile('Kader-Gewinner',best(ms,mv,1))}${mTile('Kader-Verlierer',best(ms,mv,-1))}</div>`;
+  return `${chips('tperiod',pers().map(([k,v])=>[k,v[0]]),P)}${hsNote(P,1)}<div class="tr-tiles mw-tiles">${pTile('Spieler-Gewinner',best(ps,pv,1))}${pTile('Spieler-Verlierer',best(ps,pv,-1))}${mTile('Kader-Gewinner',best(ms,mv,1))}${mTile('Kader-Verlierer',best(ms,mv,-1))}</div>`;
  }
  const chips=(name,opts,cur)=>`<div class="tr-sorts" role="group">${opts.map(([k,t])=>`<button type="button" class="tr-sort${k===cur?' active':''}" data-mw-${name}="${esc(k)}" aria-pressed="${k===cur}">${esc(t)}</button>`).join('')}</div>`;
  const row=(p,i)=>`<li><button type="button" class="mw-row" data-mw-player="${esc(p.id)}"><span class="tr-place">${i+1}.</span>${face(p.img,p.n)}<span class="mw-name"><b>${esc(p.n)}</b><small>${sub(p)}</small></span><span class="mw-val"><b class="${cls(p[period])}">${money(p[period],true)}</b><small>${money(p.mv)}</small></span></button></li>`;
  function movers(){
   const list=data.players.filter(p=>p[period]!=null&&(scope==='all'||p.owner));
   const up=[...list].filter(p=>p[period]>0).sort((a,b)=>b[period]-a[period]).slice(0,10),down=[...list].filter(p=>p[period]<0).sort((a,b)=>a[period]-b[period]).slice(0,10);
-  return `${chips('period',Object.entries(PER).map(([k,v])=>[k,v[0]]),period)}${chips('scope',[['all','Alle Spieler'],['liga','Nur Legenden-Kader']],scope)}
+  return `${chips('period',pers().map(([k,v])=>[k,v[0]]),period)}${chips('scope',[['all','Alle Spieler'],['liga','Nur Legenden-Kader']],scope)}${hsNote(period)}
    <div class="mw-cols"><div><h4 class="tr-h">📈 Gewinner · ${esc(PER[period][1])}</h4>${up.length?`<ol class="mw-list">${up.map(row).join('')}</ol>`:'<p class="muted tiny">Keiner gestiegen.</p>'}</div>
    <div><h4 class="tr-h">📉 Verlierer · ${esc(PER[period][1])}</h4>${down.length?`<ol class="mw-list">${down.map(row).join('')}</ol>`:'<p class="muted tiny">Keiner gefallen.</p>'}</div></div>`;
  }
@@ -59,7 +62,7 @@
   const raw=verlauf?.players?.[key];if(!raw)return [];
   const start=Date.parse(verlauf.start+'T00:00:00Z');
   const pts=raw.slice(1).map((v,i)=>v==null?null:{t:start+(raw[0]+i)*864e5,v:v*verlauf.unit}).filter(Boolean);
-  const cut=pts.length?pts[pts.length-1].t-range*864e5:0;return pts.filter(x=>x.t>=cut);
+  const cut=pts.length?pts[pts.length-1].t-(range==='dh'?days('dh')||92:range)*864e5:0;return pts.filter(x=>x.t>=cut);
  }
  const dd=t=>new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',timeZone:'UTC'});
  // Diagramm wie beim Spieler: Kopf (Bild, Name, Wert, Änderung), Linie mit Fläche, Hoch/Tief, Antippen zeigt den Tageswert.
@@ -84,7 +87,7 @@
   if(!verlauf)return '<p class="muted tiny">Verlauf wird geladen …</p>';
   if(verlauf.error)return `<p class="error tiny">Das fehlt: Verlauf (${esc(verlauf.error)}).</p>`;
   if(!verlauf.players[sel])return '<p class="error tiny">Das fehlt: Für diesen Spieler hat Kickbase keinen Verlauf geliefert.</p>';
-  return graph(sel,ptsFor(sel),`${face(p.img,p.n)}<div><strong>${esc(p.n)}</strong><small>${sub(p)}</small></div>`,'Marktwert '+p.n,'#mwChart',chips('range',[['92','3 Monate'],['365','1 Jahr']],String(range)));
+  return graph(sel,ptsFor(sel),`${face(p.img,p.n)}<div><strong>${esc(p.n)}</strong><small>${sub(p)}</small></div>`,'Marktwert '+p.n,'#mwChart',chips('range',[['92','3 Monate'],...(data.season?[['dh','Halbserie']]:[]),['365','1 Jahr']],String(range)));
  }
  // Kaderwert-Verlauf eines Managers (Antippen in „Kaderwerte“).
  function mgrChartHtml(){
@@ -105,14 +108,14 @@
  }
  function kader(){
   // Änderung je Zeitraum aus dem Kaderwert-Verlauf (Kader, wie er an dem Tag war, also mit Transfers; Kevin 5.11.).
-  const cv=m=>kaderChg(m,DAYS[kPeriod]);
-  const ms=data.managers.filter(m=>!m.error).sort((a,b)=>kSort==='chg'?(cv(b)??-Infinity)-(cv(a)??-Infinity):b.value-a.value),days=tv?.days||[];
+  const cv=m=>kaderChg(m,days(kPeriod));
+  const ms=data.managers.filter(m=>!m.error).sort((a,b)=>kSort==='chg'?(cv(b)??-Infinity)-(cv(a)??-Infinity):b.value-a.value),tvd=tv?.days||[];
   const lbl=kPeriod==='d1'?'heute':PER[kPeriod][0];
-  const series=m=>days.map(d=>d.tv[m.id]??null);
-  const head=days.length?`<p class="muted tiny">Verlauf: Teamwert laut Kickbase je Spieltag (ST ${days[0].day} bis ${days[days.length-1].day}).</p>`:tv?.error?`<p class="error tiny">Das fehlt: Teamwerte je Spieltag (${esc(tv.error)}).</p>`:tv?'':'<p class="muted tiny">Teamwerte je Spieltag werden geladen …</p>';
-  return `<div id="mwKChart">${mgrChartHtml()}</div>${chips('kperiod',Object.entries(PER).map(([k,v])=>[k,v[0]]),kPeriod)}${chips('ksort',[['value','Nach Kaderwert'],['chg','Nach Änderung']],kSort)}${head}<ol class="mw-kader">${ms.map((m,i)=>{const s=series(m),ok=s.filter(v=>v!=null);return `<li class="${m.id===selM?'sel':''}" data-mw-mgr="${esc(m.id)}" role="button" tabindex="0" title="Kaderwert-Verlauf ansehen"><span class="tr-place">${i+1}.</span><span class="mw-name">${mgr(m)}<small>${m.count} Spieler${ok.length>1?` · ST ${days[s.findIndex(v=>v!=null)].day}: ${money(ok[0])}`:''}</small></span>${spark(s)}<span class="mw-val"><b>${money(m.value)}</b><small class="${cls(cv(m))}">${money(cv(m),true)} ${lbl}</small></span></li>`;}).join('')}</ol>
+  const series=m=>tvd.map(d=>d.tv[m.id]??null);
+  const head=tvd.length?`<p class="muted tiny">Verlauf: Teamwert laut Kickbase je Spieltag (ST ${tvd[0].day} bis ${tvd[tvd.length-1].day}).</p>`:tv?.error?`<p class="error tiny">Das fehlt: Teamwerte je Spieltag (${esc(tv.error)}).</p>`:tv?'':'<p class="muted tiny">Teamwerte je Spieltag werden geladen …</p>';
+  return `<div id="mwKChart">${mgrChartHtml()}</div>${chips('kperiod',pers().map(([k,v])=>[k,v[0]]),kPeriod)}${chips('ksort',[['value','Nach Kaderwert'],['chg','Nach Änderung']],kSort)}${hsNote(kPeriod,1)}${head}<ol class="mw-kader">${ms.map((m,i)=>{const s=series(m),ok=s.filter(v=>v!=null);return `<li class="${m.id===selM?'sel':''}" data-mw-mgr="${esc(m.id)}" role="button" tabindex="0" title="Kaderwert-Verlauf ansehen"><span class="tr-place">${i+1}.</span><span class="mw-name">${mgr(m)}<small>${m.count} Spieler${ok.length>1?` · ST ${tvd[s.findIndex(v=>v!=null)].day}: ${money(ok[0])}`:''}</small></span>${spark(s)}<span class="mw-val"><b>${money(m.value)}</b><small class="${cls(cv(m))}">${money(cv(m),true)} ${lbl}</small></span></li>`;}).join('')}</ol>
    ${data.managers.some(m=>m.error)?`<p class="error tiny">Das fehlt: Kader von ${esc(data.managers.filter(m=>m.error).map(m=>m.name).join(', '))}.</p>`:''}
-   <p class="muted tiny">Kaderwert = Summe der heutigen Marktwerte im Kader, ohne Kontostand. Änderung (1/7/30 Tage) = Kaderwert heute minus Kaderwert vor 1/7/30 Tagen, jeweils mit dem Kader, der an dem Tag im Kader stand (Käufe und Verkäufe zählen mit). Fehlt ein Tag, steht –.</p>`;
+   <p class="muted tiny">Kaderwert = Summe der heutigen Marktwerte im Kader, ohne Kontostand. Änderung = Kaderwert heute minus Kaderwert am Anfang des gewählten Zeitraums, jeweils mit dem Kader, der an dem Tag im Kader stand (Käufe und Verkäufe zählen mit). Fehlt ein Tag, steht –.</p>`;
  }
 
  // „📋 Alle Spieler“ (Kevin-Wunsch 18.11.): Tabelle aller Bundesliga-Spieler mit Marktwert, sortier- und filterbar,
@@ -137,7 +140,7 @@
    <select id="mwAllOwn" aria-label="Besitzer"><option value="all">Alle Besitzer</option><option value="liga"${aOwn==='liga'?' selected':''}>Nur Legenden-Kader</option><option value="frei"${aOwn==='frei'?' selected':''}>Nur freie Spieler</option>${ms.map(m=>`<option value="${esc(m.id)}"${aOwn===m.id?' selected':''}>bei ${esc(m.name)}</option>`).join('')}</select></div>
    ${chips('apos',[['','Alle'],['1','TW'],['2','ABW'],['3','MF'],['4','ST']],aPos)}
    ${chips('asort',[['mv','Nach Marktwert'],['chg','Nach Änderung'],['name','Nach Name'],['team','Nach Verein']],aSort)}
-   ${chips('aper',Object.entries(PER).map(([k,v])=>[k,'± '+v[0]]),aPer)}
+   ${chips('aper',pers().map(([k,v])=>[k,'± '+v[0]]),aPer)}${hsNote(aPer)}
    <div class="mw-allbar"><button type="button" class="ghost tiny" data-mw-csv="1">⬇ Als Tabelle herunterladen</button></div>
    <div id="mwAllList">${allRows()}</div>
    <p class="muted tiny">Platz = Rang nach Marktwert unter allen Spielern. Antippen zeigt den Verlauf des Spielers. Die Marktwerte kommen einmal am Tag nach der Kickbase-Anpassung um 22 Uhr neu. Für Excel („Daten › Aus dem Web“): <a href="https://tee800.github.io/kbl-legenden/marktwerte.html" target="_blank" rel="noopener">tee800.github.io/kbl-legenden/marktwerte.html</a></p>`;
@@ -147,8 +150,8 @@
  function allCsv(){
   const rk=aRank(),POSN={1:'Torwart',2:'Abwehr',3:'Mittelfeld',4:'Sturm'};
   const c=v=>{const s=String(v??'');return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
-  const rows=[['Platz','Spieler','Verein','Position','Marktwert','± 1 Tag','± 7 Tage','± 30 Tage','Jahreshoch','Jahrestief','Besitzer']];
-  for(const p of allList())rows.push([rk.get(p.id),p.n,p.t,POSN[p.pos]||'',p.mv,p.d1,p.d7,p.d30,p.hmv,p.lmv,ownerOf(p)?.name||'frei']);
+  const rows=[['Platz','Spieler','Verein','Position','Marktwert','± 1 Tag','± 7 Tage','± 30 Tage',...(data.season?['± Halbserie']:[]),'Jahreshoch','Jahrestief','Besitzer']];
+  for(const p of allList())rows.push([rk.get(p.id),p.n,p.t,POSN[p.pos]||'',p.mv,p.d1,p.d7,p.d30,...(data.season?[p.dh]:[]),p.hmv,p.lmv,ownerOf(p)?.name||'frei']);
   const blob=new Blob(['﻿'+rows.map(r=>r.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
   const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:`marktwerte-${data.date||'stand'}.csv`});
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
@@ -259,7 +262,7 @@
    if(t.dataset.mwKperiod||t.dataset.mwKsort){if(t.dataset.mwKperiod)kPeriod=t.dataset.mwKperiod;else kSort=t.dataset.mwKsort;const k=$('#mwKader');if(k)k.innerHTML=kader();return;}
    if(t.dataset.mwPeriod){period=t.dataset.mwPeriod;$('#mwMovers').innerHTML=movers();return;}
    if(t.dataset.mwScope){scope=t.dataset.mwScope;$('#mwMovers').innerHTML=movers();return;}
-   if(t.dataset.mwRange){range=Number(t.dataset.mwRange);redraw();return;}
+   if(t.dataset.mwRange){range=t.dataset.mwRange==='dh'?'dh':Number(t.dataset.mwRange);redraw();return;}
    if(t.dataset.mwPlayer){pick(t.dataset.mwPlayer);return;}
   }
   const mr=e.target.closest?.('[data-mw-mgr]');
