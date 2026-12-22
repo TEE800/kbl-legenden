@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { unclearKey, bumsCounts, mergeChecks, eligibleName } from './bums-zaehlen.mjs';
+import { halbserieVon } from './halbserien.mjs';
 
 const LEAGUE = '6422780';
 const EXCLUDED_IDS = new Set(['3783040']); // T1000 zählt nirgends
@@ -54,7 +55,7 @@ function settlement(day) {
 }
 function bumsSeason(upTo) {
   // Saison-Stand je Manager: abgeleitete Spieltage, sonst (von Hand nachgetragen) die gespeicherte BumsTabelle.
-  const stored = read('bumsungen.json')?.days || {}, tot = {}, from = upTo <= 17 ? 1 : 18;
+  const stored = read('bumsungen.json')?.days || {}, tot = {}, from = halbserieVon(upTo).von;
   for (let day = from; day <= upTo; day++) {
     const s = stored[day]?.manual ? null : settlement(day);
     const m = s ? s.bums : (stored[day]?.managers || {});
@@ -65,18 +66,21 @@ function bumsSeason(upTo) {
 
 // ---- Fakten für den Bericht ----
 function facts(day) {
-  const R = {}; for (let d = 1; d <= day; d++) R[d] = read(`ranking_${LEAGUE}_dayNumber_${d}.json`);
+  // Nur die Halbserie dieses Spieltags: Nach dem Zurücksetzen der Liga beginnt alles bei 0.
+  const halb = halbserieVon(day), von = halb.von;
+  const R = {}; for (let d = von; d <= day; d++) R[d] = read(`ranking_${LEAGUE}_dayNumber_${d}.json`);
   if (!R[day]?.us?.length) throw Error(`Ranking von Spieltag ${day} fehlt`);
   const ids = R[day].us.map(u => String(u.i)).filter(i => !EXCLUDED_IDS.has(i));
   const u = (d, i) => R[d]?.us?.find(x => String(x.i) === i);
   // Tagespunkte = Differenz der kumulierten Gesamtpunkte (CLAUDE.md). Ausnahme Spieltag 1 (Kevin 28.10.): Dort stimmt die Gesamtpunktzahl
   // nicht mit den Spieltagspunkten der Kickbase-App überein, es gilt mdp; wer −1100 hatte (keine Startelf), wurde auf 0 gesetzt und zählt mit 0.
   const dayPts = (i, d) => { if (d === 1) { const m = u(1, i)?.mdp; return Number.isFinite(m) ? (m === -1100 ? 0 : m) : null; }
+    if (d === von) { const m = u(d, i)?.mdp; return Number.isFinite(m) ? m : null; }
     // HuHo: sp enthält den Abzug ab dem HuHo-Spieltag, die Tagespunkte zählen ohne (huho.spOhne, Kevin 01.11.).
     const raw = x => x?.huho?.spOhne ?? x?.sp;
     const a = raw(u(d, i)), b = raw(u(d - 1, i)); return Number.isFinite(a) && Number.isFinite(b) ? a - b : null; };
   const name = i => u(day, i).n;
-  const days = Array.from({ length: day }, (_, k) => k + 1);
+  const days = Array.from({ length: day - von + 1 }, (_, k) => von + k);
   const leagueAvg = d => round(mean(ids.map(i => dayPts(i, d)).filter(Number.isFinite)));
   const ligaSchnitt = days.map(d => ({ spieltag: d, schnitt: leagueAvg(d) }));
   const sorted = ids.map(i => ({ i, p: dayPts(i, day) })).sort((a, b) => b.p - a.p);
@@ -93,10 +97,10 @@ function facts(day) {
 
   // Auflagen aus der Abrechnung des Vorspieltags (z. B. Magic Miyoshi: mit einem Spieler weniger antreten). Eine dadurch leere
   // Position ist eine Strafe, kein eigener Fehler (Kevin, ST 7: Stammler9 hatte MM von Cello).
-  const prevBums = day > 1 ? (settlement(day - 1)?.bums || read('bumsungen.json')?.days?.[day - 1]?.managers || {}) : {};
+  const prevBums = day > von ? (settlement(day - 1)?.bums || read('bumsungen.json')?.days?.[day - 1]?.managers || {}) : {};
   const auflagen = id => (prevBums[id]?.moves || []).filter(m => (m.richtung || (m.d === 'i' ? 'bekommen' : '')) === 'bekommen').map(m => ({ regel: RULE_NAMES[m.regel || m.r] || m.regel || m.r, text: m.text || m.t }));
   const manager = ids.map(i => {
-    const pts = days.map(d => dayPts(i, d)), last = pts[day - 1];
+    const pts = days.map(d => dayPts(i, d)), last = pts.at(-1);
     const own = pts.filter(Number.isFinite);
     const lp = (u(day, i).lp || []).filter(Boolean).map(String);
     const players = lp.map(pid => { const p = allPts.get(pid); return { name: p?.name || names[pid] || pid, verein: p?.team || null, punkte: p ? p.points : 0 }; }).sort((a, b) => b.punkte - a.punkte);
@@ -104,9 +108,9 @@ function facts(day) {
     const sumOk = players.reduce((s, p) => s + p.punkte, 0) - 100 * empty === last;
     const top = players[0];
     const ohneLeere = last + 100 * empty;
-    let streak = 0; for (let d = day; d >= 1; d--) { if (dayPts(i, d) < leagueAvg(d)) streak++; else break; }
-    let streakUp = 0; for (let d = day; d >= 1; d--) { if (dayPts(i, d) > leagueAvg(d)) streakUp++; else break; }
-    const r = ranks[day].get(i), prevR = day > 1 ? ranks[day - 1].get(i) : null;
+    let streak = 0; for (let d = day; d >= von; d--) { if (dayPts(i, d) < leagueAvg(d)) streak++; else break; }
+    let streakUp = 0; for (let d = day; d >= von; d--) { if (dayPts(i, d) > leagueAvg(d)) streakUp++; else break; }
+    const r = ranks[day].get(i), prevR = day > von ? ranks[day - 1].get(i) : null;
     const aboveSp = ids.map(j => u(day, j).sp).filter(x => x > u(day, i).sp).sort((a, b) => a - b)[0];
     const belowSp = ids.map(j => u(day, j).sp).filter(x => x < u(day, i).sp).sort((a, b) => b - a)[0];
     return {
@@ -171,14 +175,15 @@ function facts(day) {
   const pts = sorted.map(x => x.p), allDays = days.flatMap(d => ids.map(i => ({ d, i, p: dayPts(i, d) })));
   const rec = allDays.filter(x => Number.isFinite(x.p)).sort((a, b) => b.p - a.p)[0];
   return {
-    spieltag: day, liga: 'KBL Legenden', manageranzahl: ids.length,
+    spieltag: day, liga: 'KBL Legenden',
+    ...(von > 1 ? { halbserie: { name: halb.name, ersterSpieltag: von, hinweis: `Die Liga wurde vor Spieltag ${von} zurückgesetzt, alle starteten bei 0. Alle Punkte, Serien und Rekorde hier zählen erst ab Spieltag ${von}.` } } : {}), manageranzahl: ids.length,
     spieltag_kurz: {
       sieger: `${name(sorted[0].i)} ${sorted[0].p}`, letzter: `${name(sorted.at(-1).i)} ${sorted.at(-1).p}`,
       ligaSchnittDiesmal: leagueAvg(day), ligaSchnittJeSpieltag: ligaSchnitt,
-      niedrigsterSchnittSeitSpieltag: (() => { for (let d = day - 1; d >= 1; d--) if (leagueAvg(d) <= leagueAvg(day)) return d; return null; })(),
+      niedrigsterSchnittSeitSpieltag: (() => { for (let d = day - 1; d >= von; d--) if (leagueAvg(d) <= leagueAvg(day)) return d; return null; })(),
       ueber900: pts.filter(p => p >= 900).length, ueber1000: pts.filter(p => p >= 1000).length, schwellen: [900, 1000],
       saisonRekordSpieltag: rec ? `${name(rec.i)} ${rec.p} an Spieltag ${rec.d}` : null,
-      fuehrungswechsel: day > 1 && [...ranks[day]].find(([, r]) => r === 1)?.[0] !== [...ranks[day - 1]].find(([, r]) => r === 1)?.[0],
+      fuehrungswechsel: day > von && [...ranks[day]].find(([, r]) => r === 1)?.[0] !== [...ranks[day - 1]].find(([, r]) => r === 1)?.[0],
     },
     manager, mvpTipp, sonderregeln: { abgerechnet: !!S?.settled, angeschossenerHoeler: ah, magicMiyoshiMinuspunkte: mm, drehtuer: acc.dd || null },
     bumsungenSpieltag: bumsDay, ohneBumsungAmSpieltag: ohneBumsung, bumsTabelleHalbserie: bumsSaison, bankpunkte: bench, transfermarktHalbserie: transfers,

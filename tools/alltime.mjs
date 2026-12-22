@@ -12,7 +12,7 @@
 // Aufruf: node tools/alltime.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { HALBSERIEN, ligaSaison } from './halbserien.mjs';
+import { HALBSERIEN, ligaSaison, ligaHalbserien } from './halbserien.mjs';
 import { unclearKey, bumsCounts, mergeChecks } from './bums-zaehlen.mjs';
 
 const LEAGUE = '6422780', EXCLUDED = new Set(['3783040']);
@@ -127,7 +127,7 @@ for (const h of HALBSERIEN) {
 // Laufende Halbserie nach der letzten eingetragenen (nach dem Zurücksetzen der Liga): Name aus dem Transfer-Verlauf.
 const trData = readJson(path.join(DATA, 'transfers.json'));
 if (offene.length) {
-  const cur = trData?.seasons?.find(s => s.current)?.key;
+  const cur = ligaHalbserien().find(h => h.von === lastBis + 1)?.name || trData?.seasons?.find(s => s.current)?.key;
   const h = { id: 'laufend', name: cur && !HALBSERIEN.some(x => x.name === cur) ? cur : `Halbserie ab Spieltag ${lastBis + 1}`, von: lastBis + 1, bis: Math.max(...offene) };
   const r = rechnen(DATA, h, haken);
   if (r) saisons.push({ ...h, quelle: 'app', archiv: null, ...r, laeuft: true });
