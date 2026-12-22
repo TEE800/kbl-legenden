@@ -1364,3 +1364,18 @@ div.mw-who{display:grid;gap:2px;cursor:default}
 .zer-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .zer-zettel{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
 .zer-zettel select{max-width:220px}
+
+/* Halbserien: Neustart in der Spieltagsvorschau, Endstand-Hinweis der alten Halbserie (Kevin 22.12.) */
+.halb-badge{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--gold);color:#1a1a1a;font-size:11px;font-weight:800;letter-spacing:.06em;vertical-align:middle}
+.halb-start{margin:16px 0;padding:14px 16px;border:1px solid #b48633;border-radius:12px;background:rgba(180,134,51,.12);color:#e9f0f4}
+.halb-start h4{margin:0 0 6px;font-size:17px;color:#ebc768}
+.halb-start p{margin:0}
+.halb-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.halb-pl{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 12px;border:1px solid #2e3f4a;border-radius:10px;background:#17242e;color:#e9f0f4}
+.halb-pl b{margin-left:auto;color:#ebc768}
+.halb-pl-1{border-color:#b48633}
+.halb-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.halb-note{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 16px;padding:12px 16px;border-left:4px solid var(--gold);border-radius:8px;background:rgba(180,134,51,.14);color:#cfd9e0;font-size:14px}
+#preview+.halb-note{margin-top:16px}
+.halb-note[hidden]{display:none}
+.halb-note b{color:#ebc768;font-size:15px}

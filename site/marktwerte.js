@@ -232,7 +232,8 @@
   if(tvP)return tvP;
   tvP=(async()=>{try{
    const st=await get('/api/matchday-status'),last=Number(st.lastFinishedDay)||0,days=[];
-   for(let d=1;d<=last;d++){try{const r=await get(`/api/ranking/6422780?dayNumber=${d}`);const m={};for(const u of r.us||[])if(Number.isFinite(Number(u.tv)))m[String(u.i)]=Number(u.tv);if(Object.keys(m).length)days.push({day:d,tv:m});}catch{}}
+   // Nur die Halbserie des letzten Spieltags (danach wird die Liga zurückgesetzt).
+   for(let d=(st.halbserien||[]).find(h=>last>=h.von&&last<=h.bis)?.von||1;d<=last;d++){try{const r=await get(`/api/ranking/6422780?dayNumber=${d}`);const m={};for(const u of r.us||[])if(Number.isFinite(Number(u.tv)))m[String(u.i)]=Number(u.tv);if(Object.keys(m).length)days.push({day:d,tv:m});}catch{}}
    tv={days};}catch(e){tv={error:e.message};tvP=null;}
    const k=$('#mwKader');if(k)k.innerHTML=kader();})();
   return tvP;
