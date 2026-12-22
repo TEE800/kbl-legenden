@@ -57,7 +57,7 @@ function mgrSymCompute(){
   if(dp.length){dp.filter(m=>m.dayPoints===hi).forEach(m=>add(m.name,'🏆',`Spieltagssieger ST ${fin.day}`));if(lo!==hi)dp.filter(m=>m.dayPoints===lo).forEach(m=>add(m.name,'🥄',`Spieltagsletzter ST ${fin.day}`));}
   const sc=L.filter(m=>m.score!=null),sh=Math.max(...sc.map(m=>m.score)),sl=Math.min(...sc.map(m=>m.score));
   if(sc.length){sc.filter(m=>m.score===sh).forEach(m=>add(m.name,'🥇',`Tabellenführer nach ST ${fin.day}`));if(sl!==sh)sc.filter(m=>m.score===sl).forEach(m=>add(m.name,'🏮',`Tabellenletzter nach ST ${fin.day}`));}}
- const bd=Object.keys(bumsDays||{}).map(Number).filter(d=>!fin||d<=fin.day).sort((a,b)=>b-a)[0];
+ const bd=Object.keys(bumsDays||{}).map(Number).filter(d=>inHalbNow(d)&&(!fin||d<=fin.day)).sort((a,b)=>b-a)[0];
  if(bd){const ms=Object.values(bumsDays[bd].managers||{}).filter(v=>isEligibleManager(v.name)),mx=Math.max(0,...ms.map(v=>v.count||0));
   if(mx>0)ms.filter(v=>v.count===mx).forEach(v=>add(v.name,'⛺',`Bumskönig ST ${bd} (${mx}×)`));
   ms.filter(v=>!v.count).forEach(v=>add(v.name,'🧜‍♀️',`ungebumst an ST ${bd}`));}
@@ -88,6 +88,34 @@ async function loadLeagues(){
   await snapshotInit();
   for(const fn of onConnected){try{await fn();}catch{}}
 }
+// ---------- Halbserien (Kevin 22.12.): Nach der letzten Halbserie wird die Liga zurückgesetzt, danach beginnt alles bei 0. ----------
+// Liste aus /api/matchday-status (halbserien, tools/halbserien.mjs). halbNow = Halbserie, die die App gerade zeigt (die des neuesten
+// begonnenen Spieltags); alle Punkte, Tabellen, Bumsungen und Rekorde zählen nur innerhalb dieser Halbserie.
+let kblHalbs=[],halbNow={name:'',von:1,bis:34};
+function kblHalf(day){return kblHalbs.find(h=>day>=h.von&&day<=h.bis)||{name:'',von:1,bis:34};}
+function halbSet(st){if(!Array.isArray(st?.days))return;pvStatus=st;kblHalbs=Array.isArray(st.halbserien)?st.halbserien:[];
+ const d=Math.max(1,Number(st.lastFinishedDay)||0,...st.days.filter(x=>x.status==='live').map(x=>x.day));halbNow=kblHalf(d);}
+const inHalbNow=d=>d>=halbNow.von&&d<=halbNow.bis;
+// Pause zwischen zwei Halbserien: letzter Spieltag der alten abgeschlossen, die neue noch nicht angepfiffen. Sonst null.
+function kblPause(st=pvStatus){
+ if(window.KBL_ARCHIV||!st?.days||!kblHalbs.length||kblLiveDay(st))return null;
+ const last=Number(st.lastFinishedDay),i=kblHalbs.findIndex(h=>h.bis===last),neu=kblHalbs[i+1];
+ return i>=0&&neu?{alt:kblHalbs[i],neu,next:st.days.find(d=>d.day===neu.von)||null}:null;
+}
+const halbShort=h=>String(h?.name||'').split(' ')[0];
+// Hinweis über den Bereichen, die in der Pause noch die alte Halbserie zeigen (Platzhalter [data-halb-note] in index.html).
+function halbNotes(){
+ const p=kblPause(),k=p&&pvKickoff(p.next);
+ for(const el of document.querySelectorAll('[data-halb-note]')){el.hidden=!p;
+  el.innerHTML=p?`<b>🏁 ${escapeHtml(p.alt.name)} · Endstand</b><span>Spieltag ${p.alt.von} bis ${p.alt.bis}. Die ${escapeHtml(halbShort(p.neu))} startet ${k?`am ${escapeHtml(pvDay(k.t))} `:''}neu bei 0.</span>`:'';}
+}
+// Auswahlfelder mit Spieltagen: je Halbserie eine eigene Gruppe, damit Spieltag 14 und 15 nicht wie eine Fortsetzung aussehen.
+function kblDayOptions(days,option){
+ if(kblHalbs.length<2)return days.map(option).join('');
+ const groups=[];for(const d of days){const h=kblHalf(Number(d?.day??d));if(groups.at(-1)?.h!==h)groups.push({h,o:[]});groups.at(-1).o.push(option(d));}
+ return groups.map(g=>`<optgroup label="${escapeHtml(g.h.name)}">${g.o.join('')}</optgroup>`).join('');
+}
+window.kblDayOptions=kblDayOptions;
 function number(v){const n=Number(v);return Number.isFinite(n)?n:null}
 function fmt(n){return n==null?'–':new Intl.NumberFormat('de-DE',{maximumFractionDigits:1}).format(n)}
 async function loadRanking(){if(!currentLeague)return;const day=$('#dayNumber').value;$('#rankingMeta').textContent=day?`Spieltag ${day}`:'Gesamtwertung';$('#ranking').innerHTML='<tr><td colspan="6">Lade …</td></tr>';try{const d=await api(`/api/ranking/${encodeURIComponent(currentLeague.id)}${day?`?dayNumber=${encodeURIComponent(day)}`:''}`);const items=rankingItems(d).filter(x=>isEligibleManager(managerName(x)));const managers=items.map((x,i)=>({name:String(managerName(x)),score:number(points(x)),pos:position(x,i)}));managers.sort((a,b) => {
@@ -111,9 +139,13 @@ function renderRankingTable(){
  if(!managers.length){body.innerHTML='<tr><td colspan="8">Keine auswertbaren Manager gefunden.</td></tr>';return;}
  // Live-Tabelle (Kevin-Vorgabe): Während des Spieltags Stand nach dem letzten abgeschlossenen Spieltag plus Live-Punkte
  // (/api/live-points, wie in der Übersicht). Kickbase schreibt die Punkte erst nach dem Spieltag ins Ranking.
- const liveDay=kblLiveDay()?.day,base=liveDay&&historyData.find(h=>h.day===liveDay-1&&h.status==='finished');
+ const liveDay=kblLiveDay()?.day,ersterTag=liveDay&&liveDay===halbNow.von,
+  // Erster Spieltag einer Halbserie: alle starten bei 0.
+  base=liveDay&&(ersterTag?{list:managers.map(m=>({name:m.name,score:0}))}:historyData.find(h=>h.day===liveDay-1&&h.status==='finished'));
  const lp=!rankingDay&&base&&pvLive?.day===liveDay&&!pvLive.error?new Map((pvLive.managers||[]).map(x=>[x.name,x.points])):null;
  const title=$('#tableTitle');if(title)title.innerHTML=lp?'LIGA-TABELLE <span class="live-badge">● LIVE</span>':'LIGA-TABELLE';
+ const pause=!rankingDay&&kblPause(),meta=$('#rankingMeta');
+ if(meta){const h=rankingDay?kblHalf(Number(rankingDay)):halbNow;meta.textContent=pause?`Endstand ${pause.alt.name}`:[rankingDay?`Spieltag ${rankingDay}`:'Gesamtwertung',h.name].filter(Boolean).join(' · ');}
  if(lp){
   const baseOf=new Map(base.list.map(x=>[x.name,x.score]));
   managers=managers.map(m=>{const b=baseOf.get(m.name),l=lp.get(m.name);return {...m,base:b??null,live:l??null,score:b==null||l==null?null:b+l};})
@@ -124,7 +156,7 @@ function renderRankingTable(){
  let now=last?rankMap(last):null,prev=before?rankMap(before):null;
  let lastPoints=new Map((last?.list||[]).map(m=>[m.name,m.dayPoints]));
  // Live: Platzveränderung gegenüber dem Stand vor dem Spieltag, Spalte zeigt die Live-Punkte.
- if(lp){now=new Map(managers.map(m=>[m.name,m.pos]));prev=rankMap(base);lastPoints=new Map(managers.map(m=>[m.name,m.live]));}
+ if(lp){now=new Map(managers.map(m=>[m.name,m.pos]));prev=ersterTag?null:rankMap(base);lastPoints=new Map(managers.map(m=>[m.name,m.live]));}
  const leader=managers.find(m=>m.score!==null)?.score??null;
  const lastPos=Math.max(...managers.filter(m=>m.score!==null).map(m=>m.pos));
  $('#rankingDayHead').textContent=lp?`ST ${liveDay} LIVE`:last?`ST ${last.day}`:'SPIELTAG';
@@ -389,8 +421,7 @@ function profileBelowAvgTile(name,tile){
 // Spieltage der laufenden Halbserie in der BumsTabelle (null = noch nicht geladen).
 function bumsHalfDays(){
  let keys;try{keys=Object.keys(bumsDays||{}).map(Number);}catch{return null;}if(!keys.length)return null;
- const finished=historyData.filter(h=>h.status==='finished').map(h=>h.day),ref=Math.max(0,...finished,...keys);
- const from=ref<=17?1:18,to=ref<=17?17:34;return keys.filter(d=>d>=from&&d<=to);
+ return keys.filter(inHalbNow);
 }
 // Bumsungen eines Managers in der laufenden Halbserie, aus der BumsTabelle (null = noch nicht geladen).
 function bumsOf(name){
@@ -437,7 +468,7 @@ const BADGE_SEC='🎖️ ABZEICHEN';
 function managerBadges(name){
  const finished=historyData.filter(h=>h.status==='finished').slice().sort((a,b)=>a.day-b.day);
  let keys=[];try{keys=Object.keys(bumsDays||{}).map(Number);}catch{}
- const ref=Math.max(0,...finished.map(h=>h.day),...keys),from=ref<=17?1:18,to=ref<=17?17:34,inHalf=d=>d>=from&&d<=to;
+ const inHalf=inHalbNow;
  const days=finished.filter(h=>inHalf(h.day));
  const hit={win:[],podium:[],k1000:[],lead:[],last:[],lantern:[],cold:[],jump:[],double:[],ww:[],magnet:[],bd:[],ah:[],best:[],riecher:[]};
  let prevWin=null,prevRank=null,prevDay=null;
@@ -621,7 +652,7 @@ async function loadHistory(){
  btn.disabled=true;
  statusEl.textContent='Prüfe automatisch den Bundesliga-Spieltagstatus …';
  try{
-  const matchdays=await api('/api/matchday-status');
+  const matchdays=await api('/api/matchday-status');halbSet(matchdays);
   const completed=Number(matchdays.lastFinishedDay);
   if(!Number.isInteger(completed)||completed<0||completed>34)throw Error('Ungültiger Spieltagsstatus');
   const dayStatuses=Array.isArray(matchdays.days)?matchdays.days:[];
@@ -631,7 +662,9 @@ async function loadHistory(){
   const nextHistory=[];
   const wins=new Map();
   let previous=new Map();
-  for(let day=1;day<=lastDay;day++){
+  // Nur die Halbserie des neuesten Spieltags: Nach dem Zurücksetzen der Liga zählen die alten Punkte nicht mehr mit.
+  const von=kblHalf(lastDay).von;
+  for(let day=von;day<=lastDay;day++){
    let isLive=!!liveDay&&day===liveDay.day;
    statusEl.textContent=`Lade Spieltag ${day} von ${lastDay}${isLive?' (LIVE)':''} …`;
    let data;
@@ -642,10 +675,11 @@ async function loadHistory(){
    const list=rankingItems(data).filter(x=>isEligibleManager(managerName(x))).map(x=>{
     const name=String(managerName(x)),score=number(points(x)),raw=number(x?.huho?.spOhne??points(x));
     // HuHo (Kevin 02.11.): score = Gesamtpunkte mit HuHo-Abzug ab dessen Spieltag (wie die Liga-Tabelle), Tagespunkte ohne (raw).
-    const prior=day===1?0:previous.get(name);
+    const prior=previous.get(name);
     // ST 1 (Kevin 28.10.): Die Gesamtpunkte passen dort nicht zu den Spieltagspunkten der Kickbase-App, es gilt mdp.
     // Wer −1100 hatte (keine Startelf), wurde auf 0 gesetzt und zählt in den Statistiken mit 0 (Kevin 28.10., z. B. Totalausfall).
     if(day===1){const mdp=number(x?.mdp);return {name,score,raw,dayPoints:mdp===null?null:mdp===-1100?0:mdp};}
+    if(day===von)return {name,score,raw,dayPoints:number(x?.mdp)};
     return {name,score,raw,dayPoints:raw===null||prior==null?null:raw-prior};
    }).filter(x=>x.score!==null);
    if(!list.length)continue;
@@ -663,6 +697,9 @@ async function loadHistory(){
   const liveEntry=nextHistory.find(x=>x.status==='live');
   const liveHtml=liveEntry?`<div class="center-live" id="historyLive">${historyLiveInner(liveEntry.day)}</div>`:'';
   historyData=nextHistory;try{mgrSymCompute();}catch{}
+  // Pause zwischen zwei Halbserien: Tabelle und Profile zeigen den Endstand, auch wenn Kickbase die Liga schon auf 0 gesetzt hat.
+  if(kblPause(matchdays)&&!rankingDay){const l=nextHistory.at(-1)?.list.filter(m=>isEligibleManager(m.name));
+   if(l?.length){currentManagers=l.map(m=>({name:m.name,score:m.score})).sort((a,b)=>b.score-a.score).map((m,i)=>({...m,pos:i+1}));renderProfiles();const n=$('#rankingHuho');if(n)n.hidden=true;}}
   $('#historySummary').innerHTML='<div class="history-awards">'+awards+'</div>'+liveHtml;
   statusEl.textContent='';
   renderHistory();
@@ -726,8 +763,8 @@ function renderLeagueAnalysis(){
  const hot=form.length?pick(form,x=>x.avg):null,cold=form.length?pick(form,x=>x.avg,-1):null;
  el.innerHTML=`<div class="rank-cards analysis-cards">${
   card('LIGA-DURCHSCHNITT',fmt(avgAll)+' Pkt.','Ø Manager / Spieltag')}${
-  hot?card('IN FORM',short(hot.who.map(x=>x.name)),`${fmt(hot.v)} Ø in den letzten ${n} Spieltagen`):''}${
-  cold?card('FORMTIEF',short(cold.who.map(x=>x.name)),`${fmt(cold.v)} Ø in den letzten ${n} Spieltagen`):''}${
+  hot?card('IN FORM',short(hot.who.map(x=>x.name)),`${fmt(hot.v)} Ø ${n===1?'am letzten Spieltag':`in den letzten ${n} Spieltagen`}`):''}${
+  cold?card('FORMTIEF',short(cold.who.map(x=>x.name)),`${fmt(cold.v)} Ø ${n===1?'am letzten Spieltag':`in den letzten ${n} Spieltagen`}`):''}${
   bestDay&&worstDay?card('STÄRKSTER SPIELTAG',stDays(bestDay.who),`${fmt(bestDay.v)} Ø Punkte der Liga · schwächster: ${stDays(worstDay.who)} (${fmt(worstDay.v)} Ø)`):''}${
   (()=>{const rm=window.kblRankMoves;if(!rm)return '';return card('GRÖSSTE AUFHOLJAGD',rm.climbers.length?rm.climbers.map(r=>nm(r.name)).join(', '):'–',rm.climbers.length?rm.moves(rm.climbers,r=>`von Platz ${r.lowest} auf Platz ${r.now} (+${r.climb})`):'Noch niemand hat sich nach vorne gekämpft')+
    card('TIEFSTER FALL',rm.fallers.length?rm.fallers.map(r=>nm(r.name)).join(', '):'–',rm.fallers.length?rm.moves(rm.fallers,r=>`von Platz ${r.highest} auf Platz ${r.now} (−${r.fall})`):'Noch niemand ist abgerutscht');})()}${
@@ -959,8 +996,8 @@ async function snapshotLoadSquad(){
 }
 async function snapshotInit(){
  const daySelect=$('#snapshotDay');if(!daySelect)return;
- daySelect.innerHTML=Array.from({length:34},(_,i)=>`<option value="${i+1}">Spieltag ${i+1}</option>`).join('');
- try{const status=await api('/api/matchday-status');const current=(status.days||[]).find(d=>d.status==='live')?.day||Math.min(34,Number(status.lastFinishedDay||0)+1);daySelect.value=String(current);}
+ const dayOpts=()=>{daySelect.innerHTML=kblDayOptions(Array.from({length:34},(_,i)=>i+1),d=>`<option value="${d}">Spieltag ${d}</option>`);};dayOpts();
+ try{const status=await api('/api/matchday-status');halbSet(status);dayOpts();const current=(status.days||[]).find(d=>d.status==='live')?.day||Math.min(34,Number(status.lastFinishedDay||0)+1);daySelect.value=String(current);}
  catch{daySelect.value='1';}
  try{const d=await api(`/api/ranking/${TARGET_LEAGUE_ID}`);
  snapshotState.managers=rankingItems(d).filter(m=>isEligibleManager(managerName(m))).map(m=>({id:String(m.i),name:String(managerName(m))})).filter(m=>/^\d+$/.test(m.id));
@@ -1476,7 +1513,9 @@ function accDaysRender(){
  let lv=null;try{lv=kblLiveDay();}catch{}
  if(!accLive&&!accLiveBusy&&document.querySelector('.kbl-view.kbl-current[data-view="accounting"]'))setTimeout(accLiveLoad,0);
  window.kblChancenParade?.(!arch&&!days.length?(lv?(lv.closing?Number(lv.day):null):fin.at(-1)??null):null);
- if(ae)ae.innerHTML=arch&&fin.length&&!days.length?'<p class="muted">Noch kein Spieltag abgerechnet. Der laufende steht in der BumsParade.</p>':'';
+ const leer=!fin.length&&halbNow.von>1?`<p class="muted">${escapeHtml(halbNow.name)}: noch kein Spieltag abgeschlossen.</p>`:'';
+ if(pe&&leer&&!arch)pe.innerHTML=leer;
+ if(ae)ae.innerHTML=!arch||days.length?'':leer||(fin.length?'<p class="muted">Noch kein Spieltag abgerechnet. Der laufende steht in der BumsParade.</p>':'');
  if(!days.length)return;
  const target=days.includes(cur)?cur:days[0];
  if(String(sel.value)!==String(target))sel.value=String(target);
@@ -1947,7 +1986,8 @@ async function renderBumsTabelle(){
  const finished=historyData.filter(h=>h.status==='finished').map(h=>h.day);
  const ref=Math.max(0,...finished,...Object.keys(days).map(Number));
  if(!ref){el.innerHTML='<p class="muted">Noch kein Spieltag abgeschlossen.</p>';return;}
- const from=ref<=17?1:18,to=ref<=17?17:34;
+ const {von:from,bis:to}=halbNow;
+ if(from>1&&!finished.length&&!Object.keys(days).some(d=>inHalbNow(Number(d)))){el.innerHTML=`<p class="muted">${escapeHtml(halbNow.name)}: noch kein Spieltag abgeschlossen. Alle starten bei 0 Bumsungen.</p>`;return;}
  const inHalf=Object.keys(days).map(Number).filter(d=>d>=from&&d<=to).sort((a,b)=>a-b);
  const missing=finished.filter(d=>d>=from&&d<=to&&!days[d]).sort((a,b)=>a-b);
  const tot=new Map();
@@ -1980,7 +2020,7 @@ async function renderBumsTabelle(){
   `<details class="hall-section prof-sec bums-statsbox" id="bumsTab"${bumsTabOpen?' open':''}><summary><h4>📋 TABELLE</h4></summary><div class="bums-podium">${podium}</div><div class="bums-list">${list}</div>`+
   (wwRows.length?`<p class="bums-clean"><b>🧜‍♀️ Weiße Westen</b> <span class="muted tiny">(Spieltage ohne Bumsung)</span>: ${wwRows.map(r=>`${escapeHtml(r.name)} ${r.clean}`).join(', ')}</p>`:'')+
   `<div class="bums-legend">${legend}</div></details>${bumsDaysHtml(days,inHalf,RN)}${bumsStatsHtml(rows,hit,inHalf,days,RN)}${bumsPairsHtml(rows)}`:'<p class="muted">Noch keine Bumsungen erfasst.</p>')+
-  `<p class="muted tiny">${inHalf.some(d=>days[d].manual)?`Von Hand nachgetragen: ST ${inHalf.filter(d=>days[d].manual).join(', ')}. `:''}${from===1?'Hinrunde':'Rückrunde'} · ${inHalf.length} von ${finished.filter(d=>d>=from&&d<=to).length} abgeschlossenen Spieltagen erfasst. Übernommen wird automatisch, sobald ein Spieltag in der BumsParade vollständig geprüft ist. Vorläufig: Ändert sich dort etwas, zieht die Tabelle nach.</p>`+
+  `<p class="muted tiny">${inHalf.some(d=>days[d].manual)?`Von Hand nachgetragen: ST ${inHalf.filter(d=>days[d].manual).join(', ')}. `:''}${escapeHtml(halbNow.name||'Halbserie')} · ${inHalf.length} von ${finished.filter(d=>d>=from&&d<=to).length} abgeschlossenen Spieltagen erfasst. Übernommen wird automatisch, sobald ein Spieltag in der BumsParade vollständig geprüft ist. Vorläufig: Ändert sich dort etwas, zieht die Tabelle nach.</p>`+
   (missing.length?`<p><button type="button" class="ghost" id="bumsFill">Fehlende Spieltage nachholen (ST ${missing.join(', ')})</button> <span class="muted tiny" id="bumsFillMsg"></span></p>`:'');
 }
 document.addEventListener('click',async e=>{
@@ -2096,13 +2136,14 @@ function kblLiveDay(st=pvStatus){
  const f=days.find(d=>d.day===Number(st?.lastFinishedDay));
  return f&&historyData.some(h=>h.day===f.day&&h.status==='live')?{...f,closing:true}:null;
 }
-async function pvLoadStatus(){try{pvStatus=await api('/api/matchday-status');}catch{pvStatus=pvStatus||{error:true};}renderPreview();try{accDaysRender();}catch{}}
+async function pvLoadStatus(){try{pvStatus=await api('/api/matchday-status');halbSet(pvStatus);}catch{pvStatus=pvStatus||{error:true};}renderPreview();try{accDaysRender();}catch{}}
 onConnected.push(pvLoadStatus);setInterval(()=>{if(currentLeague&&!document.hidden)pvLoadStatus();},900000);
 function pvKickoff(d){
  if(d?.firstKickoffUTC)return {t:Date.parse(d.firstKickoffUTC),match:d.firstMatch||''};
  const u=(d?.unfinished||[]).map(g=>({t:Date.parse(g.kickoffUTC),match:g.match})).filter(g=>Number.isFinite(g.t)).sort((a,b)=>a.t-b.t)[0];
  return u||null;
 }
+const pvDay=t=>new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'long',day:'numeric',month:'long'}).format(new Date(t));
 const pvDate=t=>new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))+' Uhr';
 function pvTick(){
  const box=$('#pvCountdown'),pill=$('#previewPill');if(!pvTarget)return;
@@ -2110,7 +2151,7 @@ function pvTick(){
  if(left<=0){if(box)box.innerHTML=`<div class="pv-kickoff">⚽ Anpfiff! Spieltag ${pvTarget.day} läuft.</div>`;if(pill)pill.textContent=`Spieltag ${pvTarget.day} läuft`;pvTarget=null;return;}
  const s=Math.floor(left/1000),parts=[[Math.floor(s/86400),'Tage'],[Math.floor(s/3600)%24,'Std'],[Math.floor(s/60)%60,'Min'],[s%60,'Sek']];
  if(box)parts.forEach(([v],i)=>{const el=box.querySelector(`[data-pv="${i}"]`);if(el)el.textContent=String(v).padStart(2,'0');});
- if(pill)pill.textContent=`Spieltag ${pvTarget.day} · Anstoß in ${parts[0][0]?parts[0][0]+' T ':''}${parts[1][0]} Std ${parts[2][0]} Min`;
+ if(pill)pill.textContent=`${kblPause()?`Start ${halbShort(kblHalf(pvTarget.day))}`:`Spieltag ${pvTarget.day} · Anstoß`} in ${parts[0][0]?parts[0][0]+' T ':''}${parts[1][0]} Std ${parts[2][0]} Min`;
 }
 setInterval(()=>{if(!document.hidden)pvTick();},1000);
 function pvCountdownHtml(){
@@ -2120,14 +2161,23 @@ function pvCountdownHtml(){
  const days=pvStatus.days||[],live=kblLiveDay();
  // Waehrend des Spieltags heisst der Bereich "Spieltag" mit LIVE-Abzeichen daneben (Kevin-Vorgabe), sonst "Spieltagsvorschau".
  const title=$('#previewTitle');if(title)title.innerHTML=live?'SPIELTAG <span class="live-badge">● LIVE</span>':'SPIELTAGSVORSCHAU';
+ const pause=live?null:kblPause();if(pause&&title)title.innerHTML=`${escapeHtml(pause.neu.name.toUpperCase())} <span class="halb-badge">NEUSTART</span>`;
  if(live){pvLoadLive(live.day);return `<div class="pv-kickoff">● LIVE · Spieltag ${live.day} ${live.closing?'ist gespielt, Kickbase schließt ihn erst am Abend nach dem letzten Spiel ab. Bis dahin vorläufiger Stand.':`läuft (${live.finishedMatches} von ${live.matches} Spielen beendet). Die Startelfen sind eingefroren.`}</div>`+pvLiveHtml(live.day);}
  const next=days.find(d=>d.status==='upcoming'),k=pvKickoff(next);
  if(!next)return '<p class="muted">Kein weiterer Spieltag im Spielplan.</p>';
  if(!k)return `<p class="muted">Das fehlt: Anstoßzeit für Spieltag ${next.day} steht noch nicht fest.</p>`;
  pvTarget={t:k.t,day:next.day};
  const unit=(i,l)=>`<div class="pv-unit"><b data-pv="${i}">–</b><small>${l}</small></div>`;
- return `<div class="pv-countdown"><div class="pv-label">Anstoß Spieltag ${next.day} in</div><div class="pv-units" id="pvCountdown">${unit(0,'Tage')}${unit(1,'Std')}${unit(2,'Min')}${unit(3,'Sek')}</div>
-  <div class="pv-meta">${escapeHtml(pvDate(k.t))}${k.match?` · ${escapeHtml(k.match)}`:''}</div><div class="pv-meta muted tiny">Mit dem ersten Anpfiff friert Kickbase die Startelf ein. Wer bis dahin nicht aufgestellt hat, zahlt 100 Punkte pro leerem Platz.</div></div>`;
+ return `<div class="pv-countdown"><div class="pv-label">${pause?`Start der ${escapeHtml(halbShort(pause.neu))} in`:`Anstoß Spieltag ${next.day} in`}</div><div class="pv-units" id="pvCountdown">${unit(0,'Tage')}${unit(1,'Std')}${unit(2,'Min')}${unit(3,'Sek')}</div>
+  <div class="pv-meta">${escapeHtml(pvDate(k.t))}${k.match?` · ${escapeHtml(k.match)}`:''}</div><div class="pv-meta muted tiny">Mit dem ersten Anpfiff friert Kickbase die Startelf ein. Wer bis dahin nicht aufgestellt hat, zahlt 100 Punkte pro leerem Platz.</div></div>`+(pause?halbPauseHtml(pause):'');
+}
+// Kasten in der Pause: Neustart erklären, Abschluss der alten Halbserie mit den ersten drei, Weg ins Archiv.
+function halbPauseHtml(p){
+ const last=historyData.find(h=>h.day===p.alt.bis&&h.status==='finished'),rk=last?rankMap(last):null;
+ const top=rk?[...rk].filter(([,r])=>r<=3).sort((a,b)=>a[1]-b[1]):[],sc=n=>last.list.find(m=>m.name===n)?.score;
+ return `<div class="halb-start"><h4>🔄 Neue Halbserie, alles auf Anfang</h4><p>Die ${escapeHtml(p.alt.name)} ist mit Spieltag ${p.alt.bis} beendet. Die Liga wird zurückgesetzt: Ab Spieltag ${p.neu.von} starten alle wieder bei <b>0 Punkten</b> und <b>0 Bumsungen</b>.</p></div>`+
+  (top.length?`<h4 class="pv-head">So endete die ${escapeHtml(halbShort(p.alt))}</h4><div class="halb-top">${top.map(([n,r])=>`<div class="halb-pl halb-pl-${r}"><span>${['🥇','🥈','🥉'][r-1]}</span>${mgrLink(n)}<b>${fmt(sc(n))}</b></div>`).join('')}</div>`:'')+
+  `<p class="halb-links"><a class="ghost center-link" href="#archiv">${escapeHtml(halbShort(p.alt))} im BumsArchiv →</a><a class="ghost center-link" href="#alltime">Alltime →</a></p>`;
 }
 // Live-Zwischenstand (/api/live-points/:day): Summe der Live-Punkte der Startelf minus 100 je leerem Platz.
 // Das Kickbase-Ranking zeigt bis Spieltagsende 0 Punkte, darum rechnet der Server selbst.
@@ -2204,6 +2254,7 @@ function pvAssign(all,day,order){
   return {...q,more};}).concat(liga);
 }
 function pvQuestions(){
+ if(kblPause())return {list:[],pool:0,pause:true}; // Neustart: Fragen aus der alten Halbserie passen nicht mehr
  const days=historyData.filter(h=>h.status==='finished').slice().sort((a,b)=>a.day-b.day);
  if(!days.length)return {list:[],pool:0};
  const b=n=>mgrLink(n,`<b>${escapeHtml(n)}</b>`),l=n=>mgrLink(n,escapeHtml(n)),f=v=>fmt(Math.round(v)||0),e=escapeHtml;
@@ -2425,8 +2476,9 @@ async function pvTileCopy(btn){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pv-copy]');if(b){e.preventDefault();e.stopPropagation();pvTileCopy(b);}},true);
 function renderPreview(){
  const el=$('#previewContent');if(!el)return;
- const {list:qs,pool}=pvQuestions(),openRows=[...el.querySelectorAll('.pvl-row[open]')].map(d=>d.dataset.pvl);
- el.innerHTML=pvCountdownHtml()+(qs.length?`<h4 class="pv-head">Die großen Fragen vor dem Spieltag</h4><p class="muted tiny">Für jeden Manager eine Kachel, in der Reihenfolge der Tabelle. Die BumsKI mischt jeden Spieltag neu (${pool} mögliche Fragen).</p><div class="pv-tiles">${qs.map(x=>`<div class="pv-tile"><button type="button" class="pv-copy" data-pv-copy title="Als Bild kopieren (für Discord)" aria-label="Kachel als Bild kopieren">📋</button><small>${x.tag}</small><p>${x.text}</p><span>${x.sub}</span>${x.more?.length?`<ul class="pv-more">${x.more.map(y=>`<li><small>${y.tag}</small><div class="pv-fq">${y.text}</div><div class="pv-fs">${y.sub}</div></li>`).join('')}</ul>`:''}</div>`).join('')}</div>`:'<p class="muted">Fragen gibt es, sobald der erste Spieltag abgeschlossen ist.</p>');
+ halbNotes();
+ const {list:qs,pool,pause}=pvQuestions(),openRows=[...el.querySelectorAll('.pvl-row[open]')].map(d=>d.dataset.pvl);
+ el.innerHTML=pvCountdownHtml()+(qs.length?`<h4 class="pv-head">Die großen Fragen vor dem Spieltag</h4><p class="muted tiny">Für jeden Manager eine Kachel, in der Reihenfolge der Tabelle. Die BumsKI mischt jeden Spieltag neu (${pool} mögliche Fragen).</p><div class="pv-tiles">${qs.map(x=>`<div class="pv-tile"><button type="button" class="pv-copy" data-pv-copy title="Als Bild kopieren (für Discord)" aria-label="Kachel als Bild kopieren">📋</button><small>${x.tag}</small><p>${x.text}</p><span>${x.sub}</span>${x.more?.length?`<ul class="pv-more">${x.more.map(y=>`<li><small>${y.tag}</small><div class="pv-fq">${y.text}</div><div class="pv-fs">${y.sub}</div></li>`).join('')}</ul>`:''}</div>`).join('')}</div>`:pause?'':'<p class="muted">Fragen gibt es, sobald der erste Spieltag abgeschlossen ist.</p>');
  openRows.forEach(id=>{const d=el.querySelector(`.pvl-row[data-pvl="${CSS.escape(id)}"]`);if(d)d.open=true;});
  pvTick();
 }

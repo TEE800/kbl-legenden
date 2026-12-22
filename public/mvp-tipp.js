@@ -1051,7 +1051,7 @@
    overview=await get('/api/mvp-tipps');
    const sel=$('#mvpDay'),keep=Number(sel.value)||null;
    const days=[...overview.days].sort((a,b)=>b.day-a.day);
-   sel.innerHTML=days.map(d=>`<option value="${d.day}">Spieltag ${d.day}${d.day===overview.next?' · offen':d.status==='live'?' · läuft':''}${d.tips?` (${d.tips} Tipps)`:''}</option>`).join('');
+   sel.innerHTML=(window.kblDayOptions||((l,f)=>l.map(f).join('')))(days,d=>`<option value="${d.day}">Spieltag ${d.day}${d.day===overview.next?' · offen':d.status==='live'?' · läuft':''}${d.tips?` (${d.tips} Tipps)`:''}</option>`);
    // Beim Öffnen des Reiters zuerst der laufende Spieltag (Kevin-Vorgabe), sonst die letzte Auswahl, sonst der offene.
    const liveDay=days.find(d=>d.status==='live')?.day;
    const pick=liveDay||await closingDay()||(keep&&days.some(d=>d.day===keep)?keep:overview.next||days[0]?.day);

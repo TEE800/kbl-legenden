@@ -4,6 +4,7 @@ import os from 'os';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pngDecode, pngEncode } from './tools/png.mjs';
+import { HALBSERIEN, ligaHalbserien, halbserieVon } from './tools/halbserien.mjs';
 import { registerChallenges } from './challenges.js';
 import { germanEventTitle } from './event-types-de.js';
 
@@ -157,6 +158,29 @@ app.get('/api/leagues', async (req, res) => {
   }
 });
 
+// Spieltage einer fest archivierten Halbserie (tools/archiv-sichern.mjs): Nach dem Zurücksetzen der Liga liefert Kickbase dafür nichts
+// Brauchbares mehr. Die PC-App nimmt darum den gesicherten Stand von der Online-Seite; ist der nicht erreichbar, wie bisher Kickbase.
+// Im Export nicht nötig, dort bleiben die gespeicherten Dateien stehen.
+const archivCache = new Map();
+app.get(['/api/ranking/6422780', '/api/rule-accounting/:day', '/api/bench-points/:day', '/api/lineup-points/:day'], async (req, res, next) => {
+  if (process.env.KBL_EXPORT === '1') return next();
+  const q = Object.keys(req.query), rank = req.path.startsWith('/api/ranking/');
+  const day = Number(rank ? req.query.dayNumber : req.params.day);
+  if (q.length !== (rank ? 1 : 0) || !Number.isInteger(day) || !getToken(req)) return next();
+  const h = HALBSERIEN.find(x => day >= x.von && day <= x.bis);
+  if (!h) return next();
+  const file = rank ? `ranking_6422780_dayNumber_${day}.json` : `${req.path.split('/')[2]}_${day}.json`, k = `${h.id}/${file}`;
+  try {
+    if (!archivCache.has(k)) {
+      const r = await fetch(`https://tee800.github.io/kbl-legenden/archiv/${h.id}/data/${file}`, { signal: AbortSignal.timeout(12000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json(); if (j.__status) throw new Error('kein gesicherter Stand');
+      archivCache.set(k, j);
+    }
+    res.json(archivCache.get(k));
+  } catch { next(); }
+});
+
 app.get('/api/ranking/:leagueId', async (req, res) => {
   const token = getToken(req);
   if (!token) return res.status(401).json({ error: 'Nicht angemeldet.' });
@@ -257,7 +281,7 @@ async function loadMatchdays() {
   });
   let lastFinishedDay = 0;
   for (const d of days) { if (d.day !== lastFinishedDay + 1 || d.status !== 'finished') break; lastFinishedDay = d.day; }
-  return { season: '2026/27', source: 'OpenLigaDB', days, lastFinishedDay };
+  return { season: '2026/27', source: 'OpenLigaDB', days, lastFinishedDay, halbserien: ligaHalbserien('2026/27') };
 }
 // Zeitfenster eines Spieltags fuer den Transfer-Verlauf: letzter Anstoss des Spieltags bis erster Anstoss des naechsten.
 let dayTimesCache=null;
@@ -712,14 +736,16 @@ async function huhoKbGap(token, current) {
   if (!Number.isInteger(upTo) || upTo < 1) return gap;
   const days = [];
   // Abgeschlossene Spieltage aendern sich kaum: 10 Min. merken, sonst kostet jede Tabelle bis zu 34 Abrufe.
-  for (let d = 1; d <= upTo; d++) { const c = huhoDayRanks.get(d);
+  // Nur die laufende Halbserie: Beim Zurücksetzen der Liga beginnt sp wieder bei 0.
+  const von = halbserieVon(upTo).von;
+  for (let d = von; d <= upTo; d++) { const c = huhoDayRanks.get(d);
     if (c && Date.now() - c.at < 10 * 60e3) { days.push(c.r); continue; }
     const r = await kbFetch(`/v4/leagues/6422780/ranking?dayNumber=${d}`, { token }); huhoDayRanks.set(d, { at: Date.now(), r }); days.push(r); }
   for (const u of current.us || []) {
-    const id = String(u.i), at = d => (days[d - 1]?.us || []).find(x => String(x.i) === id);
-    const m1 = Number(at(1)?.mdp);
-    let exp = m1 === -1100 ? 0 : m1;
-    for (let d = 2; d <= upTo; d++) exp += Number(at(d)?.mdp);
+    const id = String(u.i), at = d => (days[d - von]?.us || []).find(x => String(x.i) === id);
+    const m1 = Number(at(von)?.mdp);
+    let exp = von === 1 && m1 === -1100 ? 0 : m1;
+    for (let d = von + 1; d <= upTo; d++) exp += Number(at(d)?.mdp);
     if (Number.isFinite(exp) && Number.isFinite(Number(u.sp))) gap.set(id, Math.max(0, exp - Number(u.sp)));
   }
   return gap;
@@ -734,7 +760,9 @@ async function huhoRanking(token, data, dayNumber) {
   const upTo = Number(cur?.day), n = dayNumber ? Number(dayNumber) : upTo;
   if (!Number.isInteger(upTo) || !Number.isInteger(n) || upTo < HUHO_AB || n < 1) return data;
   const days = [];
-  for (let d = HUHO_AB; d <= upTo; d++) { const v = await huhoDeductions(token, d); if (v?.by.size) days.push({ day: d, ...v }); }
+  const von = halbserieVon(upTo).von;
+  if (n < von) return data; // Spieltag einer früheren Halbserie: gehört nicht zu den heutigen Gesamtpunkten
+  for (let d = Math.max(HUHO_AB, von); d <= upTo; d++) { const v = await huhoDeductions(token, d); if (v?.by.size) days.push({ day: d, ...v }); }
   if (!days.length) return data;
   const gap = await huhoKbGap(token, cur);
   const sum = (id, to) => days.filter(d => d.day <= to).reduce((s, d) => s + (d.by.get(id) || 0), 0);
@@ -2723,10 +2751,12 @@ app.get('/api/rule-accounting/:day', ruleAccountingRoute = async (req, res) => {
     // KEINE Voraussetzung fuer BD (nur fuer DD und Gesamtplatzierungen).
     const ranking = await kbFetch('/v4/leagues/6422780/ranking',{token});
     let managers = (ranking.us || []).filter(u => String(u.i) !== '3783040' && String(u.n || '').toLowerCase() !== 't1000');
+    // Erster Spieltag einer Halbserie: kein Vorspieltag, die Gesamtpunkte beginnen bei 0 (Zurücksetzen der Liga).
+    const ersterTag = day === halbserieVon(day).von;
     let historic = null, previous = null, rankingWarning = null;
     try {
       historic = await kbFetch(`/v4/leagues/6422780/ranking?dayNumber=${day}`,{token});
-      if(day > 1) previous = await kbFetch(`/v4/leagues/6422780/ranking?dayNumber=${day-1}`,{token});
+      if(!ersterTag) previous = await kbFetch(`/v4/leagues/6422780/ranking?dayNumber=${day-1}`,{token});
     } catch(e) { rankingWarning = `Historische Rankingpunkte nicht abrufbar (HTTP ${e.status||502}); BD wird unabhängig berechnet.`; }
     const historicPoints = rankingLookup(historic);
     const prior = rankingLookup(previous);
@@ -2773,8 +2803,11 @@ app.get('/api/rule-accounting/:day', ruleAccountingRoute = async (req, res) => {
       if (!snapshot) {missing.push({managerId:id,name:manager.n});continue;}
       if (!parsePlayerIds(snapshot.playerIds)) {invalid.push({managerId:id,name:manager.n,reason:'Snapshot enthält keine gültigen 1 bis 11 Spieler-IDs'});continue;}
       if (!CONFIRMED_SOURCES.has(snapshot.source) && snapshot.source !== 'kickbase-historie') {invalid.push({managerId:id,name:manager.n,reason:'Eigene API-Aufstellung ist noch nicht manuell bestätigt'});continue;}
-      const total=Number(historicPoints.get(id,manager.n)), base=day===1?0:Number(prior.get(id,manager.n));
-      const hasRanking=historicPoints.has(id,manager.n)&&(day===1||prior.has(id,manager.n))&&Number.isFinite(total)&&Number.isFinite(base);
+      const base=ersterTag?0:Number(prior.get(id,manager.n));
+      // Ab der zweiten Halbserie am ersten Spieltag mdp: sp enthält dort später auch HuHo-Abzüge der folgenden Spieltage.
+      const mdp=ersterTag&&day>1?(historic?.us||[]).find(u=>String(u.i)===id)?.mdp:null;
+      const total=Number(mdp??historicPoints.get(id,manager.n));
+      const hasRanking=historicPoints.has(id,manager.n)&&(ersterTag||prior.has(id,manager.n))&&Number.isFinite(total)&&Number.isFinite(base);
       scored.push({managerId:id,name:manager.n,dayPoints:hasRanking?total-base:null,snapshot});
     }
     if (!scored.length || !managers.length) {
@@ -3394,7 +3427,8 @@ async function dauerFruehverkauf(ctx){
   if(!p||now<p.first){pen.state='offen';continue;}
   let lu;try{lu=(await ctx.lineups(pen.day)).get(v.managerId);}catch{lu=null;}
   const fv=groups.get(`${v.managerId}:${pen.day}`)?.length||1;
-  const mm=Object.entries(ctx.checksOf(pen.day-1)).filter(([k,c])=>k.startsWith('MM:')&&c?.done&&!c.removed&&String(c.target||'')===v.manager).length;
+  // Magic Miyoshi gilt nicht über das Zurücksetzen der Liga hinweg.
+  const mm=Object.entries(pen.day===halbserieVon(pen.day).von?{}:ctx.checksOf(pen.day-1)).filter(([k,c])=>k.startsWith('MM:')&&c?.done&&!c.removed&&String(c.target||'')===v.manager).length;
   const need=fv+mm;
   pen.need=need;pen.empty=lu?.empty??null;if(mm)pen.mm=mm;
   if(pen.empty==null){pen.state='unklar';pen.note='Startelf des Spieltags nicht lesbar.';}
