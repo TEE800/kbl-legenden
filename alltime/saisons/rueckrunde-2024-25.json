@@ -1,0 +1,256 @@
+{
+ "name": "Rückrunde 2024/25",
+ "spieltage": 18,
+ "hinweis": "Von Hand nachgetragen aus der Excel-Datei „KBL-Legenden, Saison 0“ (Stand 22.12.2026): Endtabelle aus der „Tabelle der Schande“, Spieltagsplätze und Punkte aus den Spieltagsblättern. Bumsungen wie in der App: bei Drehtür, AH, RK, BN, UM und MM zählen Abgeber und Empfänger (soweit eingetragen), bei BD und erzwungenen Abgängen der Abgebende; NPC goes MVP zählt nicht. Weiße Westen fehlen. RockLee ist nach Spieltag 10 ausgestiegen (in der Endtabelle mit 0 Punkten, darum ohne Punkte).",
+ "manager": [
+  {
+   "name": "Hansaaufdie1",
+   "id": "2789934",
+   "punkte": 16743,
+   "platz": 2,
+   "spieltage": 18,
+   "spieltagssiege": 3,
+   "spieltagsletzter": 2,
+   "besterSpieltag": 1382,
+   "bumsungen": 43,
+   "regeln": {
+    "AH": 5,
+    "BD": 8,
+    "BN": 5,
+    "DD": 4,
+    "ErzAb": 5,
+    "MM": 5,
+    "RK": 11
+   }
+  },
+  {
+   "name": "YW7",
+   "id": "1631954",
+   "punkte": 17666,
+   "platz": 1,
+   "spieltage": 18,
+   "spieltagssiege": 4,
+   "spieltagsletzter": 0,
+   "besterSpieltag": 1311,
+   "bumsungen": 46,
+   "regeln": {
+    "AH": 2,
+    "BD": 11,
+    "BN": 2,
+    "DD": 3,
+    "ErzAb": 5,
+    "MM": 10,
+    "RK": 12,
+    "UM": 1
+   }
+  },
+  {
+   "name": "LQ_R3lax0",
+   "id": "1927404",
+   "punkte": 16155,
+   "platz": 3,
+   "spieltage": 18,
+   "spieltagssiege": 1,
+   "spieltagsletzter": 1,
+   "besterSpieltag": 1157,
+   "bumsungen": 36,
+   "regeln": {
+    "BD": 12,
+    "BN": 3,
+    "DD": 1,
+    "ErzAb": 8,
+    "RK": 10,
+    "UM": 2
+   }
+  },
+  {
+   "name": "Hasan",
+   "id": "841764",
+   "punkte": 15328,
+   "platz": 7,
+   "spieltage": 18,
+   "spieltagssiege": 1,
+   "spieltagsletzter": 0,
+   "besterSpieltag": 1359,
+   "bumsungen": 31,
+   "regeln": {
+    "AH": 1,
+    "BD": 15,
+    "BN": 4,
+    "ErzAb": 3,
+    "MM": 2,
+    "RK": 5,
+    "UM": 1
+   }
+  },
+  {
+   "name": "T800",
+   "id": "699062",
+   "punkte": 15516,
+   "platz": 5,
+   "spieltage": 18,
+   "spieltagssiege": 4,
+   "spieltagsletzter": 1,
+   "besterSpieltag": 1086,
+   "bumsungen": 34,
+   "regeln": {
+    "AH": 2,
+    "BD": 7,
+    "BN": 2,
+    "DD": 4,
+    "ErzAb": 6,
+    "MM": 5,
+    "RK": 7,
+    "UM": 1
+   }
+  },
+  {
+   "name": "Nascha",
+   "punkte": 15664,
+   "platz": 4,
+   "spieltage": 18,
+   "spieltagssiege": 2,
+   "spieltagsletzter": 3,
+   "besterSpieltag": 1441,
+   "bumsungen": 29,
+   "regeln": {
+    "BD": 8,
+    "BN": 3,
+    "DD": 3,
+    "ErzAb": 5,
+    "MM": 1,
+    "RK": 7,
+    "UM": 2
+   }
+  },
+  {
+   "name": "RockLee",
+   "spieltage": 10,
+   "spieltagssiege": 0,
+   "spieltagsletzter": 4,
+   "besterSpieltag": 939,
+   "bumsungen": 29,
+   "regeln": {
+    "AH": 1,
+    "BD": 7,
+    "BN": 5,
+    "DD": 5,
+    "ErzAb": 4,
+    "MM": 2,
+    "RK": 4,
+    "UM": 1
+   },
+   "ausgestiegen": true
+  },
+  {
+   "name": "Fabio",
+   "id": "1631136",
+   "punkte": 15365,
+   "platz": 6,
+   "spieltage": 18,
+   "spieltagssiege": 1,
+   "spieltagsletzter": 0,
+   "besterSpieltag": 1135,
+   "bumsungen": 25,
+   "regeln": {
+    "AH": 2,
+    "BD": 12,
+    "BN": 2,
+    "DD": 1,
+    "ErzAb": 2,
+    "RK": 6
+   }
+  },
+  {
+   "name": "Baumann",
+   "id": "1646647",
+   "punkte": 14606,
+   "platz": 10,
+   "spieltage": 18,
+   "spieltagssiege": 1,
+   "spieltagsletzter": 1,
+   "besterSpieltag": 1121,
+   "bumsungen": 26,
+   "regeln": {
+    "AH": 2,
+    "BD": 12,
+    "BN": 2,
+    "DD": 2,
+    "MM": 2,
+    "RK": 5,
+    "UM": 1
+   }
+  },
+  {
+   "name": "Yannick",
+   "punkte": 13727,
+   "platz": 12,
+   "spieltage": 18,
+   "spieltagssiege": 1,
+   "spieltagsletzter": 3,
+   "besterSpieltag": 1077,
+   "bumsungen": 28,
+   "regeln": {
+    "AH": 4,
+    "BD": 10,
+    "DD": 2,
+    "MM": 4,
+    "RK": 8
+   }
+  },
+  {
+   "name": "Mic193",
+   "id": "1929473",
+   "punkte": 15125,
+   "platz": 8,
+   "spieltage": 18,
+   "spieltagssiege": 0,
+   "spieltagsletzter": 1,
+   "besterSpieltag": 1222,
+   "bumsungen": 23,
+   "regeln": {
+    "BD": 14,
+    "BN": 2,
+    "ErzAb": 1,
+    "MM": 3,
+    "RK": 3
+   }
+  },
+  {
+   "name": "Clemens",
+   "punkte": 14906,
+   "platz": 9,
+   "spieltage": 18,
+   "spieltagssiege": 0,
+   "spieltagsletzter": 0,
+   "besterSpieltag": 1103,
+   "bumsungen": 19,
+   "regeln": {
+    "AH": 3,
+    "BD": 10,
+    "BN": 1,
+    "ErzAb": 1,
+    "RK": 4
+   }
+  },
+  {
+   "name": "Fcpkicker",
+   "id": "2038365",
+   "punkte": 13871,
+   "platz": 11,
+   "spieltage": 18,
+   "spieltagssiege": 0,
+   "spieltagsletzter": 2,
+   "besterSpieltag": 1030,
+   "bumsungen": 22,
+   "regeln": {
+    "BD": 9,
+    "BN": 1,
+    "DD": 1,
+    "ErzAb": 3,
+    "MM": 2,
+    "RK": 6
+   }
+  }
+ ]
+}

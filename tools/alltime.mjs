@@ -104,7 +104,7 @@ function vonHand(f) {
     const o = [...manager].filter(m => !m.ausgestiegen).sort((a, b) => b.punkte - a.punkte); o.forEach((m, k) => { m.platz = k && m.punkte === o[k - 1].punkte ? o[k - 1].platz : k + 1; });
   }
   const fehlt = [];
-  if (manager.some(m => m.punkte === null)) fehlt.push('Punkte');
+  if (manager.some(m => m.punkte === null && !m.ausgestiegen)) fehlt.push('Punkte');
   if (manager.every(m => m.bums === null)) fehlt.push('Bumsungen');
   if (manager.every(m => m.siege === null)) fehlt.push('Spieltagssiege');
   return { id: path.basename(f, '.json'), name: j.name, quelle: 'hand', gespielt: num(j.spieltage), laeuft: false, hinweis: j.hinweis || null, manager, fehlt };

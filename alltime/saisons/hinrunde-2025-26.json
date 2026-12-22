@@ -1,0 +1,245 @@
+{
+ "name": "Hinrunde 2025/26",
+ "spieltage": 15,
+ "hinweis": "Von Hand nachgetragen aus der Excel-Datei „KBL-Legenden, Saison 1“ (Stand 22.12.2026): Endtabelle aus der „Tabelle der Schande“, Spieltagsplätze aus den Spieltagsblättern (dort keine Spieltagspunkte). Bumsungen wie in der App: bei Drehtür, AH, RK, BN, UM und MM zählen Abgeber und Empfänger (soweit eingetragen), bei BD und erzwungenen Abgängen der Abgebende; NPC goes MVP zählt nicht. Weiße Westen fehlen. Meister erst ab Spieltag 6, Clemens nur an Spieltag 1, Spieltage 2–5 mit 11 Managern.",
+ "manager": [
+  {
+   "name": "Hasan",
+   "id": "841764",
+   "punkte": 14108,
+   "platz": 1,
+   "spieltage": 15,
+   "spieltagssiege": 2,
+   "spieltagsletzter": 2,
+   "bumsungen": 30,
+   "regeln": {
+    "AH": 2,
+    "BD": 9,
+    "BN": 2,
+    "DD": 4,
+    "ErzAb": 3,
+    "MM": 6,
+    "RK": 2,
+    "UM": 2
+   }
+  },
+  {
+   "name": "LQ_R3lax0",
+   "id": "1927404",
+   "punkte": 12386,
+   "platz": 8,
+   "spieltage": 15,
+   "spieltagssiege": 1,
+   "spieltagsletzter": 0,
+   "bumsungen": 29,
+   "regeln": {
+    "AH": 2,
+    "BD": 14,
+    "BN": 2,
+    "DD": 1,
+    "ErzAb": 4,
+    "MM": 1,
+    "RK": 4,
+    "UM": 1
+   }
+  },
+  {
+   "name": "Cello",
+   "id": "1403991",
+   "punkte": 13602,
+   "platz": 3,
+   "spieltage": 15,
+   "spieltagssiege": 0,
+   "spieltagsletzter": 1,
+   "bumsungen": 31,
+   "regeln": {
+    "AH": 3,
+    "BD": 8,
+    "BN": 6,
+    "DD": 1,
+    "ErzAb": 2,
+    "MM": 4,
+    "RK": 3,
+    "UM": 4
+   }
+  },
+  {
+   "name": "Fabio",
+   "id": "1631136",
+   "punkte": 11872,
+   "platz": 11,
+   "spieltage": 15,
+   "spieltagssiege": 0,
+   "spieltagsletzter": 1,
+   "bumsungen": 29,
+   "regeln": {
+    "AH": 1,
+    "BD": 11,
+    "BN": 5,
+    "DD": 1,
+    "ErzAb": 4,
+    "MM": 3,
+    "RK": 2,
+    "UM": 2
+   }
+  },
+  {
+   "name": "Baumann",
+   "id": "1646647",
+   "punkte": 13504,
+   "platz": 4,
+   "spieltage": 15,
+   "spieltagssiege": 3,
+   "spieltagsletzter": 1,
+   "bumsungen": 26,
+   "regeln": {
+    "AH": 3,
+    "BD": 5,
+    "BN": 2,
+    "DD": 4,
+    "ErzAb": 3,
+    "MM": 4,
+    "RK": 2,
+    "UM": 3
+   }
+  },
+  {
+   "name": "Hansaaufdie1",
+   "id": "2789934",
+   "punkte": 13651,
+   "platz": 2,
+   "spieltage": 15,
+   "spieltagssiege": 2,
+   "spieltagsletzter": 1,
+   "bumsungen": 27,
+   "regeln": {
+    "AH": 3,
+    "BD": 6,
+    "BN": 3,
+    "DD": 3,
+    "ErzAb": 3,
+    "MM": 5,
+    "RK": 4
+   }
+  },
+  {
+   "name": "T800",
+   "id": "699062",
+   "punkte": 13335,
+   "platz": 5,
+   "spieltage": 15,
+   "spieltagssiege": 3,
+   "spieltagsletzter": 0,
+   "bumsungen": 24,
+   "regeln": {
+    "AH": 2,
+    "BD": 3,
+    "BN": 3,
+    "DD": 3,
+    "ErzAb": 4,
+    "MM": 2,
+    "RK": 2,
+    "UM": 5
+   }
+  },
+  {
+   "name": "Fcpkicker",
+   "id": "2038365",
+   "punkte": 13223,
+   "platz": 7,
+   "spieltage": 15,
+   "spieltagssiege": 1,
+   "spieltagsletzter": 1,
+   "bumsungen": 25,
+   "regeln": {
+    "AH": 2,
+    "BD": 10,
+    "BN": 1,
+    "DD": 2,
+    "ErzAb": 2,
+    "MM": 2,
+    "RK": 4,
+    "UM": 2
+   }
+  },
+  {
+   "name": "Mic193",
+   "id": "1929473",
+   "punkte": 11999,
+   "platz": 10,
+   "spieltage": 15,
+   "spieltagssiege": 1,
+   "spieltagsletzter": 2,
+   "bumsungen": 19,
+   "regeln": {
+    "BD": 9,
+    "DD": 3,
+    "ErzAb": 2,
+    "MM": 1,
+    "RK": 1,
+    "UM": 3
+   }
+  },
+  {
+   "name": "Meister",
+   "punkte": 7664,
+   "platz": 12,
+   "spieltage": 10,
+   "spieltagssiege": 0,
+   "spieltagsletzter": 2,
+   "bumsungen": 18,
+   "regeln": {
+    "AH": 3,
+    "BD": 7,
+    "BN": 1,
+    "DD": 2,
+    "ErzAb": 1,
+    "RK": 2,
+    "UM": 2
+   }
+  },
+  {
+   "name": "YW7",
+   "id": "1631954",
+   "punkte": 13297,
+   "platz": 6,
+   "spieltage": 15,
+   "spieltagssiege": 0,
+   "spieltagsletzter": 2,
+   "bumsungen": 20,
+   "regeln": {
+    "AH": 1,
+    "BD": 9,
+    "BN": 1,
+    "DD": 2,
+    "ErzAb": 1,
+    "MM": 2,
+    "RK": 2,
+    "UM": 2
+   }
+  },
+  {
+   "name": "Yannick",
+   "punkte": 12320,
+   "platz": 9,
+   "spieltage": 15,
+   "spieltagssiege": 2,
+   "spieltagsletzter": 2,
+   "bumsungen": 17,
+   "regeln": {
+    "AH": 1,
+    "BD": 10,
+    "BN": 1,
+    "DD": 4,
+    "MM": 1
+   }
+  },
+  {
+   "name": "Clemens",
+   "spieltage": 1,
+   "spieltagssiege": 0,
+   "spieltagsletzter": 0,
+   "ausgestiegen": true
+  }
+ ]
+}

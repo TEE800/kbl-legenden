@@ -1,0 +1,244 @@
+{
+ "name": "Rückrunde 2025/26",
+ "spieltage": 18,
+ "hinweis": "Von Hand nachgetragen aus der Google-Tabelle „KBL-Legenden, Saison 2“ (Stand 22.12.2026). Punkte und Endtabelle fehlen noch. Spieltagssiege und Holzlöffel nur aus 14 von 18 Spieltagen (ohne ST 2, 6, 7, 14). Bumsungen wie in der App: bei Drehtür, AH, RK, BN, UM und MM zählen Abgeber und Empfänger (soweit eingetragen), bei BD und erzwungenen Abgängen der Abgebende; NPC goes MVP zählt nicht.",
+ "manager": [
+  {
+   "name": "Adam",
+   "id": "1386995",
+   "spieltagssiege": 2,
+   "spieltagsletzter": 2,
+   "bumsungen": 28,
+   "weisseWesten": 3,
+   "regeln": {
+    "BD": 9,
+    "DD": 4,
+    "ErzAb": 3,
+    "MM": 2,
+    "RK": 6,
+    "UM": 4
+   }
+  },
+  {
+   "name": "Baumann",
+   "id": "1646647",
+   "spieltagssiege": 1,
+   "spieltagsletzter": 0,
+   "bumsungen": 36,
+   "weisseWesten": 5,
+   "regeln": {
+    "AH": 2,
+    "BD": 11,
+    "BN": 4,
+    "DD": 2,
+    "ErzAb": 4,
+    "MM": 3,
+    "RK": 6,
+    "UM": 4
+   }
+  },
+  {
+   "name": "Cello",
+   "id": "1403991",
+   "spieltagssiege": 2,
+   "spieltagsletzter": 0,
+   "bumsungen": 28,
+   "weisseWesten": 5,
+   "regeln": {
+    "BD": 7,
+    "BN": 4,
+    "DD": 2,
+    "ErzAb": 5,
+    "RK": 6,
+    "UM": 4
+   }
+  },
+  {
+   "name": "Fabio",
+   "id": "1631136",
+   "spieltagssiege": 0,
+   "spieltagsletzter": 1,
+   "bumsungen": 33,
+   "weisseWesten": 2,
+   "regeln": {
+    "AH": 1,
+    "BD": 14,
+    "BN": 2,
+    "DD": 1,
+    "ErzAb": 2,
+    "MM": 4,
+    "RK": 6,
+    "UM": 3
+   }
+  },
+  {
+   "name": "Fcpkicker",
+   "id": "2038365",
+   "spieltagssiege": 1,
+   "spieltagsletzter": 1,
+   "bumsungen": 28,
+   "weisseWesten": 2,
+   "regeln": {
+    "BD": 14,
+    "DD": 3,
+    "ErzAb": 1,
+    "MM": 2,
+    "RK": 5,
+    "UM": 3
+   }
+  },
+  {
+   "name": "Hansaaufdie1",
+   "id": "2789934",
+   "spieltagssiege": 0,
+   "spieltagsletzter": 0,
+   "bumsungen": 31,
+   "weisseWesten": 6,
+   "regeln": {
+    "BD": 8,
+    "BN": 3,
+    "DD": 1,
+    "ErzAb": 7,
+    "MM": 2,
+    "RK": 8,
+    "UM": 2
+   }
+  },
+  {
+   "name": "Hasan",
+   "id": "841764",
+   "spieltagssiege": 0,
+   "spieltagsletzter": 1,
+   "bumsungen": 34,
+   "weisseWesten": 5,
+   "regeln": {
+    "AH": 1,
+    "BD": 13,
+    "BN": 1,
+    "DD": 1,
+    "ErzAb": 3,
+    "MM": 4,
+    "RK": 5,
+    "UM": 6
+   }
+  },
+  {
+   "name": "LQ_R3lax0",
+   "id": "1927404",
+   "spieltagssiege": 2,
+   "spieltagsletzter": 2,
+   "bumsungen": 37,
+   "weisseWesten": 4,
+   "regeln": {
+    "AH": 1,
+    "BD": 10,
+    "BN": 1,
+    "DD": 5,
+    "ErzAb": 4,
+    "MM": 3,
+    "RK": 7,
+    "UM": 6
+   }
+  },
+  {
+   "name": "Meister",
+   "spieltagssiege": 0,
+   "spieltagsletzter": 0,
+   "bumsungen": 29,
+   "weisseWesten": 5,
+   "regeln": {
+    "AH": 2,
+    "BD": 8,
+    "DD": 2,
+    "ErzAb": 3,
+    "MM": 3,
+    "RK": 5,
+    "UM": 6
+   }
+  },
+  {
+   "name": "Mic193",
+   "id": "1929473",
+   "spieltagssiege": 3,
+   "spieltagsletzter": 1,
+   "bumsungen": 34,
+   "weisseWesten": 5,
+   "regeln": {
+    "BD": 18,
+    "BN": 1,
+    "DD": 4,
+    "ErzAb": 2,
+    "MM": 1,
+    "RK": 8
+   }
+  },
+  {
+   "name": "T800",
+   "id": "699062",
+   "spieltagssiege": 0,
+   "spieltagsletzter": 0,
+   "bumsungen": 28,
+   "weisseWesten": 5,
+   "regeln": {
+    "AH": 4,
+    "BD": 10,
+    "ErzAb": 4,
+    "MM": 1,
+    "RK": 4,
+    "UM": 5
+   }
+  },
+  {
+   "name": "YW7",
+   "id": "1631954",
+   "spieltagssiege": 1,
+   "spieltagsletzter": 1,
+   "bumsungen": 45,
+   "weisseWesten": 0,
+   "regeln": {
+    "AH": 3,
+    "BD": 13,
+    "BN": 1,
+    "DD": 2,
+    "ErzAb": 8,
+    "MM": 4,
+    "RK": 12,
+    "UM": 2
+   }
+  },
+  {
+   "name": "Yannick",
+   "spieltagssiege": 0,
+   "spieltagsletzter": 3,
+   "bumsungen": 24,
+   "weisseWesten": 3,
+   "regeln": {
+    "BD": 11,
+    "BN": 1,
+    "DD": 3,
+    "ErzAb": 1,
+    "MM": 4,
+    "RK": 3,
+    "UM": 1
+   }
+  },
+  {
+   "name": "xDanii",
+   "id": "1906625",
+   "spieltagssiege": 2,
+   "spieltagsletzter": 2,
+   "bumsungen": 43,
+   "weisseWesten": 3,
+   "regeln": {
+    "AH": 3,
+    "BD": 8,
+    "BN": 4,
+    "DD": 4,
+    "ErzAb": 9,
+    "MM": 4,
+    "RK": 10,
+    "UM": 1
+   }
+  }
+ ]
+}
