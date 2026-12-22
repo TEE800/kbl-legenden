@@ -3808,7 +3808,7 @@ async function mwSquad(token, id) {
 // dieses Tages. Fehlt der Wert eines Spielers an einem Tag, bleibt der Tag leer (nie raten). m.hist = {s: dt, v: Werte in 10.000 €}.
 let mwTrCache = null;
 async function mwKaderVerlauf(token, managers, L) {
-  if (!L) return;
+  if (!L) return null;
   if (!mwTrCache || Date.now() - mwTrCache.at > 60 * 60e3) {
     const lists = new Map();
     for (const m of managers) { try { lists.set(m.id, await fetchTransferList(token, m.id)); } catch {} }
@@ -3816,7 +3816,7 @@ async function mwKaderVerlauf(token, managers, L) {
   }
   const lists = mwTrCache.lists, store = mwLoad().players;
   const period = transferPeriods([...lists.values()].flat().map(t => Date.parse(t.dt)))[0];
-  if (!period) return;
+  if (!period) return null;
   const start = Math.max(dtOfYmd(berlinYmd(period.from)), L - 365);
   const mvAt = (pi, d) => { const p = store[pi]; return p && p.s != null ? p.mv[d - p.s] ?? null : null; };
   // Spieler, die in keinem Vereinsprofil mehr stehen (gewechselt, z. B. Ceka, Pedersen), aber in einem Kader der Halbserie waren:
@@ -3852,6 +3852,17 @@ async function mwKaderVerlauf(token, managers, L) {
     }
     m.hist = { s: start, v: vals.reverse(), gaps };
   }
+  return period;
+}
+// Zeitraum „Halbserie“ (Kevin-Wunsch 22.12.): vom Tag des ersten Anpfiffs der laufenden Halbserie bis heute. Nicht ab dem Zurücksetzen
+// der Liga, denn da sind die Kader noch leer. Vor dem ersten Anpfiff (oder ohne Spielplan) gibt es den Zeitraum nicht.
+// Startwert = Stand beim Anpfiff, also die Anpassung vom Vorabend (dt = Tag - 1, wie mwOn; gleich dem Teamwert laut Kickbase an ST 1).
+function mwSeason(period, days, L) {
+  const first = (days || []).filter(d => d.firstKickoffUTC && Date.parse(d.firstKickoffUTC) >= period.from)
+    .sort((a, b) => Date.parse(a.firstKickoffUTC) - Date.parse(b.firstKickoffUTC))[0];
+  if (!first) return null;
+  const date = berlinYmd(Date.parse(first.firstKickoffUTC)), n = L - (dtOfYmd(date) - 1);
+  return n > 0 ? { name: period.key, day: first.day, date, n } : null;
 }
 // Übersicht: je Spieler aktueller Wert, Änderung über 1, 7 und 30 Tage, Höchst-/Tiefstwert, Besitzer in der Liga;
 // je Manager der heutige Kaderwert (Summe der Marktwerte im Kader). T1000 ist ausgeschlossen.
@@ -3874,16 +3885,19 @@ app.get('/api/marktwerte', async (req, res) => {
       managers.push(m);
     }
     const L = s.latestDt, photos = await playerPhotos().catch(() => null);
-    try { await mwKaderVerlauf(token, managers, L); } catch (e) { for (const m of managers) m.histError = e.message; }
+    let period = null, season = null;
+    try { period = await mwKaderVerlauf(token, managers, L); } catch (e) { for (const m of managers) m.histError = e.message; }
+    if (period) season = await loadMatchdays().then(md => mwSeason(period, md.days, L)).catch(() => null);
     const list = Object.entries(s.players).map(([id, p]) => {
       const at = d => { const v = p.mv[d - p.s]; return v == null ? null : v; }, mv = at(L);
       if (mv == null) return null;
-      const ch = n => { const v = at(L - n); return v == null ? null : mv - v; };
+      // 0 = noch nicht in der Bundesliga (z. B. Brassier Ende August): kein Startwert, also keine Änderung.
+      const ch = n => { const v = at(L - n); return v ? mv - v : null; };
       const last365 = p.mv.slice(Math.max(0, L - 365 - p.s)).filter(v => v != null);
-      return { id, n: p.n, t: p.gone ? null : p.t, tid: p.gone ? null : p.tid, pos: p.pos, img: photos?.get(id) || p.img, mv, d1: ch(1), d7: ch(7), d30: ch(30),
+      return { id, n: p.n, t: p.gone ? null : p.t, tid: p.gone ? null : p.tid, pos: p.pos, img: photos?.get(id) || p.img, mv, d1: ch(1), d7: ch(7), d30: ch(30), dh: season ? ch(season.n) : null,
         hmv: Math.max(...last365), lmv: Math.min(...last365), owner: owner.get(id) || null };
     }).filter(Boolean);
-    res.set('Cache-Control', 'no-store').json({ updatedAt: s.fetchedAt || null, date: L ? ymdOfDt(L) : null, players: list, managers,
+    res.set('Cache-Control', 'no-store').json({ updatedAt: s.fetchedAt || null, date: L ? ymdOfDt(L) : null, season, players: list, managers,
       run: s.lastRun ? { at: s.lastRun.at, players: s.lastRun.players, ok: s.lastRun.ok, failed: s.lastRun.failed, empty: s.lastRun.empty } : null });
   } catch (err) { res.status(err.status || 502).json({ error: 'Marktwerte nicht abrufbar.', detail: err.message }); }
 });
