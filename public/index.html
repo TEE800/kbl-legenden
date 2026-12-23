@@ -110,7 +110,7 @@
  const views=[...document.querySelectorAll('.kbl-view')];
  const links=[...document.querySelectorAll('[data-kbl-nav]')];
  const allowed=new Set(views.map(x=>x.dataset.view));
- const titles={overview:'Übersicht',profiles:'Managerprofile',accounting:'BumsParade',penalties:'BumsTabelle',archiv:'BumsArchiv',rules:'Regeln',lineups:'Aufstellungen',ligen:'Ligenübersicht',challenges:'Challenges',points:'Punkteübersicht',arena:'Arena',transfers:'Transfers',marktwerte:'Marktwerte',mvp:'MVP-Tipp',meister:'Meisterecke',admin:'Admin'};
+ const titles={overview:'Übersicht',profiles:'Managerprofile',accounting:'BumsParade',penalties:'BumsTabelle',archiv:'BumsArchiv',alltime:'Alltime',rules:'Regeln',lineups:'Aufstellungen',ligen:'Ligenübersicht',challenges:'Challenges',points:'Punkteübersicht',arena:'Arena',transfers:'Transfers',marktwerte:'Marktwerte',mvp:'MVP-Tipp',meister:'Meisterecke',admin:'Admin'};
  // „Mehr“ leuchtet nur bei Reitern, die unter „Mehr“ stehen (aus #mobileMore gelesen, nichts fest im Code).
  const moreViews={has:v=>!!document.querySelector('#mobileMore [data-kbl-nav="'+v+'"]')}; // live, weil die Reiter sortiert werden können (reiter.js)
  const moreBtn=document.querySelector('#mobileMoreBtn'),morePanel=document.querySelector('#mobileMore');
