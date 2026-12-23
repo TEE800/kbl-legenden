@@ -3229,7 +3229,8 @@
   }
  },
  "schluessel": {
-  "ok": true,
-  "geprueft": "2026-12-23"
+  "ok": false,
+  "geprueft": "2026-12-23",
+  "fehler": "401 authentication_error"
  }
 }

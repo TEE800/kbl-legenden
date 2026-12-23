@@ -1379,3 +1379,11 @@ div.mw-who{display:grid;gap:2px;cursor:default}
 #preview+.halb-note{margin-top:16px}
 .halb-note[hidden]{display:none}
 .halb-note b{color:#ebc768;font-size:15px}
+/* Alltime: einzelne Saison (Kevin-Wunsch 23.12.) */
+button.at-chip{cursor:pointer;color:inherit;font:inherit;font-size:13px}
+button.at-chip:hover{border-color:var(--gold)}
+.at-chip.at-sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--surface-2));font-weight:700}
+.at-chip.at-all{font-weight:600}
+.at-detail{margin-top:14px}
+.at-dtitle{margin:0 0 10px;color:var(--gold)}
+.hs-alt{margin-top:12px}

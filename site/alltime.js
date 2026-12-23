@@ -11,7 +11,7 @@
  const fmt=n=>n==null?'–':Number(n).toLocaleString('de-DE');
  const mio=n=>n==null?'–':(n>0?'+':'')+(n/1e6).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' Mio';
  const has=v=>v!=null&&Number.isFinite(Number(v));
- let data=null,mitLaufend=true;
+ let data=null,mitLaufend=true,sel=null; // sel = gewählte einzelne Saison (Kevin-Wunsch 23.12.)
  const key=m=>m.id?String(m.id):'n:'+String(m.name).toLowerCase();
  const who=(name,id)=>window.kblMgrName?window.kblMgrName(name,'',id):esc(name);
  const sName=s=>`${s.saison!=null?`Saison ${s.saison} · `:''}${s.name}`;
@@ -66,9 +66,9 @@
   const icon=s=>s.laeuft?'⏳':s.quelle==='app'?'✅':s.quelle==='hand'?'📝':'💶';
   const tip=s=>s.laeuft?'läuft noch':s.quelle==='app'?'von der BumsKI gerechnet':s.quelle==='hand'?'von Hand nachgetragen':'nur Transfers, Punkte fehlen noch';
   const lauf=all.some(s=>s.laeuft);
-  return `<div class="at-seasons">${all.map(s=>`<span class="at-chip${s.laeuft&&!mitLaufend?' at-off':''}" title="${esc(tip(s))}">${icon(s)} ${esc(sName(s))}${s.gespielt?` <span class="muted tiny">${s.gespielt} ST</span>`:''}</span>`).join('')}</div>
-  <p class="muted tiny" style="margin:6px 0 0">✅ von der BumsKI gerechnet · 📝 von Hand nachgetragen · 💶 nur Transfers (Punkte und Bumsungen fehlen noch) · ⏳ läuft noch</p>
-  ${lauf?`<label class="at-toggle"><input type="checkbox" id="atLaufend"${mitLaufend?' checked':''}> Laufende Halbserie mitzählen</label>`:''}`;
+  return `<div class="at-seasons">${sel?`<button type="button" class="at-chip at-all" data-at-s="">← Alle Saisons</button>`:''}${all.map(s=>`<button type="button" class="at-chip${s.laeuft&&!mitLaufend&&!sel?' at-off':''}${sel===s.id?' at-sel':''}" data-at-s="${esc(s.id)}" title="${esc(tip(s))}">${icon(s)} ${esc(sName(s))}${s.gespielt?` <span class="muted tiny">${s.gespielt} ST</span>`:''}</button>`).join('')}</div>
+  <p class="muted tiny" style="margin:6px 0 0">${sel?'Antippen wechselt die Saison.':'Saison antippen = nur diese Saison ansehen.'} ✅ von der BumsKI gerechnet · 📝 von Hand nachgetragen · 💶 nur Transfers (Punkte und Bumsungen fehlen noch) · ⏳ läuft noch</p>
+  ${lauf&&!sel?`<label class="at-toggle"><input type="checkbox" id="atLaufend"${mitLaufend?' checked':''}> Laufende Halbserie mitzählen</label>`:''}`;
  }
  function tiles(P){
   const pts=P.filter(p=>p.punkteN);
@@ -103,7 +103,9 @@
  }
  function seasonCards(){
   const list=[...seasons()].reverse();
-  const c=s=>{
+  return det('📅 Halbserien im Überblick',`${list.length}`,`<div class="at-sgrid">${list.map(seasonCard).join('')}</div>`);
+ }
+ function seasonCard(s){
    const M=s.manager.filter(m=>!m.ausgestiegen),pl=M.filter(m=>has(m.platz)).sort((a,b)=>a.platz-b.platz);
    const nm=arr=>arr.map(m=>who(data.manager?.[m.id]?.name||m.name,m.id)).join(', ');
    const best=(f,lo)=>{const t=top(s.manager,f,lo);return t&&t.m!=null?t:null;};
@@ -123,8 +125,6 @@
     ${s.hinweis?`<div class="muted tiny" style="margin-top:6px">${esc(s.hinweis)}</div>`:''}
     ${s.archiv?`<a class="ghost hs-link" style="margin-top:8px" href="${esc((window.KBL_STATIC?'':PAGES)+s.archiv)}#archiv"${window.KBL_STATIC?'':' target="_blank" rel="noopener"'}>📚 Ganze Halbserie im Archiv ansehen</a>`:''}
    </article>`;
-  };
-  return det('📅 Halbserien im Überblick',`${list.length}`,`<div class="at-sgrid">${list.map(c).join('')}</div>`);
  }
  const cur=p=>p.rows.find(r=>r.s.laeuft)?.m.platz??null;
  function matrix(P){
@@ -158,8 +158,37 @@
   const cell=(p,s)=>{const r=p.rows.find(x=>x.s===s);const g=r?.m.tr?.g;return `<td class="right${g<0?' at-neg':g>0?' at-pos':''}">${has(g)?mio(g):'<span class="muted">·</span>'}</td>`;};
   return det('💶 Transfers aller Zeiten','Gewinn/Verlust verkaufter Spieler',`<div class="tablewrap"><table><thead><tr><th>PL.</th><th>MANAGER</th>${S.map(s=>`<th class="right" title="${esc(s.name)}">${s.saison!=null?'S'+s.saison:esc(s.name)}</th>`).join('')}<th class="right">GESAMT</th><th class="right" title="Käufe / Verkäufe">DEALS</th></tr></thead><tbody>${rows.map((p,i)=>`<tr><td>${rk[i]}.</td><td>${who(p.name,p.id)}</td>${S.map(s=>cell(p,s)).join('')}<td class="right"><b>${mio(p.trG)}</b></td><td class="right muted">${p.trK??'–'} / ${p.trV??'–'}</td></tr>`).join('')}</tbody></table></div><p class="muted tiny">Aus dem Kickbase-Transferverlauf wie im Reiter „Transfers“: Verkaufspreis minus Kaufpreis, Spieler aus dem Startkader ohne Kaufpreis zählen nicht. ${S.map(s=>`S${s.saison} = ${esc(s.name)}`).join(' · ')}.</p>`);
  }
+ // Eine Saison allein (Kevin-Wunsch 23.12.): Tabelle aller Manager dieser Saison plus die Kurzübersicht.
+ function seasonView(s){
+  const nm=m=>who(data.manager?.[m.id]?.name||m.name,m.id);
+  const best=m=>{const t=(m.tage||[]).filter(x=>x[2]!=null).map(x=>x[1]);return t.length?Math.max(...t):has(m.besterSpieltag)?m.besterSpieltag:null;};
+  const M=[...s.manager].sort((a,b)=>(!!a.ausgestiegen-!!b.ausgestiegen)||((a.platz??99)-(b.platz??99))||((b.punkte??-1e9)-(a.punkte??-1e9))||((b.bums??-1)-(a.bums??-1))||String(a.name).localeCompare(b.name));
+  const col=f=>M.some(m=>has(f(m)));
+  const C=[
+   ['PUNKTE',m=>m.punkte,m=>`<b>${fmt(m.punkte)}</b>`],
+   ['ST',m=>m.spieltage,m=>fmt(m.spieltage),'Spieltage'],
+   ['SIEGE',m=>m.siege,m=>fmt(m.siege),'Spieltagssiege'],
+   ['🥄',m=>m.letzter,m=>fmt(m.letzter),'Spieltagsletzter'],
+   ['BESTER ST',best,m=>fmt(best(m)),'Bester Spieltag'],
+   ['BUMS.',m=>m.bums,m=>`<b>${fmt(m.bums)}</b>`,'Bumsungen'],
+   ['🧜‍♀️',m=>m.westen,m=>fmt(m.westen),'Spieltage ohne Bumsung'],
+   ['TRANSFERS',m=>m.tr?.g,m=>`<span class="${m.tr?.g<0?'at-neg':m.tr?.g>0?'at-pos':''}">${has(m.tr?.g)?mio(m.tr.g):'–'}</span>`,'Gewinn/Verlust verkaufter Spieler'],
+  ].filter(c=>col(c[1]));
+  const rl=m=>RULES.filter(r=>m.regeln?.[r]).map(r=>`<span class="at-rule">${r} ${m.regeln[r]}</span>`).join(' ');
+  const pl=m=>m.ausgestiegen?'<span class="muted" title="ausgestiegen">aus</span>':has(m.platz)?(s.laeuft?m.platz+'.':medal(m.platz)||m.platz+'.'):'–';
+  return `<div class="at-detail"><h3 class="at-dtitle">${esc(sName(s))}${s.laeuft?' <span class="pill">läuft</span>':''}</h3>
+   <div class="tablewrap"><table><thead><tr><th>PL.</th><th>MANAGER</th>${C.map(c=>`<th class="right"${c[3]?` title="${c[3]}"`:''}>${c[0]}</th>`).join('')}${M.some(m=>rl(m))?'<th>REGELN</th>':''}</tr></thead><tbody>${M.map(m=>`<tr${m.ausgestiegen?' class="muted"':''}><td>${pl(m)}</td><td>${nm(m)}</td>${C.map(c=>`<td class="right">${c[2](m)}</td>`).join('')}${M.some(x=>rl(x))?`<td class="at-rules">${rl(m)||'<span class="muted">–</span>'}</td>`:''}</tr>`).join('')}</tbody></table></div>
+   <div class="at-sgrid" style="margin-top:14px">${seasonCard(s)}</div></div>`;
+ }
+ window.kblAlltimeSeason=id=>{sel=id||null;render();};
+ // Normaler Klick auf den Reiter zeigt wieder alle Saisons.
+ document.querySelectorAll('[data-kbl-nav="alltime"]').forEach(a=>a.addEventListener('click',()=>{if(!window.kblAtKeep){sel=null;render();}}));
  function render(){
   if(!data){return;}
+  root.onclick=e=>{const b=e.target.closest('[data-at-s]');if(!b)return;sel=b.dataset.atS||null;render();root.scrollIntoView({block:'start'});window.scrollBy(0,-80);};
+  const S=sel&&(data.saisons||[]).find(s=>s.id===sel);
+  if(sel&&!S)sel=null;
+  if(S){root.innerHTML=`${seasonBar()}${seasonView(S)}`;window.kblFillMgrFaces?.();return;}
   const P=people();
   root.innerHTML=`${seasonBar()}${tiles(P)}${table(P)}${bumsTable(P)}${seasonCards()}${matrix(P)}${records(P)}${transfers(P)}
    <p class="muted tiny" style="margin-top:14px">Frühere Halbserien ohne Punkte (💶) trägt Claude von Hand nach, sobald Tabellen oder Screenshots davon da sind. Stand: ${esc(new Date(data.updatedAt).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'}))} Uhr.</p>`;
