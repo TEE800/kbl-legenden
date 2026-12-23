@@ -49,7 +49,7 @@
     return `${pl||t.text||''}${bd!=null?` (${fmt(bd)})`:''}${to?` → ${to}`:''}`;})();
    get(t.managerId,t.manager).charges.push({key:t.key,rule:t.rule,manager:t.manager,pts:t.rule==='BD'?((d.bd||[]).find(x=>same(x,t.managerId,t.key.split(':')[2]))?.points??null):null,text:t.text,proof:proof(t),recv:recv(t),done,auto:t.check?.state==='done',needPick:todoNeedsPick(t)&&!checks[t.key]?.target,options:t.rule==='DD'?(t.options||[]):[],player:todoPlayer(t),short,todo:t,target:checks[t.key]?.target||null,mv:t.marketValue?.mv??null});
    // Empfänger (UM, DD, RK, BN, AH, MM) sind auch gebumst und bekommen einen eigenen Anklagepunkt, genau wie in der BumsTabelle (bumsCounts); TL nur erste Ebene.
-   if(t.rule==='TL')continue;
+   if(t.rule==='TL'&&!t.passOn)continue; // samt Strafe weitergegeben (passOn): der neue Manager ist betroffen
    const g=checks[t.key]?.target,k=todoPick(t);
    const inCharge=(name,id,text,short,player)=>{if(isEligibleManager(name))get(id,name).charges.push({key:`IN:${t.key}:${name}`,rule:t.rule,manager:name,in:true,src:t.key,text,short,proof:proof(t),recv:[],done,auto:t.check?.state==='done',needPick:false,options:t.rule==='DD'?(t.options||[]):[],player:player||null,from:t.manager,todo:t,target:g||null});};
    if(t.rule==='MM'){if(g)inCharge(g,idOf(g),`Muss am nächsten Spieltag einen Spieler weniger aufstellen (von ${t.manager})`,`← ${t.manager} (1 weniger)`);continue;}
@@ -335,6 +335,7 @@
    return c.player?`bekommt ${c.player} von ${c.from}`:`bekommt einen Spieler von ${c.from}`;}
   const p=String(c.proof||'');
   if(c.rule==='DD')return `Spieltagssieger: gibt einen Spieler an ${(c.todo?.to||[]).map(r=>r.manager).join(', ')||'den Letzten'}`;
+  if(c.todo?.passOn)return `${c.player}: zuerst bekommen, dann kam ${c.todo.passOn.because} vom selben Verein (${c.todo.passOn.club})`;
   if(c.rule==='TL'){const h=/verkauft (.+?) \((.+?)\)/.exec(c.text||'');if(h)return `${h[1]}: zweiter Spieler von ${h[2]}`;}
   if(c.rule==='BD'&&c.player&&c.pts!=null)return `${c.player} hat ${fmt(c.pts)} Punkte (Schnapszahl)`;
   if(c.player&&p&&!p.includes(c.player))return `${c.player}: ${p}`;
@@ -344,9 +345,9 @@
   const opts=(c.options||[]).map(o=>`${o.name} (${fmt(o.points)})`).join(', ');
   if(c.in){
    if(c.rule==='DD'){if(g)out.push([`**${g}** von **${c.from}** bekommen`,done]);else out.push([`Bei **${c.from}** einen Spieler **aussuchen**: ${opts}`,done]);
-    for(const o of c.options||[])if(o.clash&&(!g||g===o.name))out.push([`Teamlimit: Nimmst du **${o.name}**, musst du **${o.clash}** verkaufen`,false]);}
+    for(const o of c.options||[])if(o.clash&&(!g||g===o.name))out.push([`Teamlimit: Nimmst du **${o.name}**, musst du **${o.clash}** ${o.clashPass?'samt Strafe an einen Manager deiner Wahl weitergeben':'verkaufen'}`,false]);}
    else if(c.rule==='MM')out.push([`Am nächsten Spieltag **einen Spieler weniger** aufstellen`,false]);
-   else if(['RK','BN','UM','EZ'].includes(c.rule))out.push([`**${pl}** am nächsten Spieltag **aufstellen** (Aufstellpflicht)`,false]);
+   else if(['RK','BN','UM','EZ'].includes(t.passOn?.rule||c.rule))out.push([`**${pl}** am nächsten Spieltag **aufstellen** (Aufstellpflicht)`,false]);
    return out;}
   const to=g&&g!=='Markt'?g:null;
   switch(c.rule){
@@ -354,12 +355,15 @@
    case 'AH':out.push([`**${pl}** zum Verkauf anbieten: Höchstbietender bekommt ihn, sonst Kickbase`,done]);break;
    case 'RK':case 'BN':case 'EZ':out.push([to?`**${pl}** an **${to}** abgeben${c.mv?` (Marktwert ${mio(c.mv)})`:''}`:g==='Markt'?`**${pl}** an den **Markt** verkaufen`:`**${pl}** an einen **Mitmanager deiner Wahl** abgeben${c.mv?`, zum Marktwert am Abrechnungstag (${mio(c.mv)})`:''}`,done]);break;
    case 'UM':{const r=to||(t.to||[]).map(x=>x.manager).join(', ');out.push([r?`**${pl}** an **${r}** abgeben`:`**${pl}** an den **Markt** verkaufen`,done]);break;}
-   case 'TL':{const h=/verkauft (.+?) \((.+?)\), weil (.+?) über/.exec(c.text||'');out.push([h?`**${h[1]}** verkaufen (Markt oder Manager), weil du mit ${h[3]} sonst zwei Spieler von ${h[2]} hast`:String(c.text||''),done]);break;}
+   case 'TL':if(t.passOn){out.push([`**${pl}** **samt Strafe (${t.passOn.rule})** an ${to?`**${to}**`:(t.to||[]).length?`**${t.to.map(x=>x.manager).join(', ')}**`:'einen **Manager deiner Wahl**'} weitergeben, nicht verkaufen`,done]);break;}
+    {const h=/verkauft (.+?) \((.+?)\), weil (.+?) über/.exec(c.text||'');out.push([h?`**${h[1]}** verkaufen (Markt oder Manager), weil du mit ${h[3]} sonst zwei Spieler von ${h[2]} hast`:String(c.text||''),done]);break;}
    case 'DD':{const r=(t.to||[]).map(x=>x.manager).join(', ');out.push([g?`**${g}** an **${r}** abgeben`:`Den Spieler an **${r}** abgeben, den ${r} aussucht: ${opts}`,done]);break;}
    case 'MM':out.push([g?`**${g}** stellt am nächsten Spieltag einen Spieler weniger auf`:`**Einen Manager bestimmen**, der am nächsten Spieltag einen Spieler weniger aufstellen muss`,!!g||done]);break;
    case 'HuHo':out.push([`Nichts zu tun: der Admin zieht die Punkte in Kickbase ab`,done]);break;
    default:out.push([String(c.text||''),done]);}
   return out;}
+ // Muss er den bekommenen Spieler samt Strafe weitergeben (Teamlimit), stellt ihn der neue Manager auf, nicht er.
+ const zTodos=x=>x.charges.filter(c=>!(c.in&&c.player&&c.rule!=='DD'&&x.charges.some(o=>!o.in&&o.todo?.passOn&&o.player===c.player))).flatMap(c=>zTodo(c));
  // Text mit **fett** zeilenweise umbrechen und zeichnen.
  function richLines(ctx,text,maxW,font,bold){
   // Wörter aus Teilen (fett/normal); Satzzeichen direkt nach Fettem kleben am Wort, ohne Leerzeichen.
@@ -376,7 +380,7 @@
   const serif='Georgia,"Times New Roman",serif',sans='"Segoe UI",Arial,sans-serif';
   const F=`500 29px ${sans}`,FB=`800 29px ${sans}`;
   const charges=x.charges.map(ch=>{ctx.font=`600 29px ${sans}`;return {ch,l:wrap(ctx,zDesc(ch),cw-150)};});
-  const todos=x.charges.flatMap(zTodo).map(([t,d])=>({t,d,l:richLines(ctx,t,cw-60,F,FB)}));
+  const todos=zTodos(x).map(([t,d])=>({t,d,l:richLines(ctx,t,cw-60-(d?110:0),F,FB)}));
   const d=m.d,prov=!!d.pendingCorrections;
   let dl='';if(todos.some(t=>!t.d)&&d.saleDeadline){try{dl=new Date(d.saleDeadline).toLocaleString('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}catch{}}
   let H=280;H+=x.charges.length?80+charges.reduce((n,b)=>n+56+b.l.length*38,0):90;
@@ -422,7 +426,7 @@
   ctx.textAlign='right';ctx.fillStyle='#728592';ctx.font=`19px ${sans}`;
   ctx.fillText(`${prov?'Punkte noch vorläufig':'Punkte endgültig'} · Stand ${p2(now.getDate())}.${p2(now.getMonth()+1)}.${now.getFullYear()}, ${p2(now.getHours())}:${p2(now.getMinutes())} Uhr · BumsKI 🤡`,W-P,H-38);
   return c;}
- function zettelText(m,x){const todos=x.charges.flatMap(zTodo);
+ function zettelText(m,x){const todos=zTodos(x);
   return `**🧾 BUMS-ZETTEL · Spieltag ${m.day} · ${x.name}** (${x.charges.length}× gebumst)\n${x.charges.length?x.charges.map(c=>`• **${c.rule}** ${zDesc(c)}`).join('\n'):'🧜‍♀️ Ungebumst!'}\n**Das musst du tun:**\n${todos.length?todos.map(([t,d])=>`${d?'✅':'⬜'} ${t}`).join('\n'):'Nichts.'}`;}
  function openZettel(i){const m=model();if(!m)return;const x=zettelList(m)[i];if(!x)return;
   window.kblImgDialog(()=>zettelCanvas(m,x),`bums-zettel-st${m.day}-${x.name}.png`,()=>zettelText(m,x),`Bums-Zettel ${x.name}`);}

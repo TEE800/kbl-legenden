@@ -3153,7 +3153,9 @@ app.get('/api/rule-accounting/:day', ruleAccountingRoute = async (req, res) => {
       const got=(w.candidates||[]).find(c=>lastIdsTl.includes(String(ownerMap.get(String(c.playerId))?.managerId)));
       // Vor dem Transfer: bei jedem Kandidaten anzeigen, wen der Letzte dann abgeben muesste.
       const opt=todos.find(t=>t.key===`DD:${w.managerId}`);
-      if(opt?.options&&!got)for(const o of opt.options){const mates=lastIdsTl.flatMap(rid=>matesOf(rid,o.playerId));if(mates.length)o.clash=mates.map(id=>playerNames.get(id)||`Spieler-ID ${id}`).join(', ');}
+      if(opt?.options&&!got)for(const o of opt.options){const mates=lastIdsTl.flatMap(rid=>matesOf(rid,o.playerId));if(mates.length)o.clash=mates.map(id=>playerNames.get(id)||`Spieler-ID ${id}`).join(', ');
+        // Alle betroffenen Vereinskollegen selbst erst durch diese BumsParade bekommen: samt Strafe weitergeben statt verkaufen.
+        if(mates.length&&mates.every(id=>incoming.some(i=>i.playerId===id&&lastIdsTl.includes(i.recipientId))))o.clashPass=true;}
     }
     const seenTl=new Set();
     // Spieler, die der Empfaenger erst NACH dem Erhalt gekauft hat, zaehlen nicht fuers Teamlimit (Kevin-Meldung: Laimer kam
@@ -3167,6 +3169,15 @@ app.get('/api/rule-accounting/:day', ruleAccountingRoute = async (req, res) => {
       return sale?{got:buy.at,at:sale.at}:null;};
     const mateSoldBefore=(hist,mate,gotAt,until)=>hist.some(t=>String(t.pi)===String(mate)&&Number(t.tty)===2&&Date.parse(t.dt)>=gotAt-3600e3&&Date.parse(t.dt)<=until);
     const histOf=async rid=>{if(!tlHist.has(rid)){try{tlHist.set(rid,await transfersSince(token,rid,histSince));}catch{tlHist.set(rid,null);}}return tlHist.get(rid);};
+    // Liga-Abstimmung 10.04.2026 (13:0): Bekommt ein Manager in derselben BumsParade mehrere Spieler desselben Vereins, gibt er den
+    // zuerst bekommenen samt Strafe an einen Manager seiner Wahl weiter (passOn), statt ihn zu verkaufen.
+    // Reihenfolge = erster Kauf nach dem letzten Anstoss im Transfer-Verlauf des Empfaengers; noch nicht angekommen = zuletzt.
+    let tlFrom=0;if(!probe&&incoming.length){try{tlFrom=(await dayWindow(day))?.end||0;}catch{}}
+    const arrivedAt=(hist,pid)=>{const at=(hist||[]).filter(t=>String(t.pi)===String(pid)&&Number(t.tty)===1).map(t=>Date.parse(t.dt)).filter(x=>Number.isFinite(x)&&x>=tlFrom);return at.length?Math.min(...at):Infinity;};
+    const incOf=(rid,pid)=>incoming.find(i=>i.recipientId===String(rid)&&i.playerId===String(pid))||null;
+    const todoPassOn=(key,inc,rname,mate,mateInc,club,check)=>{
+      todo(key,'TL',inc.recipientId,rname,`gibt ${mate} an einen Manager seiner Wahl weiter, samt Strafe (${mateInc.rule}), weil ${pname({playerId:inc.playerId})} (${club}) über ${inc.rule} dazukommt (Teamlimit 1)`,check);
+      todos.at(-1).passOn={rule:mateInc.rule,because:pname({playerId:inc.playerId}),becauseRule:inc.rule,club};};
     for(const inc of incoming){
       const rname=String(managers.find(m=>String(m.i)===inc.recipientId)?.n||inc.recipientId);
       const hist=probe?null:await histOf(inc.recipientId);
@@ -3184,10 +3195,18 @@ app.get('/api/rule-accounting/:day', ruleAccountingRoute = async (req, res) => {
       // nach dem Erhalt, solange der Vereinskollege nicht schon vorher verkauft wurde.
       const resold=resaleOf(hist,inc.playerId);
       for(const mate of matesOf(inc.recipientId,inc.playerId)){
-        if(laterBuy(mate))continue;
+        const mateInc=incOf(inc.recipientId,mate),mateAt=mateInc?arrivedAt(hist,mate):null,incAt=mateInc?arrivedAt(hist,inc.playerId):null;
+        if(mateInc&&mateAt>incAt)continue; // der andere kam spaeter: dieser hier (inc) ist der zuerst bekommene
+        if(!mateInc&&laterBuy(mate))continue;
         if(resold&&!mateSoldBefore(hist,mate,resold.got,resold.at))continue;
         const key=`TL:${inc.recipientId}:${mate}`;if(seenTl.has(key))continue;seenTl.add(key);
         const here=inSquad(inc.recipientId,mate);
+        if(mateInc){
+          const order=hist&&mateAt<incAt;
+          todoPassOn(key,inc,rname,playerNames.get(mate)||`Spieler-ID ${mate}`,mateInc,clubName(mate)||'gleicher Verein',
+            here===null?{state:'unknown',note:'Kader nicht lesbar'}:!order?{state:'unknown',note:'nicht erkennbar, welcher Spieler zuerst kam'}:!here?{state:'unknown',note:'nicht mehr im Kader, Weitergabe nicht gefunden'}:{state:'open',note:'noch im Kader'});
+          continue;
+        }
         todo(key,'TL',inc.recipientId,rname,`verkauft ${playerNames.get(mate)||`Spieler-ID ${mate}`} (${clubName(mate)||'gleicher Verein'}), weil ${pname({playerId:inc.playerId})} über ${inc.rule} kommt (Teamlimit 1)`,
           here===null?{state:'unknown',note:'Kader nicht lesbar'}:!here?{state:'done',note:'verkauft'}:onMarket(inc.recipientId,mate)?{state:'progress',note:'steht auf dem Transfermarkt'}:{state:'open',note:'noch im Kader'});
         const buyer=here===false?ownerMap.get(String(mate)):null;
@@ -3210,10 +3229,17 @@ app.get('/api/rule-accounting/:day', ruleAccountingRoute = async (req, res) => {
         const rname = String(managers.find(m => String(m.i) === inc.recipientId)?.n || inc.recipientId);
         for (const t of list) {
           const pid = String(t.pi), when = Date.parse(t.dt);
-          if (Number(t.tty) !== 2 || String(t.tid) !== club || pid === inc.playerId || ruleIds.has(pid)) continue;
+          if (Number(t.tty) !== 2 || String(t.tid) !== club || pid === inc.playerId) continue;
+          // Selbst in dieser BumsParade bekommen: weitergeben samt Strafe, aber nur der zuerst bekommene. Sonst zaehlen Regel-Spieler nicht.
+          const mateInc = incOf(inc.recipientId, pid);
+          if (mateInc ? !(arrivedAt(list, pid) < arrivedAt(list, inc.playerId) && when >= arrivedAt(list, pid)) : ruleIds.has(pid)) continue;
           if (!(when >= at - 3600e3 && when <= at + 72 * 3600e3)) continue;
           if (resold && when > resold.at) continue; // erst nach dem Weiterverkauf verkauft: kein Teamlimit
           const key = `TL:${inc.recipientId}:${pid}`; if (seenTl.has(key)) continue; seenTl.add(key);
+          if (mateInc) { // Haken und Empfaenger setzt die Pruefung am Verkauf weiter unten
+            todoPassOn(key, inc, rname, t.pn || playerNames.get(pid) || `Spieler-ID ${pid}`, mateInc, clubName(pid) || 'gleicher Verein', { state: 'unknown', note: 'Weitergabe wird geprüft' });
+            continue;
+          }
           todo(key, 'TL', inc.recipientId, rname, `verkauft ${t.pn || playerNames.get(pid) || `Spieler-ID ${pid}`} (gleicher Verein), weil ${pname({ playerId: inc.playerId })} über ${inc.rule} kam (Teamlimit 1)`,
             { state: 'done', note: `laut Transfer-Verlauf verkauft${t.othnm ? ' an ' + t.othnm : ' an den Markt'}` });
           // Kaeufer fuer die Auswahl „automatisch: …“ (Kevin-Meldung: stand „nicht erkannt“, obwohl der Verlauf ihn kennt).
@@ -3248,6 +3274,11 @@ app.get('/api/rule-accounting/:day', ruleAccountingRoute = async (req, res) => {
           // Spieltag zaehlt; von Hand gesetzte Haken (state manual) bleiben unberuehrt.
           if(Date.parse(sale.dt)>win.end+14*864e5||t.check?.state==='manual')continue;
           const viaLog=to=>`laut Transfer-Verlauf an ${to||'den Markt'}`;
+          if(t.passOn){ // samt Strafe weitergeben: an einen Manager, nicht an den Markt
+            if(buyerName&&String(buyer?.i)!==String(t.managerId)){t.check={state:'done',note:viaLog(buyerName)};t.to=[{managerId:buyer?String(buyer.i):null,manager:buyerName,playerName:sale.pn||playerNames.get(String(pid))||null}];}
+            else{t.check={state:'unknown',note:'laut Transfer-Verlauf an den Markt verkauft statt weitergegeben'};delete t.to;}
+            continue;
+          }
           if(t.rule==='TL'||t.rule==='AH'){
             t.check={state:'done',note:buyerName?viaLog(buyerName):'laut Transfer-Verlauf an den Markt verkauft'};
             if(buyerName&&String(buyer?.i)!==String(t.managerId))t.to=[{managerId:buyer?String(buyer.i):null,manager:buyerName,playerName:sale.pn||playerNames.get(String(pid))||null}];

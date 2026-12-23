@@ -17,10 +17,10 @@ export function bumsCounts(d, checks) {
     const tgt = checks?.[t.key]?.target || null, pk = todoPick(t), pl = todoPlayer(t);
     let to = (t.to || []).map(r => ({ ...r, playerName: pk === 'dd' && tgt ? tgt : r.playerName }));
     if (pk === 'to' && tgt) to = tgt === 'Markt' ? [] : [{ managerId: null, manager: tgt, playerName: pl }];
-    const to0 = to[0], moved = to0?.playerName && ['DD', 'AH', 'RK', 'BN', 'TL', 'UM'].includes(t.rule) ? `${t.rule === 'AH' || t.rule === 'TL' ? 'verkauft' : 'gibt'} ${to0.playerName} an ${to.map(r => r.manager).join(', ')}` : pk === 'to' && tgt === 'Markt' ? `verkauft ${pl || 'den Spieler'} an den Markt` : null;
+    const to0 = to[0], moved = to0?.playerName && ['DD', 'AH', 'RK', 'BN', 'TL', 'UM'].includes(t.rule) ? `${t.rule === 'AH' || t.rule === 'TL' && !t.passOn ? 'verkauft' : 'gibt'} ${to0.playerName} an ${to.map(r => r.manager).join(', ')}` : pk === 'to' && tgt === 'Markt' ? `verkauft ${pl || 'den Spieler'} an den Markt` : null;
     const mmTo = t.rule === 'MM' ? tgt : null;
     add(t.managerId, t.manager, t.rule, 'o', t.rule === 'MM' ? (mmTo ? `verteilt MM an ${mmTo}` : 'verteilt MM') : (moved || t.text));
-    if (t.rule !== 'TL') for (const r of to) add(r.managerId, r.manager, t.rule, 'i', `${recvVerb(t.rule)} ${r.playerName || 'einen Spieler'} von ${t.manager}`);
+    if (t.rule !== 'TL' || t.passOn) for (const r of to) add(r.managerId, r.manager, t.rule, 'i', `${recvVerb(t.rule)} ${r.playerName || 'einen Spieler'} von ${t.manager}`);
     if (mmTo) add(null, mmTo, 'MM', 'i', `bekommt MM von ${t.manager}: einen Spieler weniger aufstellen`);
   }
   for (const u of (d.autoEvents?.error ? [] : (d.autoEvents?.unclear || []))) {
