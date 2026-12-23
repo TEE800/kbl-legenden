@@ -1562,7 +1562,8 @@ function centerTodoHtml(){
   if(t.rule==='EZ'){const c=(d.conflicts||[]).find(x=>String(x.playerId)===String(pid));
    if(c)out.push(...(c.details||[]).map(x=>`${safe(x.rule)}: ${safe(x.reason)}`));
    out.push('Mehrere von RK, BN und UM treffen denselben Spieler. Sein Manager entscheidet selbst, an wen er ihn abgibt.');}
-  if(t.rule==='TL')out.push('Teamlimit 1: Wer in der BumsParade einen Spieler bekommt, verkauft seinen bisherigen Spieler desselben Vereins (Markt oder Manager). Kam auch der durch diese BumsParade, gibt er ihn stattdessen samt Strafe an einen Manager seiner Wahl weiter.');
+  if(t.passOn)out.push(`Beide Spieler kamen durch diese BumsParade. Der zuerst bekommene wird darum nicht verkauft, sondern samt Strafe an einen Manager nach Wahl weitergegeben${['RK','BN','UM','EZ'].includes(t.passOn.rule)?'. Der neue Manager muss ihn am nächsten Spieltag aufstellen':''}.`);
+  else if(t.rule==='TL')out.push('Teamlimit 1: Wer in der BumsParade einen Spieler bekommt, verkauft seinen bisherigen Spieler desselben Vereins (Markt oder Manager). Kam auch der durch diese BumsParade, gibt er ihn stattdessen samt Strafe an einen Manager seiner Wahl weiter.');
   return out.length?`<details class="center-more"><summary>${safe(RULE[t.rule]||t.rule)} · Details</summary>${out.map(x=>`<p>${x}</p>`).join('')}</details>`:'';};
  // Magic Miyoshi: Auswahl, wen der Manager bestimmt hat.
  const lastDay=historyData.filter(h=>h.status==='finished').at(-1);
@@ -1595,7 +1596,7 @@ function centerTodoHtml(){
    :auto?`<span class="center-state ok">✓ erledigt</span> <span class="muted tiny">${safe(t.check.note)}</span>`
    :manual?`<span class="center-state ok">✓ von Hand abgehakt</span>${t.check?.state&&t.check.state!=='manual'?` <span class="muted tiny">BumsKI sieht: ${safe(t.check.note)}</span>`:''}`
    :`<span class="center-state ${cls}">${label}</span> <span class="muted tiny">${safe(t.check?.note||'')}</span>`;
-  const opts=t.options?.length?`<span class="center-options">${t.options.map(o=>`<span class="center-option${o.moved?' moved':''}"${o.uncertain?` title="Noch nicht sicher: ${safe(o.uncertain)}"`:''}>${o.moved?'✓ ':''}${o.uncertain?'? ':''}${safe(o.name)} <small>${fmt(o.points)} Pkt.${o.uncertain?' · unsicher':''}${o.clash?` · Letzter müsste ${safe(o.clash)} abgeben`:''}</small></span>`).join('')}</span>`:'';
+  const opts=t.options?.length?`<span class="center-options">${t.options.map(o=>`<span class="center-option${o.moved?' moved':''}"${o.uncertain?` title="Noch nicht sicher: ${safe(o.uncertain)}"`:''}>${o.moved?'✓ ':''}${o.uncertain?'? ':''}${safe(o.name)} <small>${fmt(o.points)} Pkt.${o.uncertain?' · unsicher':''}${o.clash?` · Letzter müsste ${safe(o.clash)} ${o.clashPass?'samt Strafe weitergeben':'abgeben'}`:''}</small></span>`).join('')}</span>`:'';
   return {key:t.key,mid:t.managerId,manager:t.manager,todo:true,finished,html:`<li class="${finished?'center-done':''}"><label class="center-check" title="${auto?'Von der BumsKI als erledigt erkannt':'Abhaken, wenn erledigt'}"><input type="checkbox" data-todo-key="${safe(t.key)}" ${finished?'checked':''} ${auto||ro?'disabled':''}></label><span class="center-rule" title="${safe(RULE[t.rule]||'')}">${safe(t.rule)}</span><span class="center-text"><span>${safe(t.text)}</span><span class="center-status">${status}</span>${saleInfo(t,finished)}${mvInfo(t)}${anyPick(t)}${opts}${detail(t)}${ro?'':`<button type="button" class="ghost center-remove" data-todo-remove="${safe(t.key)}" title="Falls die BumsKI hier falsch gerechnet hat">✕ Strafe entfernen</button>`}</span></li>`};
  });
  // Wer bei UM, DD, RK, BN oder AH einen Spieler bekommt, ist ebenfalls betroffen (zählt als Bumsung). Käufer eines TL-Spielers nicht.
@@ -1603,7 +1604,8 @@ function centerTodoHtml(){
  for(const t of todos){if(gone(t))continue;const g=checks[t.key]?.target,k=todoPick(t);let to=(t.to||[]).map(r=>({...r,playerName:k==='dd'&&g?g:r.playerName}));
   if(k==='to'&&g)to=g==='Markt'?[]:[{managerId:midOf(g),manager:g,playerName:todoPlayer(t)}];
   // TL nur in erster Ebene (Kevin-Vorgabe): Wer den Teamlimit-Spieler kauft, gehört nicht zur BumsParade.
-  if(t.rule==='TL')continue;
+  // Ausnahme: samt Strafe weitergegeben (passOn), dann ist der neue Manager selbst betroffen.
+  if(t.rule==='TL'&&!t.passOn)continue;
   for(const r of to){const giver=rows.find(x=>x.key===t.key);
   rows.push({mid:r.managerId,manager:r.manager,todo:false,receive:true,html:`<li class="center-info${giver?.finished?' center-done':''}"><span class="center-check"></span><span class="center-rule" title="${safe(RULE[t.rule]||'')}">${safe(t.rule)}</span><span class="center-text"><span>${recvVerb(t.rule)} ${r.playerName?safe(r.playerName):'einen Spieler'} von ${safe(t.manager)}</span><span class="center-status">${giver?.finished?'<span class="center-state ok">✓ angekommen</span>':'<span class="center-state">wartet auf Abgabe</span>'}</span></span></li>`});}}
  // Magic Miyoshi: Der bestimmte Manager ist ebenfalls betroffen.
@@ -1866,10 +1868,10 @@ function bumsCounts(d,checks){
   const tgt=checks?.[t.key]?.target||null,pk=todoPick(t),pl=todoPlayer(t);
   let to=(t.to||[]).map(r=>({...r,playerName:pk==='dd'&&tgt?tgt:r.playerName}));
   if(pk==='to'&&tgt)to=tgt==='Markt'?[]:[{managerId:null,manager:tgt,playerName:pl}];
-  const to0=to[0],moved=to0?.playerName&&['DD','AH','RK','BN','TL','UM'].includes(t.rule)?`${t.rule==='AH'||t.rule==='TL'?'verkauft':'gibt'} ${to0.playerName} an ${to.map(r=>r.manager).join(', ')}`:pk==='to'&&tgt==='Markt'?`verkauft ${pl||'den Spieler'} an den Markt`:null;
+  const to0=to[0],moved=to0?.playerName&&['DD','AH','RK','BN','TL','UM'].includes(t.rule)?`${t.rule==='AH'||t.rule==='TL'&&!t.passOn?'verkauft':'gibt'} ${to0.playerName} an ${to.map(r=>r.manager).join(', ')}`:pk==='to'&&tgt==='Markt'?`verkauft ${pl||'den Spieler'} an den Markt`:null;
   const mmTo=t.rule==='MM'?tgt:null;
   add(t.managerId,t.manager,t.rule,'o',t.rule==='MM'?(mmTo?`verteilt MM an ${mmTo}`:'verteilt MM · Empfänger noch in der BumsParade auswählen'):(moved||t.text));
-  if(t.rule!=='TL')for(const r of to)add(r.managerId,r.manager,t.rule,'i',`${recvVerb(t.rule)} ${r.playerName||'einen Spieler'} von ${t.manager}`);
+  if(t.rule!=='TL'||t.passOn)for(const r of to)add(r.managerId,r.manager,t.rule,'i',`${recvVerb(t.rule)} ${r.playerName||'einen Spieler'} von ${t.manager}`);
   if(mmTo)add(null,mmTo,'MM','i',`bekommt MM von ${t.manager}: einen Spieler weniger aufstellen`);}
  for(const u of (d.autoEvents?.error?[]:(d.autoEvents?.unclear||[]))){const g=checks?.[unclearKey(u)]?.target,pn=u.playerName||'den Spieler';
   if(g==='Entfällt')continue;
