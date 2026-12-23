@@ -1562,7 +1562,7 @@ function centerTodoHtml(){
   if(t.rule==='EZ'){const c=(d.conflicts||[]).find(x=>String(x.playerId)===String(pid));
    if(c)out.push(...(c.details||[]).map(x=>`${safe(x.rule)}: ${safe(x.reason)}`));
    out.push('Mehrere von RK, BN und UM treffen denselben Spieler. Sein Manager entscheidet selbst, an wen er ihn abgibt.');}
-  if(t.rule==='TL')out.push('Teamlimit 1: Wer in der BumsParade einen Spieler bekommt, verkauft seinen bisherigen Spieler desselben Vereins (Markt oder Manager).');
+  if(t.rule==='TL')out.push('Teamlimit 1: Wer in der BumsParade einen Spieler bekommt, verkauft seinen bisherigen Spieler desselben Vereins (Markt oder Manager). Kam auch der durch diese BumsParade, gibt er ihn stattdessen samt Strafe an einen Manager seiner Wahl weiter.');
   return out.length?`<details class="center-more"><summary>${safe(RULE[t.rule]||t.rule)} · Details</summary>${out.map(x=>`<p>${x}</p>`).join('')}</details>`:'';};
  // Magic Miyoshi: Auswahl, wen der Manager bestimmt hat.
  const lastDay=historyData.filter(h=>h.status==='finished').at(-1);
