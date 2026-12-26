@@ -3230,7 +3230,7 @@
  },
  "schluessel": {
   "ok": false,
-  "geprueft": "2026-12-25",
+  "geprueft": "2026-12-26",
   "fehler": "401 authentication_error"
  }
 }
