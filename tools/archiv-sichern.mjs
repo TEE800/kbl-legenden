@@ -18,7 +18,7 @@ const ROOT = process.cwd(), SITE = path.join(ROOT, 'site'), DATA = path.join(SIT
 const ARCH = path.join(SITE, 'archiv'), INDEX = path.join(ARCH, 'index.json');
 const RAW = ['kbl-bumsungen.json', 'kbl-todo-checks.json', 'kbl-lineup-snapshots.json', 'kbl-points-overview.json', 'kbl-berichte.json',
   'kbl-mvp-tipps.json', 'kbl-mvp-verlauf.json', 'kbl-npc-jokers.json', 'kbl-arena.json', 'kbl-arena-points.json', 'kbl-marktwerte.json',
-  'kbl-tabellen.json', 'kbl-tippregel-ausschluss.json', 'kbl-dfl-card-snapshots.json', 'kbl-dfb-suspension-history.json'];
+  'kbl-tabellen.json', 'kbl-tippregel-ausschluss.json', 'kbl-dfl-card-snapshots.json', 'kbl-dfb-suspension-history.json', 'kbl-sperren.json', 'kbl-sperren-kickbase.json'];
 const EXCLUDED = '3783040';   // T1000
 
 const read = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };

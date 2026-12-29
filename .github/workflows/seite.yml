@@ -39,7 +39,7 @@ on:
         default: 'false'
   push:                      # nach Programm-Aenderungen gleich neu bauen, voll (sonst bleiben beendete Spieltage bis 6:07 auf altem Stand)
     branches: [main]
-    paths: ['public/**', 'server.js', 'challenges.js', 'event-types-de.js', 'tools/export-static.mjs', 'tools/spieltagsbericht.mjs', 'tools/kickbase-bremse.mjs', 'tools/kinn-linien.mjs', 'tools/png.mjs', 'tools/archiv-sichern.mjs', 'tools/halbserien.mjs', 'tools/bums-zaehlen.mjs', 'tools/alltime.mjs', 'alltime/**', 'kbl-pc-start.json']
+    paths: ['public/**', 'server.js', 'challenges.js', 'event-types-de.js', 'tools/export-static.mjs', 'tools/spieltagsbericht.mjs', 'tools/kickbase-bremse.mjs', 'tools/kinn-linien.mjs', 'tools/png.mjs', 'tools/archiv-sichern.mjs', 'tools/sperren.mjs', 'tools/halbserien.mjs', 'tools/bums-zaehlen.mjs', 'tools/alltime.mjs', 'alltime/**', 'kbl-pc-start.json']
 permissions:
   contents: write
   pages: write
@@ -125,6 +125,11 @@ jobs:
           node tools/kinn-linien.mjs --pruefen && exit 0
           npm i --no-save --no-package-lock --no-audit --no-fund @vladmandic/face-api@1.7.15 @tensorflow/tfjs@4.22.0 @tensorflow/tfjs-backend-wasm@4.22.0
           node tools/kinn-linien.mjs
+      # Laenge der Sperren (DFB) fuer die Regel RK: laenger Gesperrte werden nach jedem Spieltag weitergegeben (Kevin 29.12.).
+      - name: Sperren vom DFB
+        if: steps.gate.outputs.aktiv == 'true'
+        continue-on-error: true
+        run: node tools/sperren.mjs
       # Der Voll-Lauf nach einem Programm-Push wird oft abgebrochen, weil ein wartender Live-Lauf ihn in der Warteschlange ersetzt
       # (concurrency, 1.11.: Koch blieb an ST 8 auf 0). Darum merkt sich jeder Voll-Lauf den Programmstand (Hash der Dateien);
       # weicht er ab, laeuft auch ein Live-Lauf einmal voll.
