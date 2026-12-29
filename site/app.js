@@ -1015,7 +1015,7 @@ async function luData(day){
  return {players,pts};
 }
 // Gesperrte Spieler (Kevin-Wunsch 31.10.): RK-Fälle aus der BumsParade des Vorspieltags (Rot, Gelb-Rot, 5. Gelbe),
-// ohne entfernte Strafen. Nur der Vorspieltag, wie lange eine Rote Karte sperrt, weiß die BumsKI nicht.
+// ohne entfernte Strafen. Läuft eine Sperre länger, steht der Spieler dort nach jedem Spieltag wieder (Server: sperrenWeiter).
 const luBanCache=new Map();
 function luBans(day){
  const prev=day-1;if(prev<1)return Promise.resolve(null);
@@ -1036,7 +1036,7 @@ async function luBansRender(day){
  const names=new Map(snapshotState.managers.map(m=>[String(m.id),m.name]));
  const items=[...b.map.values()].map(x=>{const by=snapshotState.saved.filter(s=>(s.playerIds||[]).map(String).includes(x.id)).map(s=>{const n=names.get(String(s.managerId))||String(s.managerId);return mgrLink(n,mgrName(n,'',s.managerId));});
   return `<li><b>🟥 ${escapeHtml(x.name)}</b> <span class="muted">· ${escapeHtml(x.reason)}${x.from?` · bisher ${mgrLink(x.from,mgrName(x.from))}`:''}${x.to?` → ${x.to==='Markt'?'Markt':mgrLink(x.to,mgrName(x.to))}`:''}</span><br><span class="tiny">${by.length?`Aufgestellt von ${by.join(', ')}`:snapshotState.saved.length?'In keiner gespeicherten Startelf':'Noch keine Startelfen gespeichert'}</span></li>`;});
- box.innerHTML=`<details class="acc-group lu-bans"><summary>🟥 Gesperrte Spieler <span class="pts-sub">BumsParade Spieltag ${b.day} · ${b.map.size}</span></summary><div class="acc-sub"><p class="muted tiny" style="margin:0 0 8px">Spieler mit Sperre (RK) aus der BumsParade von Spieltag ${b.day}. Wie viele Spiele eine Rote Karte sperrt, zeigt Kickbase nicht; gezählt wird nur der Spieltag danach.</p><ul class="lu-ban-list">${items.join('')}</ul></div></details>`;
+ box.innerHTML=`<details class="acc-group lu-bans"><summary>🟥 Gesperrte Spieler <span class="pts-sub">BumsParade Spieltag ${b.day} · ${b.map.size}</span></summary><div class="acc-sub"><p class="muted tiny" style="margin:0 0 8px">Spieler mit Sperre (RK) aus der BumsParade von Spieltag ${b.day}. Wer länger gesperrt ist, bleibt hier stehen, bis die Sperre abgelaufen ist.</p><ul class="lu-ban-list">${items.join('')}</ul></div></details>`;
 }
 function luPitchHtml(s,players,pts,bans){
  const K=window.kblToon,ids=(s.playerIds||[]).map(String);
@@ -1558,7 +1558,7 @@ function centerTodoHtml(){
    if(mv&&!mv.reliable)out.push('<span class="error">Nicht alle Spielerdaten waren abrufbar, der MVP ist unsicher.</span>');
    if(mv?.top?.length)out.push(`Die besten fünf: ${mv.top.map(x=>`${safe(x.name)} ${fmt(x.points)}`).join(' · ')}`);}
   if(['RK','BN','UM'].includes(t.rule)){const x=(ae?.actions||[]).find(x=>x.rule===t.rule&&same(x,mid,pid));
-   if(x){out.push(`Grund: ${safe(x.reason)}.`);if(x.rule==='UM'&&x.recipient)out.push(`Empfänger: <strong>${safe(x.recipient)}</strong>.`);out.push(safe(x.action)+'.');}}
+   if(x){out.push(`Grund: ${safe(x.reason)}.`);if(x.rule==='UM'&&x.recipient)out.push(`Empfänger: <strong>${safe(x.recipient)}</strong>.`);out.push(safe(x.action)+'.');if(x.sperre?.weiter)out.push('Länger als ein Spiel gesperrt: Er wird nach jedem Spieltag weitergegeben, bis die Sperre abgelaufen ist. Jede Weitergabe ist eine neue Bumsung.');}}
   if(t.rule==='EZ'){const c=(d.conflicts||[]).find(x=>String(x.playerId)===String(pid));
    if(c)out.push(...(c.details||[]).map(x=>`${safe(x.rule)}: ${safe(x.reason)}`));
    out.push('Mehrere von RK, BN und UM treffen denselben Spieler. Sein Manager entscheidet selbst, an wen er ihn abgibt.');}
@@ -1597,7 +1597,7 @@ function centerTodoHtml(){
    :manual?`<span class="center-state ok">✓ von Hand abgehakt</span>${t.check?.state&&t.check.state!=='manual'?` <span class="muted tiny">BumsKI sieht: ${safe(t.check.note)}</span>`:''}`
    :`<span class="center-state ${cls}">${label}</span> <span class="muted tiny">${safe(t.check?.note||'')}</span>`;
   const opts=t.options?.length?`<span class="center-options">${t.options.map(o=>`<span class="center-option${o.moved?' moved':''}"${o.uncertain?` title="Noch nicht sicher: ${safe(o.uncertain)}"`:''}>${o.moved?'✓ ':''}${o.uncertain?'? ':''}${safe(o.name)} <small>${fmt(o.points)} Pkt.${o.uncertain?' · unsicher':''}${o.clash?` · Letzter müsste ${safe(o.clash)} ${o.clashPass?'samt Strafe weitergeben':'abgeben'}`:''}</small></span>`).join('')}</span>`:'';
-  return {key:t.key,mid:t.managerId,manager:t.manager,todo:true,finished,html:`<li class="${finished?'center-done':''}"><label class="center-check" title="${auto?'Von der BumsKI als erledigt erkannt':'Abhaken, wenn erledigt'}"><input type="checkbox" data-todo-key="${safe(t.key)}" ${finished?'checked':''} ${auto||ro?'disabled':''}></label><span class="center-rule" title="${safe(RULE[t.rule]||'')}">${safe(t.rule)}</span><span class="center-text"><span>${safe(t.text)}</span><span class="center-status">${status}</span>${saleInfo(t,finished)}${mvInfo(t)}${anyPick(t)}${opts}${detail(t)}${ro?'':`<button type="button" class="ghost center-remove" data-todo-remove="${safe(t.key)}" title="Falls die BumsKI hier falsch gerechnet hat">✕ Strafe entfernen</button>`}</span></li>`};
+  return {key:t.key,mid:t.managerId,manager:t.manager,todo:true,finished,html:`<li class="${finished?'center-done':''}"><label class="center-check" title="${auto?'Von der BumsKI als erledigt erkannt':'Abhaken, wenn erledigt'}"><input type="checkbox" data-todo-key="${safe(t.key)}" ${finished?'checked':''} ${auto||ro?'disabled':''}></label><span class="center-rule" title="${safe(RULE[t.rule]||'')}">${safe(t.rule)}</span><span class="center-text"><span>${safe(t.text)}</span>${t.sperre&&!t.sperre.weiter&&t.sperre.rest>1?`<span class="center-sale">🔁 ${t.sperre.spiele} Spiele Sperre: wird nach jedem Spieltag weitergegeben</span>`:t.sperre?.weiter?`<span class="center-sale">🔁 neue Bumsung, Rote Karte an Spieltag ${safe(t.sperre.seit)}${t.sperre.rest===1?' · der Nächste darf ihn danach behalten':''}</span>`:''}<span class="center-status">${status}</span>${saleInfo(t,finished)}${mvInfo(t)}${anyPick(t)}${opts}${detail(t)}${ro?'':`<button type="button" class="ghost center-remove" data-todo-remove="${safe(t.key)}" title="Falls die BumsKI hier falsch gerechnet hat">✕ Strafe entfernen</button>`}</span></li>`};
  });
  // Wer bei UM, DD, RK, BN oder AH einen Spieler bekommt, ist ebenfalls betroffen (zählt als Bumsung). Käufer eines TL-Spielers nicht.
  const midOf=n=>[...(d.plausibility||[])].find(p=>p.manager===n)?.managerId||null;

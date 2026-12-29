@@ -347,7 +347,7 @@
    if(c.rule==='DD'){if(g)out.push([`**${g}** von **${c.from}** bekommen`,done]);else out.push([`Bei **${c.from}** einen Spieler **aussuchen**: ${opts}`,done]);
     for(const o of c.options||[])if(o.clash&&(!g||g===o.name))out.push([`Teamlimit: Nimmst du **${o.name}**, musst du **${o.clash}** ${o.clashPass?'samt Strafe an einen Manager deiner Wahl weitergeben':'verkaufen'}`,false]);}
    else if(c.rule==='MM')out.push([`Am nächsten Spieltag **einen Spieler weniger** aufstellen`,false]);
-   else if(['RK','BN','UM','EZ'].includes(t.passOn?.rule||c.rule))out.push([`**${pl}** am nächsten Spieltag **aufstellen** (Aufstellpflicht)`,false]);
+   else if(['RK','BN','UM','EZ'].includes(t.passOn?.rule||c.rule))out.push([`**${pl}** am nächsten Spieltag **aufstellen** (Aufstellpflicht)${t.sperre?.rest>1?' und danach **weitergeben**, er ist dann noch gesperrt':''}`,false]);
    return out;}
   const to=g&&g!=='Markt'?g:null;
   switch(c.rule){

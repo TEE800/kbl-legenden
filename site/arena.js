@@ -50,7 +50,7 @@
  // Gesperrte und nicht eingesetzte Spieler (Kevin-Wunsch 1.11.): zählen nicht als „kommen noch“.
  // Gesperrt = RK aus der BumsParade des Vorspieltags (gleiche Quelle wie in den Aufstellungen, window.kblLuBans).
  // Nicht eingesetzt = keine Punkte, obwohl das Spiel seines Vereins schon angepfiffen ist (Anstoß aus der Ligenübersicht
- // oder ein Mitspieler desselben Vereins hat schon Punkte). Nur der Spieltag danach, wie lange Rot sperrt, liefert Kickbase nicht.
+ // oder ein Mitspieler desselben Vereins hat schon Punkte). Längere Sperren stehen dort nach jedem Spieltag wieder.
  const extra=new Map();
  function loadExtra(day){
   if(extra.has(day))return;extra.set(day,{bans:null,kicks:null});
