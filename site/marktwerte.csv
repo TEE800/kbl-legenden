@@ -316,7 +316,7 @@
 315;Campbell;Elversberg;Mittelfeld;1659083;-98368;-575578;-2889364;10504848;500000;frei
 316;Ogundu;Augsburg;Sturm;1651822;271332;1151822;-1302186;6364121;0;Hansaaufdie1
 317;Terrier;Leverkusen;Sturm;1635262;266023;1135262;1135262;10579824;500000;frei
-318;Kömür;Augsburg;Mittelfeld;1634272;-36745;-467048;702411;6808468;500000;frei
+318;Kömür;Augsburg;Mittelfeld;1634272;-36745;-467048;702411;6808468;500000;Cello
 319;Trimmel;Union Berlin;Abwehr;1633629;247488;1133629;1133629;8864246;500000;frei
 320;Moerstedt;Hoffenheim;Sturm;1613994;270682;1113994;-1377316;6724423;500000;frei
 321;Schwolow;Mainz;Torwart;1601186;260082;1101186;-590035;8969553;500000;frei
@@ -367,6 +367,109 @@
 366;Thielmann;Köln;Mittelfeld;502689;2689;-275863;2689;9852261;500000;frei
 367;Latte Lath;Union Berlin;Sturm;500954;-48617;-441109;-915973;10777163;0;frei
 368;Bredlow;Stuttgart;Torwart;500883;883;-359345;883;13236116;500000;frei
-369;Dina Ebimbe;Schalke;Mittelfeld;500000;-31265;-759778;-3235815;10004161;500000;frei
-370;Finkgräfe;Leipzig;Abwehr;500000;-44373;-450612;-1394676;7365591;500000;frei
-371;Imeri;Union Berlin;Mittelfeld;500000;-8180;-692850;-3023114;5754066;0;frei
+369;Al Dakhil;Stuttgart;Abwehr;500000;0;0;0;6253473;500000;frei
+370;Amoako;Hamburg;Mittelfeld;500000;0;0;-2021712;6236761;500000;frei
+371;Arrhov;Frankfurt;Mittelfeld;500000;0;0;0;6041472;0;YW7
+372;Awortwie-Grant;Paderborn;Abwehr;500000;0;0;0;1924156;0;frei
+373;Batista Meier;Paderborn;Mittelfeld;500000;0;0;0;7643908;500000;YW7
+374;Bell;Mainz;Abwehr;500000;0;0;0;10126740;500000;Fabio
+375;Ben Seghir;Leverkusen;Mittelfeld;500000;0;0;0;6401415;500000;frei
+376;Blaswich;Leverkusen;Torwart;500000;0;0;0;8110584;500000;frei
+377;Boss;Elversberg;Torwart;500000;0;0;0;5610571;478922;frei
+378;Chandler;Frankfurt;Abwehr;500000;0;0;0;5355212;500000;frei
+379;Condé;Elversberg;Mittelfeld;500000;0;0;0;4973426;500000;frei
+380;Dallinga;Köln;Sturm;500000;0;0;0;10325018;0;frei
+381;Danfa;M'gladbach;Sturm;500000;0;0;0;500000;0;frei
+382;De Cat;Hoffenheim;Mittelfeld;500000;0;0;0;18433513;0;frei
+383;Diehl;Stuttgart;Sturm;500000;0;0;0;1403241;500000;frei
+384;Dina Ebimbe;Schalke;Mittelfeld;500000;-31265;-759778;-3235815;10004161;500000;frei
+385;Drewes;Dortmund;Torwart;500000;0;0;0;500000;500000;frei
+386;Duric;Paderborn;Mittelfeld;500000;0;0;0;5972617;500000;frei
+387;Finkgräfe;Leipzig;Abwehr;500000;-44373;-450612;-1394676;7365591;500000;frei
+388;Fleck;M'gladbach;Mittelfeld;500000;0;0;0;500000;500000;frei
+389;Funk;Stuttgart;Torwart;500000;0;0;0;5131689;500000;frei
+390;Gantenbein;Schalke;Abwehr;500000;0;-34308;0;5728990;0;frei
+391;Gayret;Paderborn;Mittelfeld;500000;0;0;0;1122466;0;frei
+392;Gendrey;Hoffenheim;Abwehr;500000;0;0;0;6765128;500000;Daniel_Niederlande
+393;Grahl;Frankfurt;Torwart;500000;0;0;0;500000;500000;Hasan
+394;Gray;Union Berlin;Sturm;500000;0;0;0;3059462;0;frei
+395;Guiu;Leipzig;Sturm;500000;0;0;0;10533232;0;Daniel_Niederlande
+396;Güther;Union Berlin;Mittelfeld;500000;0;0;0;3576877;0;frei
+397;Herold;M'gladbach;Abwehr;500000;0;0;-2185319;10314413;0;frei
+398;Heskey;Köln;Mittelfeld;500000;0;0;0;10152136;0;Hasan
+399;Hoffmeier;Paderborn;Abwehr;500000;0;0;0;8459326;0;Hasan
+400;Hübers;Köln;Abwehr;500000;0;0;0;6598799;500000;frei
+401;Huth;Freiburg;Torwart;500000;0;0;0;500000;500000;frei
+402;Imeri;Union Berlin;Mittelfeld;500000;-8180;-692850;-3023114;5754066;0;frei
+403;Inácio;Dortmund;Mittelfeld;500000;0;0;0;12008502;500000;frei
+404;Itten;Bremen;Sturm;500000;0;0;0;10798052;500000;frei
+405;Jatta;Hamburg;Mittelfeld;500000;0;0;0;8296921;500000;frei
+406;Jung;Freiburg;Abwehr;500000;0;0;0;4021094;500000;frei
+407;Kawasaki;Mainz;Mittelfeld;500000;0;0;0;6110129;500000;frei
+408;Kinzig;Mainz;Torwart;500000;0;0;0;500000;500000;xDanii
+409;Klaas;Paderborn;Mittelfeld;500000;0;0;0;2704047;0;Cello
+410;Klaus;Union Berlin;Torwart;500000;0;0;0;6059976;500000;YW7
+411;Klostermann;Leipzig;Abwehr;500000;0;0;0;5809782;500000;frei
+412;Köbbing;Köln;Torwart;500000;0;0;0;500000;500000;frei
+413;Kolke;Bremen;Torwart;500000;0;0;0;500000;500000;frei
+414;Koné;Leipzig;Abwehr;500000;0;-666108;-962608;11010928;0;frei
+415;Konoplia;M'gladbach;Abwehr;500000;0;0;0;7856805;0;frei
+416;Kühn;M'gladbach;Mittelfeld;500000;0;0;-95288;7016497;500000;frei
+417;Labrović;Augsburg;Torwart;500000;0;0;0;3095545;500000;frei
+418;Lasme;Schalke;Sturm;500000;0;0;0;500000;500000;Daniel_Niederlande
+419;Le Joncour;Elversberg;Abwehr;500000;0;-473520;-3622419;5505514;0;frei
+420;Lehmann;Elversberg;Torwart;500000;0;0;0;2494842;0;frei
+421;Lemke;Hamburg;Abwehr;500000;0;-550102;-232581;7493330;0;frei
+422;Lenz;Hoffenheim;Mittelfeld;500000;0;0;0;6417159;0;frei
+423;Leopold;M'gladbach;Mittelfeld;500000;0;0;0;14687576;0;frei
+424;Lerma;Dortmund;Mittelfeld;500000;0;0;0;9814220;0;frei
+425;Lippmann;Paderborn;Abwehr;500000;0;0;0;4627781;0;frei
+426;Ljubičić;Union Berlin;Sturm;500000;0;0;0;5707465;500000;frei
+427;Maloney;Mainz;Mittelfeld;500000;0;0;0;4141646;500000;frei
+428;Michel;Paderborn;Sturm;500000;0;0;0;4359487;500000;frei
+429;Mickelson;Elversberg;Abwehr;500000;0;0;0;5247434;0;frei
+430;Millgramm;Paderborn;Sturm;500000;0;0;0;6981209;0;frei
+431;Müller;Schalke;Torwart;500000;0;0;-164855;2501243;500000;frei
+432;Müller;Freiburg;Torwart;500000;0;0;-945183;2088342;500000;frei
+433;Musah;Bremen;Sturm;500000;0;0;0;7798662;500000;frei
+434;Ndiaye;Bremen;Abwehr;500000;0;0;0;3652519;0;YW7
+435;Nguefack;M'gladbach;Mittelfeld;500000;0;0;0;4420259;0;frei
+436;Nsoki;Union Berlin;Abwehr;500000;0;0;0;5227523;500000;Fabio
+437;Oermann;Leverkusen;Abwehr;500000;0;0;0;6292578;500000;frei
+438;Ogbus;Freiburg;Abwehr;500000;0;0;0;6594622;500000;frei
+439;Olschowsky;M'gladbach;Torwart;500000;0;0;0;1041073;500000;frei
+440;Osterhage;Freiburg;Mittelfeld;500000;0;0;-1044965;6489031;500000;frei
+441;Otávio;Frankfurt;Abwehr;500000;0;0;0;10360185;0;frei
+442;Petersson;Hoffenheim;Torwart;500000;0;0;0;500000;500000;frei
+443;Pfeiffer;Elversberg;Sturm;500000;0;0;0;5835517;500000;frei
+444;Philipp;Hoffenheim;Torwart;500000;0;0;0;500000;500000;Cello
+445;Porath;Schalke;Mittelfeld;500000;0;0;0;5791719;500000;frei
+446;Prates;Dortmund;Abwehr;500000;0;0;0;7572815;0;frei
+447;Pruhs;Paderborn;Torwart;500000;0;0;0;4729141;0;Hansaaufdie1
+448;Quetant;Bremen;Sturm;500000;0;0;0;6588955;0;frei
+449;Raab;Union Berlin;Torwart;500000;0;0;0;6310485;500000;frei
+450;Reggiani;Dortmund;Abwehr;500000;0;0;0;10466921;0;frei
+451;Remberg;Hamburg;Mittelfeld;500000;0;0;0;12537509;500000;frei
+452;Ruoppi;Mainz;Mittelfeld;500000;0;0;0;6156866;0;frei
+453;Sakar;Augsburg;Mittelfeld;500000;0;0;0;6453438;500000;frei
+454;Schallenberg;Schalke;Mittelfeld;500000;0;0;0;8389531;500000;YW7
+455;Schlager;Bremen;Torwart;500000;0;0;0;7247571;0;frei
+456;Schmahl;Elversberg;Mittelfeld;500000;0;0;0;5746902;0;frei
+457;Schnellbacher;Elversberg;Sturm;500000;0;0;0;6492208;0;frei
+458;Schubert;Paderborn;Torwart;500000;0;0;0;5532351;500000;frei
+459;Seol;Augsburg;Abwehr;500000;0;-227904;-1676606;4260871;0;frei
+460;Siebeking;Schalke;Torwart;500000;0;0;0;3923114;0;frei
+461;Skov;Union Berlin;Mittelfeld;500000;0;0;0;3968048;500000;frei
+462;Soylu;Bremen;Mittelfeld;500000;0;0;0;6085912;0;frei
+463;Stalmach;Bremen;Mittelfeld;500000;0;0;0;5516258;0;frei
+464;Stark;Bremen;Abwehr;500000;0;0;0;5861685;500000;frei
+465;Stergiou;Stuttgart;Abwehr;500000;0;0;0;5504472;500000;frei
+466;Stöger;M'gladbach;Mittelfeld;500000;0;0;0;10130124;500000;frei
+467;Suso;Augsburg;Mittelfeld;500000;0;0;0;6113781;0;frei
+468;Topp;Bremen;Sturm;500000;0;0;0;4337667;500000;Cello
+469;van den Berg;Köln;Abwehr;500000;0;0;0;7473712;500000;frei
+470;Waldschmidt;Köln;Mittelfeld;500000;0;0;0;6087517;500000;frei
+471;Wisbereit;Augsburg;Torwart;500000;0;0;0;500000;0;frei
+472;Yamamoto;Freiburg;Mittelfeld;500000;0;0;0;10392166;0;Stammler9
+473;Yilmaz;Freiburg;Abwehr;500000;0;0;0;10298349;500000;frei
+474;Zingerle;Leipzig;Torwart;500000;0;0;0;500000;500000;frei
