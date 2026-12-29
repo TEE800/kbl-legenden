@@ -2518,6 +2518,7 @@ async function detectAutoEvents({ token, day, lineupPlayers, ownerOf, getCenter:
 // abgelaufen ist: N Spiele Sperre = N Weitergaben (die erste direkt nach der Karte), jede ist eine neue Bumsung (RK). Der Letzte behält ihn.
 // Länge der Sperre: DFB-Liste (kbl-sperren.json, tools/sperren.mjs), sonst Kickbase-Status 8 nach dem Spieltag
 // (kbl-sperren-kickbase.json, gemerkt aus den Kadern), sonst "bitte prüfen" (nie raten). Gelb-Rot und 5. Gelbe sperren immer ein Spiel.
+// Gilt für alle Sperren (Kevin 29.12.: "für alle sperren"), auch ohne Karte (nachträglich, Doping u. Ä.): sperreSonst.
 const SPERRE_AB=15; // erster Spieltag, nach dem weitergegeben wird (Rückrunde 2026/27)
 const SPERREN_FILE=path.join(process.cwd(),'kbl-sperren.json'),SPERREN_KB_FILE=path.join(process.cwd(),'kbl-sperren-kickbase.json');
 const readJsonOr=(f,d)=>{try{return JSON.parse(fs.readFileSync(f,'utf8'));}catch{return d;}};
@@ -2525,7 +2526,7 @@ const normName=x=>String(x||'').toLowerCase().replace(/ß/g,'ss').replace(/ø/g,
 // Kickbase-Name (meist der Nachname) steht als ganze Wortfolge im DFB-Namen; Initialen ("K. Müller") zählen als Wortanfang.
 function sameDfbName(kb,dfb){const w=normName(kb).split(' ').filter(Boolean),d=normName(dfb).split(' ');return w.length>0&&w.some(x=>x.length>1)&&w.every(x=>x.length>1?d.includes(x):d.some(y=>y.startsWith(x)));}
 const VEREIN_FUELL=new Set(['fc','sc','sv','vfb','vfl','tsg','borussia','eintracht','bayer','1','04','05','07','96','09','der','rb']);
-const sameDfbClub=(kb,dfb)=>{const d=normName(dfb).replace('monchengladbach','gladbach').split(' ');return normName(kb).replace('monchengladbach','gladbach').split(' ').some(x=>!VEREIN_FUELL.has(x)&&x.length>2&&(d.includes(x)||(x==='gladbach'&&d.includes('gladbach'))));};
+const sameDfbClub=(kb,dfb)=>{const d=normName(dfb).replace('monchengladbach','gladbach').split(' ');return normName(kb).replace('monchengladbach','gladbach').split(' ').some(x=>!VEREIN_FUELL.has(x)&&x.length>2&&d.some(y=>y===x||(x.length>4&&y.startsWith(x))));};
 const berlinDay=ms=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date(ms));
 // Letzter Spieltag, an dem der Spieler nach der Roten Karte von Spieltag seit gesperrt ist: {bis, spiele} oder null (unbekannt).
 async function sperreBis(name,team,seit){
@@ -2539,24 +2540,59 @@ async function sperreBis(name,team,seit){
   let last=seit;for(let d=seit+1;d<=34;d++){const x=await dayWindow(d);if(!x||berlinDay(x.end)>u.stand)break;last=d;}
   return {bis:last+u.noch,spiele:last+u.noch-seit};
 }
+// Sperren ohne Rote Karte aus der DFB-Liste (nachträglich, Doping, ... auch Gelb-Rot mit mehr als einem Spiel). Name und Verein müssen passen.
+const sperreOhneRot=u=>!/^rote karte/i.test(u.grund||'')&&!(/gelb/i.test(u.grund||'')&&(u.spiele||u.noch||1)===1);
+// Muss der Spieler nach Spieltag day weitergegeben werden? {start, bis, spiele, grund, bisDatum} oder null. start = Spieltag der ersten
+// Weitergabe: der letzte vor der Sperre, wenn sie bis zur BumsParade (Tag nach dem Spieltag) bekannt war, sonst der nächste.
+async function sperreSonst(name,team,day){
+  const c=(readJsonOr(SPERREN_FILE,{}).urteile||[]).filter(u=>sperreOhneRot(u)&&sameDfbName(name,u.name)&&team&&sameDfbClub(team,u.verein));
+  if(new Set(c.map(u=>u.name)).size!==1)return null;
+  const ab=async date=>{for(let d=1;d<=34;d++){const w=await dayWindow(d);if(w&&berlinDay(w.first)>=date)return d;}return null;};
+  for(const u of c){
+    const f=await ab(u.erst);if(!f)continue;
+    const vor=f>1?await dayWindow(f-1):null,start=vor&&u.erst<=berlinDay(vor.end+864e5)?f-1:f;
+    if(day<start)continue;
+    const base={start,first:f,grund:u.grund||'Sperre'};
+    if(u.spiele||u.noch){const b=u.spiele?f:await ab(u.stand);if(!b)continue;const bis=b-1+(u.spiele||u.noch);if(bis>day)return {...base,bis,spiele:bis-f+1};continue;}
+    if(u.bisDatum){const n=await dayWindow(day+1);if(n&&berlinDay(n.first)<=u.bisDatum)return {...base,bis:null,spiele:null,bisDatum:u.bisDatum};continue;}
+    const w=await dayWindow(day);if(u.aktiv||(w&&u.stand>=berlinDay(w.end)))return {...base,bis:null,spiele:null};
+  }
+  return null;
+}
 const spieleTxt=n=>`${n} ${n===1?'Spiel':'Spiele'}`;
 // players: [{managerId, manager, playerId, playerName, team, perf}]. Liefert neue RK-Fälle (actions) und Ungeklärtes (unclear) für Spieltag day.
-async function sperrenWeiter(day,players){
+// schon = Spieler, die an diesem Spieltag schon eine RK haben; bank = nicht aufgestellt, aber nach dem Vorspieltag bekommen.
+async function sperrenWeiter(day,players,schon=new Set()){
   const actions=[],unclear=[];if(day<SPERRE_AB)return {actions,unclear};
+  const danach=(rest,offen)=>rest===1?' und darf ihn danach behalten':rest>1||offen?' und gibt ihn danach wieder weiter, solange er gesperrt ist':'';
   for(const lp of players){
-    const recs=seasonEntries(lp.perf,CURRENT_SEASON),red=recs.filter(r=>Number(r.day)<day&&Number(r.day)>=SPERRE_AB-1&&Array.isArray(r.k)&&r.k.map(Number).includes(6)).map(r=>Number(r.day)).sort((a,b)=>b-a)[0];
-    if(!red)continue;
-    // Seitdem wieder gespielt (auch an diesem Spieltag): Sperre vorbei oder aufgehoben.
-    if(recs.some(r=>Number(r.day)>red&&Number(r.day)<=day&&parseInt(String(r.mp??''),10)>0))continue;
-    const base={managerId:lp.managerId,manager:lp.manager,playerId:lp.playerId,playerName:lp.playerName,rule:'RK'};
-    let s=null;try{s=await sperreBis(lp.playerName,lp.team,red);}catch{}
+    if(schon.has(String(lp.playerId)))continue;
+    const recs=seasonEntries(lp.perf,CURRENT_SEASON),base={managerId:lp.managerId,manager:lp.manager,playerId:lp.playerId,playerName:lp.playerName,rule:'RK'};
+    const gespielt=(ab,bis)=>recs.some(r=>Number(r.day)>=ab&&Number(r.day)<=bis&&parseInt(String(r.mp??''),10)>0);
+    const rotAn=recs.filter(r=>Number(r.day)<=day&&Array.isArray(r.k)&&r.k.map(Number).includes(6)).map(r=>Number(r.day)).sort((a,b)=>b-a),red=rotAn.find(d=>d<day);
     const kb=readJsonOr(SPERREN_KB_FILE,{})[day]?.[lp.playerId];
-    if(s?s.bis<=day:kb!==undefined&&kb!==8)continue;
-    if(!s&&kb===undefined){unclear.push({...base,reason:`Rote Karte an Spieltag ${red}, die Länge der Sperre ist nicht bekannt. Ist er am nächsten Spieltag noch gesperrt, wird er erneut weitergegeben, sonst „Entfällt“ wählen`});continue;}
-    const rest=s?s.bis-day:null;
-    actions.push({...base,sperre:{seit:red,spiele:s?.spiele??null,rest,weiter:true},
-      reason:`Sperre läuft weiter: Rote Karte an Spieltag ${red}${s?`, ${spieleTxt(s.spiele)} Sperre, noch ${spieleTxt(rest)}`:', laut Kickbase weiter gesperrt'}`,
-      action:`Erneut an einen beliebigen Mitmanager abgeben; Empfänger stellt ihn am nächsten Spieltag auf${rest===1?' und darf ihn danach behalten':rest>1?' und gibt ihn danach wieder weiter':''}`});
+    // Seit der Roten Karte wieder gespielt (auch an diesem Spieltag): Sperre vorbei oder aufgehoben.
+    if(red&&!gespielt(red+1,day)){
+      let s=null;try{s=await sperreBis(lp.playerName,lp.team,red);}catch{}
+      if(s?s.bis>day:kb===8){
+        const rest=s?s.bis-day:null;
+        actions.push({...base,sperre:{seit:red,spiele:s?.spiele??null,rest,weiter:true},
+          reason:`Sperre läuft weiter: Rote Karte an Spieltag ${red}${s?`, ${spieleTxt(s.spiele)} Sperre, noch ${spieleTxt(rest)}`:', laut Kickbase weiter gesperrt'}`,
+          action:`Erneut an einen beliebigen Mitmanager abgeben; Empfänger stellt ihn am nächsten Spieltag auf${danach(rest)}`});
+        continue;
+      }
+      if(!s&&kb===undefined&&red>=SPERRE_AB-1){unclear.push({...base,reason:`Rote Karte an Spieltag ${red}, die Länge der Sperre ist nicht bekannt. Ist er am nächsten Spieltag noch gesperrt, wird er erneut weitergegeben, sonst „Entfällt“ wählen`});continue;}
+    }
+    // Andere Sperren (nachträglich, Doping u. Ä.).
+    let x=null;try{x=await sperreSonst(lp.playerName,lp.team,day);}catch{}
+    if(x&&!(lp.bank&&day===x.start)&&!gespielt(x.first,day)){
+      const rest=x.bis?x.bis-day:null,weiter=day>x.start,lang=x.bisDatum?`gesperrt bis ${x.bisDatum.split('-').reverse().join('.')}`:x.spiele?`${spieleTxt(x.spiele)} Sperre, noch ${spieleTxt(rest)}`:'Ende der Sperre offen';
+      actions.push({...base,sperre:{seit:x.start,spiele:x.spiele,rest,weiter},reason:`${weiter?'Sperre läuft weiter':'Sperre laut DFB'}: ${x.grund}, ${lang}`,
+        action:`${weiter?'Erneut an':'An'} einen beliebigen Mitmanager abgeben; Empfänger stellt ihn am nächsten Spieltag auf${danach(rest,!x.bis)}`});
+      continue;
+    }
+    // Kickbase zeigt ihn als gesperrt, aber ohne bekannten Grund: nicht raten.
+    if(!x&&!red&&!rotAn.length&&kb===8)unclear.push({...base,reason:'Kickbase zeigt ihn als gesperrt, Grund und Länge sind nicht bekannt. Ist er am nächsten Spieltag gesperrt, wird er weitergegeben, sonst „Entfällt“ wählen'});
   }
   return {actions,unclear};
 }
@@ -2736,7 +2772,7 @@ app.get('/api/rule-live/:day',async(req,res)=>{
   // Längere Sperren (Kevin 29.12.): auch ohne Einsatz an diesem Spieltag, darum aus der ganzen Startelf.
   const teamOf=id=>all?.players.get(String(id))?.team||null;
   await sperreMerken(day,ev.actions,teamOf);
-  const sw=await sperrenWeiter(day,lineups.flatMap(m=>m.ids.filter(id=>perf[id]).map(id=>({managerId:m.managerId,manager:m.name,playerId:id,playerName:pname(id),team:teamOf(id),perf:perf[id]}))));
+  const sw=await sperrenWeiter(day,lineups.flatMap(m=>m.ids.filter(id=>perf[id]).map(id=>({managerId:m.managerId,manager:m.name,playerId:id,playerName:pname(id),team:teamOf(id),perf:perf[id]}))),new Set(ev.actions.filter(a=>a.rule==='RK').map(a=>String(a.playerId))));
   ev.actions.push(...sw.actions);ev.unclear.push(...sw.unclear);
   if(ev.failures?.length)notes.push(`Ereignisse von ${ev.failures.length} Spielern nicht lesbar.`);
   // AH: aktuell bester Spieler aller Bundesliga-Spieler.
@@ -3043,16 +3079,16 @@ app.get('/api/rule-accounting/:day', ruleAccountingRoute = async (req, res) => {
           await sperrStatusMerken(day,squads,new Set(lineupPlayers.filter(p=>seasonEntries(p.perf,CURRENT_SEASON).some(r=>Number(r.day)<day&&Number(r.day)>=day-14&&Array.isArray(r.k)&&r.k.map(Number).includes(6))).map(p=>p.playerId)));
           const cand=lineupPlayers.map(p=>({...p,team:teamOf(p.playerId)}));
           // Aufstellpflicht nicht erfüllt: Wer den gesperrten Spieler nach dem Vorspieltag von einem Manager bekommen hat, gibt ihn trotzdem weiter.
-          const namen=(readJsonOr(SPERREN_FILE,{}).urteile||[]).filter(u=>/^rote karte/i.test(u.grund||''));
+          const namen=(readJsonOr(SPERREN_FILE,{}).urteile||[]).filter(u=>/^rote karte/i.test(u.grund||'')||sperreOhneRot(u));
           const prev=await dayWindow(day-1).catch(()=>null),cur=await dayWindow(day).catch(()=>null);
           if(prev&&cur)for(const m of scored){const xi=new Set(m.snapshot.playerIds.map(String));
             for(const id of (snapshots[`${day}:${m.managerId}`]?.squadIds||[]).map(String)){
               if(xi.has(id)||!namen.some(u=>sameDfbName(playerNames.get(id),u.name)))continue;
               const h=await transfersSince(token,m.managerId,prev.end).catch(()=>[]);
               if(!(h||[]).some(t=>String(t.pi)===id&&Number(t.tty)===1&&t.othnm&&Date.parse(t.dt)>=prev.end&&Date.parse(t.dt)<cur.first))continue;
-              cand.push({managerId:m.managerId,manager:m.name,playerId:id,playerName:playerNames.get(id)||null,team:teamOf(id),perf:await kbFetch(`/v4/competitions/1/players/${id}/performance`,{token}).catch(()=>null)});
+              cand.push({bank:true,managerId:m.managerId,manager:m.name,playerId:id,playerName:playerNames.get(id)||null,team:teamOf(id),perf:await kbFetch(`/v4/competitions/1/players/${id}/performance`,{token}).catch(()=>null)});
             }}
-          const sw=await sperrenWeiter(day,cand);
+          const sw=await sperrenWeiter(day,cand,new Set(autoEvents.actions.filter(a=>a.rule==='RK').map(a=>String(a.playerId))));
           autoEvents.actions.push(...sw.actions);autoEvents.unclear.push(...sw.unclear);
         }
       } catch (e) { autoEvents = { error: 'Automatische Ereigniserkennung fehlgeschlagen: ' + e.message, actions: [], unclear: [], failures: [] }; }

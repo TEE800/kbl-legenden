@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 const URL_DFB = 'https://www.dfb.de/ueber-uns/verbandsrecht/sperren', FILE = 'kbl-sperren.json';
 const ZAHL = { ein: 1, eins: 1, einem: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12 };
+const MONAT = ['januar', 'februar', 'märz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember'];
 const text = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
 export function parseSperren(html) {
   const a = html.indexOf('id="bundesliga"'); if (a < 0) throw new Error('Abschnitt Bundesliga nicht gefunden');
@@ -17,7 +18,9 @@ export function parseSperren(html) {
   for (const [, row] of part.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
     const c = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(x => text(x[1])); if (c.length < 4 || !c[0]) continue;
     const m = /^(noch\s+)?(\S+)\s+Meisterschaftsspiel/i.exec(c[2]), n = m ? ZAHL[m[2].toLowerCase()] || Number(m[2]) || null : null;
-    urteile.push({ name: c[0], verein: c[1], urteil: c[2], grund: c[3], ...(m?.[1] ? { noch: n } : { spiele: n }) });
+    // Zeitsperren (z. B. Doping): "bis 14.11.2026", "bis einschließlich 14. November 2026"; alles andere bleibt offen (gilt, solange es in der Liste steht).
+    const b = /bis\s+(?:zum\s+)?(?:einschließlich\s+)?(?:zum\s+)?(\d{1,2})\.\s*(\d{1,2}\.|[a-zä]+)\s*(\d{4})/i.exec(c[2]), mon = b && (parseInt(b[2], 10) || MONAT.indexOf(b[2].toLowerCase()) + 1);
+    urteile.push({ name: c[0], verein: c[1], urteil: c[2], grund: c[3], ...(m?.[1] ? { noch: n } : { spiele: n }), ...(mon ? { bisDatum: `${b[3]}-${String(mon).padStart(2, '0')}-${b[1].padStart(2, '0')}` } : {}) });
   }
   return { stand, urteile };
 }
