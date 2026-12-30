@@ -1,0 +1,20 @@
+name: Einsatz-Probe (voruebergehend)
+on:
+  push:
+    branches: [claude/project-thread-igeotq]
+    paths: ['tools/tmp-einsatz-probe.mjs']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          KBL_AUTO_EMAIL: ${{ secrets.KBL_AUTO_EMAIL }}
+          KBL_AUTO_PASSWORD: ${{ secrets.KBL_AUTO_PASSWORD }}
+        run: node tools/tmp-einsatz-probe.mjs
