@@ -13,3 +13,4 @@ for (const id of Object.keys(JSON.parse(readFileSync('kbl-marktwerte.json', 'utf
   } catch (e) { out.fehler.push([id, e.message]); if (e.status === 429 || out.fehler.length > 15) break; }
 }
 writeFileSync('tmp-vorsaison.json', JSON.stringify(out)); console.log(Object.keys(out.spieler).length, out.fehler.length);
+// Neustart 18:49
